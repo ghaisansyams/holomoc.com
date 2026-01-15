@@ -3,7 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Section;
-use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Routing\UrlGenerator;
 use Illuminate\Support\ServiceProvider;
 
@@ -22,10 +22,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(UrlGenerator $url)
     {
-        if (App::environment('local')) {
-            $url->forceScheme('http');
-        } else {
-            $url->forceScheme('https');
+        if (config('app.env') !== 'local') {
+            URL::forceScheme('https');
         }
 
         view()->composer('*', function ($view) {
