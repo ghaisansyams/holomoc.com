@@ -22,8 +22,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(UrlGenerator $url)
     {
-        if (request()->header('x-forwarded-proto') === 'https') {
+        if (config('app.env') === 'production') {
             URL::forceScheme('https');
+            $url->forceScheme('https');
         }
 
         view()->composer('*', function ($view) {
