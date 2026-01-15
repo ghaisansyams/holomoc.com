@@ -21,10 +21,10 @@ Route::middleware(['guest', 'disableBack', 'disableRedirect'])->group(function (
         Route::resource('section', 'App\Http\Controllers\Admin\SectionController');
         Route::resource('category', 'App\Http\Controllers\Admin\CategoryController');
         Route::resource('product', 'App\Http\Controllers\Admin\ProductController');
-        });
-        });
+    });
+});
 
-        Route::get('/', ['App\Http\Controllers\IndexController', 'index'])->name('index');
-        Route::get('/{section}/{category}', ['App\Http\Controllers\IndexController', 'product'])->name('product');
-        Route::get('/{section}/{category}/{slug}', ['App\Http\Controllers\IndexController', 'productDetail'])->name('product-detail');
-        Route::get('quote', ['App\Http\Controllers\IndexController', 'quote'])->name('quote');
+Route::get('/', ['App\Http\Controllers\IndexController', 'index'])->name('index');
+Route::get('/{section}/{category}', ['App\Http\Controllers\IndexController', 'product'])->name('product');
+Route::get('/{section}/{category}/{slug}', ['App\Http\Controllers\IndexController', 'productDetail'])->name('product-detail');
+Route::get('quote', ['App\Http\Controllers\IndexController', 'quote'])->name('quote');

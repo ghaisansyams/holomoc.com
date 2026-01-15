@@ -11,6 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->use([
+            \App\Http\Middleware\TrustProxies::class,
+        ]);
+        
         $middleware->alias([
             'disableBack' => \App\Http\Middleware\DisableBack::class,
             'disableRedirect' => \App\Http\Middleware\DisableRedirect::class,
