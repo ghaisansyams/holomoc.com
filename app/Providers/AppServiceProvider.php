@@ -22,10 +22,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(UrlGenerator $url)
     {
-        if (config('app.env') === 'production') {
-            URL::forceScheme('https');
-            $url->forceScheme('https');
-        }
+        URL::forceScheme('https');
 
         view()->composer('*', function ($view) {
             $sections = Section::with(['categories' => function ($q) {
