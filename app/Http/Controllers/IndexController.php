@@ -102,10 +102,18 @@ class IndexController extends Controller
         $text .= "Phone : {$request->phone}\n\n";
         $text .= "Message :\n{$request->message}";
 
-        $waNumber = "6281290573256";
+        $setting = Setting::where('status', 1)
+            ->orderBy('created_at', 'DESC')
+            ->first();
+
+        $phone = $setting->phone;
+
+        if (str_starts_with($phone, '08')) {
+            $phone = '62' . substr($phone, 1);
+        }
 
         return redirect()->away(
-            "https://wa.me/{$waNumber}?text=" . urlencode($text)
+            "https://wa.me/{$phone}?text=" . urlencode($text)
         );
     }
 }
