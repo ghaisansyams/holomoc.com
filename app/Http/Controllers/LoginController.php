@@ -52,7 +52,7 @@ class LoginController extends Controller
 
                 $request->session()->regenerate();
 
-                return redirect()->intended(route('index'))
+                return redirect()->intended(route('admin.dashboard'))
                     ->with('success', 'Successfully signed in.');
             }
 
