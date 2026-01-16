@@ -71,7 +71,7 @@ class LoginController extends Controller
             session()->regenerateToken();
 
             return redirect()->route('login')
-                ->with('success', 'You have been signed out.');
+                ->with('error', 'You have been signed out.');
         } catch (\Illuminate\Validation\ValidationException $e) {
             return back()->withErrors($e->errors())->withInput();
         }

@@ -12,66 +12,62 @@
   <link rel="stylesheet" crossorigin href="{{ asset('vendor/mazer/dist/assets/compiled/css/auth.css') }}">
 </head>
 <body>
-    <script src="{{ asset('vendor/mazer/dist/assets/static/js/initTheme.js') }}"></script>
-    <div id="auth">
-        
-      <div class="row h-100">
-          <div class="col-lg-5 col-12">
-              <div id="auth-left">
-                  <div class="auth-logo mb-5">
-                      <a href="index.html"><img src="{{ asset('holomoc.png') }}" alt=""></a>
-                  </div>
-                  <h3 class="">Log in.</h3>
-                  <div class="mb-5">Log in with your data that you entered during registration.</div>
+  <script src="{{ asset('vendor/mazer/dist/assets/static/js/initTheme.js') }}"></script>
+  <div id="auth">
+    <div class="row h-100">
+        <div class="col-lg-5 col-12">
+            <div id="auth-left">
+                <div class="auth-logo mb-5">
+                    <a href="{{ route('index') }}"><img src="{{ asset('holomoc.png') }}" alt=""></a>
+                </div>
+                <h2>Masuk.</h2>
+                <p class="fs-5 mb-5">Silakan masuk menggunakan email dan kata sandi Anda untuk melanjutkan ke sistem.</p>
 
-                  @if(Session::get('success'))
+                @if (Session::get('success'))
                   <div class="alert alert-important alert-primary" role="alert">
-                      {{ Session::get('success') }}
+                    {{ Session::get('success') }}
                   </div>
-                  @endif
+                @endif
 
-                  {{-- Error dari logic login --}}
-                  @if(Session::get('error'))
-                      <div class="alert alert-danger">
-                          {{ Session::get('error') }}
-                      </div>
-                  @endif
-
-                  {{-- Error dari validasi --}}
-                  @if ($errors->any())
-                      <div class="alert alert-danger">
-                          <ul class="mb-0">
-                              @foreach ($errors->all() as $error)
-                                  <li>{{ $error }}</li>
-                              @endforeach
-                          </ul>
-                      </div>
-                  @endif
-
-                  <form method="POST" action="{{ route('post-login') }}">
-                    @csrf
-                      <div class="form-group">
-                        <label>Email</label>
-                        <input type="email" class="form-control" name="email" placeholder="Email">
-                      </div>
-                      <div class="form-group">
-                        <label>Password</label>
-                        <input type="password" class="form-control" name="password" placeholder="Password">
-                      </div>
-                      <button type="submit" class="btn btn-primary btn-block btn-lg shadow-lg mt-5">Log in</button>
-                  </form>
-                  <div class="text-center mt-5 text-lg">
-                    <div>Don't have an account? <a href="auth-register.html" class="font-bold">Sign up</a>.</div>
-                    <div><a class="font-bold" href="auth-forgot-password.html">Forgot password?</a>.</div>
+                @if (Session::get('error'))
+                  <div class="alert alert-danger">
+                    {{ Session::get('error') }}
                   </div>
-              </div>
-          </div>
-          <div class="col-lg-7 d-none d-lg-block">
-              <div id="auth-right">
+                @endif
 
-              </div>
+                <form method="POST" action="{{ route('post-login') }}">
+                  @csrf
+                    <div class="form-group">
+                      <input type="email" class="form-control fs-5" name="email" placeholder="Email">
+                      @error('email')<div class="text-danger">{{ $message }}</div>@enderror
+                    </div>
+                    <div class="form-group">
+                      <input type="password" class="form-control fs-5" name="password" placeholder="Password">
+                      @error('password')<div class="text-danger">{{ $message }}</div>@enderror
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block mt-5 fs-5">Masuk</button>
+                </form>
+                <div class="text-center mt-5">
+                  <div><a href="">Lupa kata sandi?</a></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7 d-none d-lg-block">
+          <div
+            id="auth-right"
+            style="
+              height: 100%;
+              min-height: 100vh;
+              background-image:
+                linear-gradient(rgba(0,0,0,0.30), rgba(0,0,0,0.30)),
+                url('{{ asset('bg.png') }}');
+              background-size: cover;
+              background-position: center;
+              background-repeat: no-repeat;
+            ">
           </div>
-      </div>
+        </div>
     </div>
+  </div>
 </body>
 </html>

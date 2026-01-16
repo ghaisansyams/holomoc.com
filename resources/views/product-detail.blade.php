@@ -11,7 +11,7 @@
                         'category' => $product->category->slug
                     ]) }}">
                         <i class="bi bi-arrow-left"></i>
-                    </a>
+                    </a> {{ $product->category->section->name }} / {{ $product->category->name }}
                 </h3>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
@@ -40,7 +40,7 @@
                         <div class="card-body">
                             <div class="row mb-4">
                                 <div class="col-md-6">
-                                    <div class="fotorama"
+                                    <div class="fotorama mb-4 mb-md-0"
                                         data-nav="thumbs"
                                         data-width="100%"
                                         data-ratio="1/1"
@@ -67,7 +67,12 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="card-text">{{ $product->description }}</div>
+                                <div class="card-text">
+                                    {!! request()->isSecure()
+                                        ? preg_replace('/(src|href)=["\']?(http:\/\/|\/\/)/i', '$1="https://', $product->description)
+                                        : $product->description
+                                    !!}
+                                </div>
                             </div>
                         </div>
 

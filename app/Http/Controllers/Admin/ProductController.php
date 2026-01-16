@@ -24,11 +24,7 @@ class ProductController extends Controller
                 ->addColumn('action', function ($row) {
                     $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px; !important">';
                     $html .= '<button type="button" class="btn btn-primary edit" data-id="' . $row->id . '">Edit</button>';
-                    if ($row->status == 0) {
-                        $html .= '<button type="button" class="btn btn-danger delete" data-id="' . $row->id . '" style="text-wrap: nowrap;">Delete Permanently</button>';
-                    } else {
-                        $html .= '<button type="button" class="btn btn-danger delete" data-id="' . $row->id . '">Delete</button>';
-                    }
+                    $html .= '<button type="button" class="btn btn-danger delete" data-id="' . $row->id . '" data-name="' . $row->name . '">Delete</button>';
                     $html .= '</div>';
 
                     return $html;

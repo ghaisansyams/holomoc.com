@@ -2,7 +2,7 @@
 @section('title', 'Dashboard')
 @section('content')
 <div class="page-heading">
-    <div class="page-title mb-4">
+    <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>
@@ -20,6 +20,7 @@
                         </a>
                     @endif
                 </h3>
+                <p class="text-subtitle text-muted"></p>
             </div>
         </div>
     </div>
@@ -27,9 +28,11 @@
         <div class="row">
             <div class="col-12 col-md-8">
                 <div class="card">
-                    <div class="card-body">
+                  <div class="card-body">
+                      <form method="POST" action="{{ route('inquiry.whatsapp') }}">
+                      @csrf
                         <h4>Product Inquiry</h4>
-						            <div class="mb-4">If you have any enquiry about quotation or cooperation, please feel free to email us or use the following enquiry form. Our sales representative will contact you within 24 hours. Thank you for your interest in our products.</div>
+                        <div class="mb-4">If you have any enquiry about quotation or cooperation, please feel free to email us or use the following enquiry form. Our sales representative will contact you within 24 hours. Thank you for your interest in our products.</div>
                         @if($product)
                           <div id="productInquiry">
                               <h4>Product Inquiry</h4>
@@ -56,7 +59,7 @@
                                             </td>
                                             <td class="align-middle">
                                                 <strong>{{ $product->name }}</strong>
-                                                <input type="hidden" name="product_slug" value="{{ $product->slug }}">
+                                                <input type="hidden" name="product" value="{{ $product->slug }}">
                                             </td>
                                         </tr>
                                     </tbody>
@@ -74,7 +77,7 @@
                         </div>
                         <div class="form-group">
                           <label>Phone</label>
-                          <input type="text" class="form-control" name="phone" placeholder="Phone">
+                          <input type="text" class="form-control number" name="phone" placeholder="Phone">
                         </div>
                         <div class="form-group">
                           <label>Message</label>
@@ -83,19 +86,20 @@
                         <div class="mt-4">
                           <button type="submit" class="btn btn-primary">Submit</button>
                         </div>
-                    </div>
+                      </form>
+                  </div>
                 </div>
             </div>
             <div class="col-12 col-md-4">
                 <div class="card">
                     <div class="card-body">
-						            <h4 class="mb-4">Contact</h4>
-						            <h6 class="mb-2">E-MAIL</h6>
-						            <div class="mb-4">holomoc@gmail.com</div>
-						            <h6 class="mb-2">Phone</h6>
-						            <div class="mb-4">+86 15377050249</div>
-						            <h6 class="mb-2">ADDRESS</h6>
-						            <div class="mb-4">Room 1002, Building 2, Guangdong Headquarters International 2, Qishidai, Hongshan District, Wuhan, Hubei, China</div>
+                        <h4 class="mb-4">Contact</h4>
+                        <h6 class="mb-2">E-MAIL</h6>
+                        <div class="mb-4">{{ $setting->email }}</div>
+                        <h6 class="mb-2">Phone</h6>
+                        <div class="mb-4">{{ '+' . $setting->phone }}</div>
+                        <h6 class="mb-2">ADDRESS</h6>
+                        <div class="mb-4">{{ $setting->address }}</div>
                     </div>
                 </div>
             </div>

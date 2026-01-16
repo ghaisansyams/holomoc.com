@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,54 +12,45 @@
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/compiled/css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/compiled/css/app-dark.css') }}">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/fotorama/4.6.4/fotorama.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/dropzone.min.css">
     @stack('styles')
     <style>
-        /* Mini Sidebar Styles - Desktop Only */
         @media (min-width: 1200px) {
-            /* Sidebar container */
             #sidebar {
                 transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
                 position: fixed;
                 z-index: 10;
             }
             
-            /* Sidebar wrapper transitions */
             #sidebar .sidebar-wrapper {
                 transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
                 overflow-x: hidden;
             }
             
-            /* Expanded state (default) */
             #sidebar .sidebar-wrapper.active {
-                width: 300px;
+                width: 330px;
             }
             
-            /* Mini/Collapsed state */
             #sidebar .sidebar-wrapper.mini {
                 width: 80px;
             }
             
-            /* Remove all default padding in mini state */
             #sidebar .sidebar-wrapper.mini {
                 padding: 0;
             }
             
-            /* Hide entire header in mini state */
             #sidebar .sidebar-wrapper.mini .sidebar-header {
                 display: none;
             }
             
-            /* Show toggle button in mini state */
             #sidebar .sidebar-wrapper.mini .sidebar-toggle-item {
                 display: block !important;
             }
             
-            /* Hide toggle button when expanded */
             #sidebar .sidebar-wrapper.active:not(.mini) .sidebar-toggle-item {
                 display: none !important;
             }
             
-            /* Sidebar menu items */
             #sidebar .sidebar-wrapper.mini .sidebar-menu {
                 padding: 0.75rem 0;
                 margin: 0;
@@ -71,13 +62,11 @@
                 list-style: none;
             }
             
-            /* Menu items styling - jarak antar item konsisten */
             #sidebar .sidebar-wrapper.mini .sidebar-item {
                 margin: 0.35rem 0;
                 padding: 0 1rem;
             }
             
-            /* Hide text and adjust icons */
             #sidebar .sidebar-wrapper.mini .sidebar-link span {
                 display: none;
             }
@@ -102,29 +91,22 @@
                 justify-content: center;
             }
             
-            /* Hide sidebar titles */
             #sidebar .sidebar-wrapper.mini .sidebar-title {
                 display: none;
             }
             
-            /* Hide submenu indicators */
             #sidebar .sidebar-wrapper.mini .has-sub .sidebar-link::after {
                 display: none;
             }
             
-            /* Hide submenu */
             #sidebar .sidebar-wrapper.mini .submenu {
                 display: none !important;
             }
             
-            /* Fix any extra padding/margin */
             #sidebar .sidebar-wrapper.mini .sidebar-item a {
                 text-align: center;
             }
             
-            /* Remove tooltip - no tooltips in mini state */
-            
-            /* Main content adjustment */
             #main {
                 transition: margin-left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             }
@@ -134,10 +116,9 @@
             }
             
             body:has(#sidebar .sidebar-wrapper.active:not(.mini)) #main {
-                margin-left: 300px !important;
+                margin-left: 330px !important;
             }
             
-            /* Active menu item in mini state - kotak 1:1 */
             #sidebar .sidebar-wrapper.mini .sidebar-item.active .sidebar-link {
                 background: #435ebe;
                 color: white;
@@ -149,7 +130,6 @@
                 color: white;
             }
             
-            /* Hover effect in mini state - kotak 1:1 */
             #sidebar .sidebar-wrapper.mini .sidebar-link:hover {
                 background: rgba(67, 94, 190, 0.1);
             }
@@ -159,7 +139,6 @@
             }
         }
 
-        /* Mobile behavior tetap default */
         @media (max-width: 1199px) {
             #sidebar .sidebar-wrapper {
                 width: 260px;
@@ -178,16 +157,32 @@
             object-fit: cover;
         }
 
-        /* Samakan tinggi judul */
         .card-title {
             font-size: 1rem;
             line-height: 1.3;
-            min-height: 2.6em; /* 2 baris */
+            min-height: 2.6em;
         }
 
         .card:hover .img {
             transform: scale(1.05);
             transition: 0.3s ease;
+        }
+
+        .tox {
+            z-index: 2000 !important;
+        }
+
+        .dropzone .dz-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .dropzone .dz-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover !important;
         }
     </style>
 </head>
@@ -216,65 +211,59 @@
                             </a>
                         </li>
                         
-                        @auth
-                            @if (auth()->user()->role == 0)
-                                <li class="sidebar-title">Menu</li>
-
-                                <li class="sidebar-item {{ Route::is('admin.dashboard') ? 'active' : '' }}">
-                                    <a href="{{ route('admin.dashboard') }}" class="sidebar-link">
-                                        <i class="bi bi-grid-fill"></i>
-                                        <span>Dashboard</span>
-                                    </a>
-                                </li>
-
-                                <li class="sidebar-item {{ Route::is('admin.section.*') ? 'active' : '' }}">
-                                    <a href="{{ route('admin.section.index') }}" class="sidebar-link">
-                                        <i class="bi bi-grid-fill"></i>
-                                        <span>Section</span>
-                                    </a>
-                                </li>
-
-                                <li class="sidebar-item {{ Route::is('admin.category.*') ? 'active' : '' }}">
-                                    <a href="{{ route('admin.category.index') }}" class="sidebar-link">
-                                        <i class="bi bi-grid-fill"></i>
-                                        <span>Category</span>
-                                    </a>
-                                </li>
-
-                                <li class="sidebar-item {{ Route::is('admin.product.*') ? 'active' : '' }}">
-                                    <a href="{{ route('admin.product.index') }}" class="sidebar-link">
-                                        <i class="bi bi-grid-fill"></i>
-                                        <span>Product</span>
-                                    </a>
-                                </li>
-
-                                <li class="sidebar-item">
-                                    <a href="{{ route('admin.logout') }}" class="sidebar-link">
-                                        <i class="bi bi-grid-fill"></i>
-                                        <span>Logout</span>
-                                    </a>
-                                </li>
-                            @endif
-                        @endauth
-                        @if (!auth()->check() || auth()->user()->role != 0)
+                        @if (auth()->check() && auth()->user()->role == 0 && Route::is('admin.*'))
+                            <li class="sidebar-title">Dashboard</li>
+                            <li class="sidebar-item {{ Route::is('admin.dashboard') ? 'active' : '' }}">
+                                <a href="{{ route('admin.dashboard') }}" class="sidebar-link">
+                                    <i class="bi bi-grid-fill"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-title">Management</li>
+                            <li class="sidebar-item {{ Route::is('admin.section.*') ? 'active' : '' }}">
+                                <a href="{{ route('admin.section.index') }}" class="sidebar-link">
+                                    <i class="bi bi-grid-fill"></i>
+                                    <span>Section</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item {{ Route::is('admin.category.*') ? 'active' : '' }}">
+                                <a href="{{ route('admin.category.index') }}" class="sidebar-link">
+                                    <i class="bi bi-grid-fill"></i>
+                                    <span>Category</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item {{ Route::is('admin.product.*') ? 'active' : '' }}">
+                                <a href="{{ route('admin.product.index') }}" class="sidebar-link">
+                                    <i class="bi bi-grid-fill"></i>
+                                    <span>Product</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-title">Setting</li>
+                            <li class="sidebar-item {{ Route::is('admin.setting.*') ? 'active' : '' }}">
+                                <a href="{{ route('admin.setting.index') }}" class="sidebar-link">
+                                    <i class="bi bi-grid-fill"></i>
+                                    <span>Setting</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item">
+                                <a href="{{ route('admin.logout') }}" class="sidebar-link logout">
+                                    <i class="bi bi-grid-fill"></i>
+                                    <span>Logout</span>
+                                </a>
+                            </li>
+                        @else
                             <li class="sidebar-item {{ Route::is('index') ? 'active' : '' }}">
                                 <a href="{{ route('index') }}" class="sidebar-link">
                                     <i class="bi bi-grid-fill"></i>
                                     <span>Index</span>
                                 </a>
                             </li>
-                            @php
-                                $currentSection  = request()->route('section');
-                                $currentCategory = request()->route('category');
-                            @endphp
-
                             @foreach ($sections as $section)
                                 <li class="sidebar-item has-sub {{ $currentSection == $section->slug ? 'active' : '' }}">
                                     <a href="#" class="sidebar-link">
                                         <i class="bi bi-grid-1x2-fill"></i>
                                         <span>{{ $section->name }}</span>
                                     </a>
-
                                     <ul class="submenu {{ $currentSection == $section->slug ? 'd-block' : '' }}">
                                         @foreach ($section->categories as $category)
                                             <li class="submenu-item {{ $currentCategory == $category->slug ? 'active' : '' }}">
@@ -289,7 +278,6 @@
                                     </ul>
                                 </li>
                             @endforeach
-
                             <li class="sidebar-item">
                                 <a href="{{ route('quote') }}" class="sidebar-link">
                                     <i class="bi bi-grid-fill"></i>
@@ -308,10 +296,10 @@
                 </a>
             </header>
             @yield('content')
-            <footer>
+            <footer class="mt-auto">
                 <div class="footer clearfix mb-0 text-muted">
                     <div class="float-start">
-                        <p>Copyright {{ date('Y') }} {{ config('app.name') }}. All Rights Reversed.</p>
+                        <div>Copyright {{ date('Y') }} {{ config('app.name') }}. All Rights Reversed.</div>
                     </div>
                     <div class="float-end">
                     </div>
@@ -329,20 +317,36 @@
     <script src="{{ asset('vendor/mazer/dist/assets/static/js/pages/sweetalert2.js') }}"></script>
     <script src="{{ asset('vendor/loadingoverlay.min.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/fotorama/4.6.4/fotorama.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/dropzone.min.js"></script>
+    <script src="https://cdn.tiny.cloud/1/{{ config('services.tinymce.key') }}/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="{{ asset('js/tinymce.js') }}"></script>
     @stack('scripts')
     <script>
+        document.addEventListener('focusin', function(e) {
+            if (
+                e.target.closest('.tox') || 
+                e.target.closest('.tox-dialog')
+            ) {
+                e.stopImmediatePropagation();
+            }
+        });
+
+        $(document).ready(function () {
+            $('.number').on('input', function () {
+                this.value = this.value.replace(/[^0-9]/g, '');
+            });
+        });
+        
         document.addEventListener('DOMContentLoaded', function() {
             const burgerButtons = document.querySelectorAll('.burger-btn, .burger-btn-menu');
             const sidebarWrapper = document.querySelector('.sidebar-wrapper');
             const toggleItem = document.querySelector('.sidebar-toggle-item');
             
-            // Set default state - expanded di desktop
             if (window.innerWidth >= 1200 && sidebarWrapper) {
                 sidebarWrapper.classList.add('active');
                 sidebarWrapper.classList.remove('mini');
             }
             
-            // Show/hide toggle button based on sidebar state
             function updateToggleButton() {
                 if (toggleItem && window.innerWidth >= 1200) {
                     if (sidebarWrapper.classList.contains('mini')) {
@@ -353,20 +357,16 @@
                 }
             }
             
-            // Toggle sidebar function
             function toggleSidebar() {
                 if (window.innerWidth >= 1200) {
-                    // Desktop mode
                     if (sidebarWrapper) {
                         const isExpanded = sidebarWrapper.classList.contains('active') && 
                                         !sidebarWrapper.classList.contains('mini');
                         
                         if (isExpanded) {
-                            // Collapse to mini
                             sidebarWrapper.classList.remove('active');
                             sidebarWrapper.classList.add('mini');
                         } else {
-                            // Expand to full
                             sidebarWrapper.classList.add('active');
                             sidebarWrapper.classList.remove('mini');
                         }
@@ -374,14 +374,12 @@
                         updateToggleButton();
                     }
                 } else {
-                    // Mobile mode - use default behavior
                     if (sidebarWrapper) {
                         sidebarWrapper.classList.toggle('active');
                     }
                 }
             }
             
-            // Attach click event to all burger buttons
             burgerButtons.forEach(function(burgerBtn) {
                 burgerBtn.addEventListener('click', function(e) {
                     e.preventDefault();
@@ -389,21 +387,17 @@
                 });
             });
             
-            // Handle window resize
             let resizeTimer;
             window.addEventListener('resize', function() {
                 clearTimeout(resizeTimer);
                 resizeTimer = setTimeout(function() {
                     if (window.innerWidth >= 1200) {
-                        // Reset to expanded on desktop
                         if (sidebarWrapper && sidebarWrapper.classList.contains('mini')) {
-                            // Keep mini state if user collapsed it
                         } else {
                             sidebarWrapper.classList.add('active');
                             sidebarWrapper.classList.remove('mini');
                         }
                     } else {
-                        // Remove mini class on mobile
                         sidebarWrapper.classList.remove('mini');
                         if (toggleItem) toggleItem.style.display = 'none';
                     }
@@ -411,10 +405,8 @@
                 }, 250);
             });
             
-            // Optional: Save sidebar state to localStorage
             const SIDEBAR_STATE_KEY = 'sidebar_mini_state';
             
-            // Load saved state
             const savedState = localStorage.getItem(SIDEBAR_STATE_KEY);
             if (savedState === 'mini' && window.innerWidth >= 1200) {
                 sidebarWrapper.classList.remove('active');
@@ -423,7 +415,6 @@
             
             updateToggleButton();
             
-            // Save state when toggling (optional feature)
             burgerButtons.forEach(function(burgerBtn) {
                 burgerBtn.addEventListener('click', function() {
                     setTimeout(function() {
@@ -433,6 +424,26 @@
                         }
                     }, 100);
                 });
+            });
+        });
+
+        $(document).on('click', '.logout', function (e) {
+            e.preventDefault();
+
+            let url = $(this).attr('href');
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'Are you sure you want to log out?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, Logout',
+                cancelButtonText: 'Cancel',
+                cancelButtonText: 'Cancel',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = url;
+                }
             });
         });
     </script>

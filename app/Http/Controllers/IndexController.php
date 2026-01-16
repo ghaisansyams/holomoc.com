@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\Section;
+use App\Models\Setting;
 use App\Models\Category;
 use Illuminate\Http\Request;
 
@@ -66,6 +67,45 @@ class IndexController extends Controller
                 ->first();
         }
 
-        return view('quote', compact('product'));
+        $setting = Setting::where('status', 1)->orderBy('created_at', 'DESC')->first();
+
+        return view('quote', compact(
+            'product',
+            'setting',
+        ));
+    }
+
+    public function whatsapp(Request $request)
+    {
+        $text = "Hi,\n\n";
+        $text .= "I would like to inquire about the following product :\n\n";
+
+        if ($request->product) {
+            $product = Product::with(['category.section', 'images'])
+                ->where('slug', $request->product)
+                ->first();
+
+            if ($product) {
+                $productLink = route('product-detail', [
+                    'section'  => $product->category->section->slug,
+                    'category' => $product->category->slug,
+                    'slug'     => $product->slug,
+                ]);
+
+                $text .= "Product Name: {$product->name}\n";
+                $text .= "Product Link: {$productLink}\n";
+            }
+        }
+
+        $text .= "Name : {$request->name}\n";
+        $text .= "Email : {$request->email}\n";
+        $text .= "Phone : {$request->phone}\n\n";
+        $text .= "Message :\n{$request->message}";
+
+        $waNumber = "6281290573256";
+
+        return redirect()->away(
+            "https://wa.me/{$waNumber}?text=" . urlencode($text)
+        );
     }
 }

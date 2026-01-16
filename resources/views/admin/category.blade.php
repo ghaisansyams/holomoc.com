@@ -6,11 +6,12 @@
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>Category</h3>
+                <p class="text-subtitle text-muted"></p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
                         <li class="breadcrumb-item" aria-current="page">Category</li>
                     </ol>
                 </nav>
@@ -19,10 +20,10 @@
     </div>
     <section class="section">
         <div class="card">
-            <div class="card-header">
-                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal"><i class="fas fa-plus"></i> Create</button>
-            </div>
             <div class="card-content">
+                <div class="card-header">
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal"><i class="fas fa-plus"></i> Create</button>
+                </div>
                 <div class="card-body">
                     <div class="table-responsive">
                         <table id="dataTable" class="table table-lg">
@@ -45,7 +46,7 @@
     </section>
 </div>
 <div class="modal fade" id="createModal" data-bs-backdrop="static" aria-hidden="true">
-  <div class="modal-dialog">
+  <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Create</h5>
@@ -80,7 +81,7 @@
 </div>
 
 <div class="modal fade" id="editModal" data-bs-backdrop="static" aria-hidden="true">
-  <div class="modal-dialog">
+  <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Edit</h5>
@@ -265,11 +266,12 @@
 
     $(document).on('click', '.delete', function () {
         var id = $(this).data('id');
+        var name = $(this).data('name');
         var deleteUrl = "{{ route('admin.category.destroy', ':id') }}".replace(':id', id);
 
         Swal.fire({
             title: 'Are you sure?',
-            text: "Are you sure you want to delete the data with id " + id + "? This action cannot be undone.",
+            text: "Are you sure you want to delete \"" + name + "\"? This action cannot be undone.",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonText: 'Delete!',
