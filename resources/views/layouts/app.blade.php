@@ -278,7 +278,7 @@
                                     </ul>
                                 </li>
                             @endforeach
-                            <li class="sidebar-item">
+                            <li class="sidebar-item {{ Route::is('quote') ? 'active' : '' }}">
                                 <a href="{{ route('quote') }}" class="sidebar-link">
                                     <i class="bi bi-grid-fill"></i>
                                     <span>Free Quote</span>

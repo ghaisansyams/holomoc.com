@@ -2,7 +2,7 @@
 @section('title', $product->name)
 @section('content')
 <div class="page-heading">
-    <div class="page-title mb-4">
+    <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>
@@ -11,22 +11,16 @@
                         'category' => $product->category->slug
                     ]) }}">
                         <i class="bi bi-arrow-left"></i>
-                    </a> {{ $product->category->section->name }} / {{ $product->category->name }}
+                    </a>
                 </h3>
+                <p class="text-subtitle text-muted"></p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="{{ route('index') }}">Index</a></li>
-                        <li class="breadcrumb-item">
-                            <a href="{{ route('product', [
-                                'section' => $product->category->section->slug,
-                                'category' => $product->category->slug
-                            ]) }}">
-                                Product
-                            </a>
-                        </li>
-                        <li class="breadcrumb-item">Detail</li>
+                        <li class="breadcrumb-item">{{ $category->section->name }}</li>
+                        <li class="breadcrumb-item">{{ $category->name }}</li>
+                        <li class="breadcrumb-item"></li>
                     </ol>
                 </nav>
             </div>
