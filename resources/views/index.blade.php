@@ -114,7 +114,7 @@
                             </div>
                             <div class="card-body d-flex flex-column">
                                 <div class="card-title">{{ $product->name }}</div>
-                                <p class="card-text flex-grow-1">{{ $product->product_summary }}</p>
+                                <p class="card-text">{{ $product->product_summary }}</p>
                             </div>
                             <a href="{{ route('product-detail', [
                                 'section' => $product->category->section->slug,
