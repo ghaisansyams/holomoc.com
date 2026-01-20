@@ -26,7 +26,7 @@
             </div>
         </div>
     </div>
-    <section id="content-types">
+    <section>
         <div class="row">
             <div class="col-12">
                 <div class="card">

@@ -18,7 +18,7 @@
             </div>
         </div>
     </div>
-    <section id="content-types">
+    <section>
         <div class="row">
             @foreach ($products as $product)
                 <div class="col-xl-4 col-md-6 col-sm-12 d-flex">

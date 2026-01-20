@@ -49,6 +49,7 @@ class ProductController extends Controller
                 'slug' => $this->generateUniqueSlug(Product::class, $request->name),
                 'name' => 'required',
                 'description' => 'required',
+                'product_summary' => 'required|max:255',
                 'images' => 'required|array|min:1',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048'
             ]);
@@ -58,6 +59,7 @@ class ProductController extends Controller
                 'name' => $request['name'],
                 'slug' => $this->generateUniqueSlug(Product::class, $request->name),
                 'description' => $request['description'],
+                'product_summary' => $request['product_summary'],
             ];
 
             $product = Product::create($data);
@@ -107,6 +109,7 @@ class ProductController extends Controller
                 'category_id' => 'required|exists:categories,id',
                 'name' => 'required',
                 'description' => 'required',
+                'product_summary' => 'required|max:255',
                 'images' => 'nullable|array',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
                 'deleted_images' => 'nullable|array',
@@ -119,7 +122,6 @@ class ProductController extends Controller
             
             $finalImagesCount = $currentImagesCount - $deletedImagesCount + $newImagesCount;
             
-            // Validasi minimal 1 gambar harus ada
             if ($finalImagesCount < 1) {
                 return response()->json([
                     'errors' => ['images' => ['Product must have at least one image.']]
@@ -135,6 +137,7 @@ class ProductController extends Controller
                     $product->id
                 ),
                 'description' => $request['description'],
+                'product_summary' => $request['product_summary'],
             ];
 
             $product->update($data);

@@ -29,7 +29,7 @@
             <div class="col-12 col-md-8">
                 <div class="card">
                   <div class="card-body">
-                      <form method="POST" action="{{ route('inquiry.whatsapp') }}">
+                      <form id="inquiryForm" method="POST">
                       @csrf
                         <h4>Product Inquiry</h4>
                         <div class="mb-4">If you have any enquiry about quotation or cooperation, please feel free to email us or use the following enquiry form. Our sales representative will contact you within 24 hours. Thank you for your interest in our products.</div>
@@ -107,3 +107,64 @@
     </section>
 </div>
 @endsection
+@push('scripts')
+    <script>
+        $('#inquiryForm').on('submit', function (e) {
+            e.preventDefault();
+            $.LoadingOverlay("show");
+
+            let formData = new FormData(this);
+
+            $.ajax({
+                url: "{{ route('inquiry.whatsapp') }}",
+                method: "POST",
+                data: formData,
+                contentType: false,
+                processData: false,
+
+                success: function (response) {
+                    $.LoadingOverlay("hide");
+
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Success!',
+                            text: 'Redirecting to WhatsApp...',
+                            timer: 1500,
+                            showConfirmButton: false
+                        }).then(() => {
+                            window.location.href = response.url;
+                        });
+                    }
+                },
+
+                error: function (xhr) {
+                    $.LoadingOverlay("hide");
+
+                    if (xhr.status === 422) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessage = '';
+
+                        $.each(errors, function (key, value) {
+                            errorMessage += value[0] + '\n';
+                        });
+
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Validation Error',
+                            text: errorMessage,
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error!',
+                            text: 'Something went wrong. Please try again.',
+                        });
+                    }
+                }
+            });
+
+            setTimeout(() => $.LoadingOverlay("hide"), 10000);
+        });
+    </script>
+@endpush

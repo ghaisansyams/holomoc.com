@@ -68,7 +68,7 @@
           </div>
           <div class="form-group">
             <label>Name *</label>
-            <input type="text" class="form-control" name="name" placeholder="Name">
+            <input type="text" class="form-control" name="name">
           </div>
         </div>
         <div class="modal-footer">
@@ -104,7 +104,7 @@
           </div>
           <div class="form-group">
             <label>Name *</label>
-            <input type="text" class="form-control" name="name" placeholder="Name">
+            <input type="text" class="form-control" name="name">
           </div>
         </div>
         <div class="modal-footer">

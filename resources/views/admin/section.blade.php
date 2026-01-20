@@ -31,6 +31,7 @@
                                 <tr>
                                     <th>No.</th>
                                     <th>Name</th>
+                                    <th>Icon</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -58,7 +59,16 @@
         <div class="modal-body">
           <div class="form-group">
             <label>Name *</label>
-            <input type="text" class="form-control" name="name" placeholder="Name">
+            <input type="text" class="form-control" name="name">
+          </div>
+          <div class="form-group">
+            <label>Icon</label>
+            <select class="form-control" name="icon">
+              <option value="" selected disabled>Select</option>
+              @foreach ($icons as $icon)
+                <option value="{{ $icon }}">{{ $icon }}</option>
+              @endforeach
+            </select>
           </div>
         </div>
         <div class="modal-footer">
@@ -85,7 +95,16 @@
         <div class="modal-body">
           <div class="form-group">
             <label>Name *</label>
-            <input type="text" class="form-control" name="name" placeholder="Name">
+            <input type="text" class="form-control" name="name">
+          </div>
+          <div class="form-group">
+            <label>Icon</label>
+            <select class="form-control" name="icon">
+              <option value="" selected disabled>Select</option>
+              @foreach ($icons as $icon)
+                <option value="{{ $icon }}">{{ $icon }}</option>
+              @endforeach
+            </select>
           </div>
         </div>
         <div class="modal-footer">
@@ -121,6 +140,7 @@
                   }
                 },
                 { data: 'name', name: 'name', className: 'align-middle', },
+                { data: 'icon', name: 'icon', className: 'align-middle', },
                 { data: 'action', name: 'action', className: 'align-middle', orderable: false, searchable: false }
             ]
         });
@@ -185,6 +205,7 @@
         method: 'GET',
         success: function (data) {
           $('#editForm [name="name"]').val(data.name);
+          $('#editForm [name="icon"]').val(data.icon).trigger('change');
 
           $('#editForm').attr('data-bs-id', id);
           $('#editModal').modal('show');

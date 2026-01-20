@@ -10,8 +10,14 @@ use Illuminate\Http\Request;
 
 class IndexController extends Controller
 {
-    public function index() {
-        return view('index');
+    public function index()
+    {
+        $products = Product::where('status', 1)
+            ->with(['category.section', 'category', 'images'])
+            ->inRandomOrder()
+            ->paginate(9);
+
+        return view('index', compact('products'));
     }
 
     public function product($section, $category)
@@ -77,11 +83,19 @@ class IndexController extends Controller
 
     public function whatsapp(Request $request)
     {
+        $request->validate([
+            'name'    => 'required|string|max:255',
+            'email'   => 'required|email|max:255',
+            'phone'   => 'required|string|max:20',
+            'message' => 'required|string',
+            'product' => 'nullable|exists:products,slug',
+        ]);
+
         $text = "Hi,\n\n";
         $text .= "I would like to inquire about the following product :\n\n";
 
         if ($request->product) {
-            $product = Product::with(['category.section', 'images'])
+            $product = Product::with(['category.section'])
                 ->where('slug', $request->product)
                 ->first();
 
@@ -93,7 +107,7 @@ class IndexController extends Controller
                 ]);
 
                 $text .= "Product Name: {$product->name}\n";
-                $text .= "Product Link: {$productLink}\n";
+                $text .= "Product Link: {$productLink}\n\n";
             }
         }
 
@@ -102,18 +116,18 @@ class IndexController extends Controller
         $text .= "Phone : {$request->phone}\n\n";
         $text .= "Message :\n{$request->message}";
 
-        $setting = Setting::where('status', 1)
-            ->orderBy('created_at', 'DESC')
-            ->first();
-
+        $setting = Setting::where('status', 1)->latest()->first();
         $phone = $setting->phone;
 
         if (str_starts_with($phone, '08')) {
             $phone = '62' . substr($phone, 1);
         }
 
-        return redirect()->away(
-            "https://wa.me/{$phone}?text=" . urlencode($text)
-        );
+        $waUrl = "https://wa.me/{$phone}?text=" . urlencode($text);
+
+        return response()->json([
+            'success' => true,
+            'url'     => $waUrl
+        ]);
     }
 }

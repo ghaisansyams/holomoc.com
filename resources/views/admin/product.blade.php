@@ -32,6 +32,7 @@
                                     <th>No.</th>
                                     <th>Category</th>
                                     <th>Name</th>
+                                    <th>Product Summary</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -69,11 +70,15 @@
           </div>
           <div class="form-group">
             <label>Name *</label>
-            <input type="text" class="form-control" name="name" placeholder="Name">
+            <input type="text" class="form-control" name="name">
           </div>
           <div class="form-group">
             <label>Description *</label>
             <textarea id="createDescription" class="form-control" name="description"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Product Summary *</label>
+            <textarea class="form-control" name="product_summary" rows="5" placeholder="Short summary of this product"></textarea>
           </div>
           <div class="form-group">
             <label>Image *</label>
@@ -113,11 +118,15 @@
           </div>
           <div class="form-group">
             <label>Name *</label>
-            <input type="text" class="form-control" name="name" placeholder="Name">
+            <input type="text" class="form-control" name="name">
           </div>
           <div class="form-group">
             <label>Description *</label>
             <textarea id="editDescription" class="form-control" name="description"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Product Summary *</label>
+            <textarea class="form-control" name="product_summary" rows="5" placeholder="Short summary of this product"></textarea>
           </div>
           <div class="form-group">
             <label>Image</label>
@@ -165,6 +174,7 @@
                 },
                 { data: 'category', name: 'category', className: 'align-middle', },
                 { data: 'name', name: 'name', className: 'align-middle', },
+                { data: 'product_summary', name: 'product_summary', className: 'align-middle', },
                 { data: 'action', name: 'action', className: 'align-middle', orderable: false, searchable: false }
             ]
         });
@@ -283,6 +293,7 @@
             success: function (data) {
                 $('#editForm [name="category_id"]').val(data.category_id).trigger('change');
                 $('#editForm [name="name"]').val(data.name);
+                $('#editForm [name="product_summary"]').val(data.product_summary);
                 
                 TinyMCEConfig.setContent('editDescription', data.description);
 

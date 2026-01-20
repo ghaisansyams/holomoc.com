@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/compiled/css/app-dark.css') }}">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/fotorama/4.6.4/fotorama.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/dropzone.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
     @stack('styles')
     <style>
         @media (min-width: 1200px) {
@@ -149,6 +151,8 @@
             aspect-ratio: 1 / 1;
             width: 100%;
             overflow: hidden;
+            border-top-left-radius: 0.75rem;
+            border-top-right-radius: 0.75rem;
         }
 
         .image-1x1 img {
@@ -261,7 +265,7 @@
                             @foreach ($sections as $section)
                                 <li class="sidebar-item has-sub {{ $currentSection == $section->slug ? 'active' : '' }}">
                                     <a href="#" class="sidebar-link">
-                                        <i class="bi bi-grid-1x2-fill"></i>
+                                        <i class="{{ $section->icon }}"></i>
                                         <span>{{ $section->name }}</span>
                                     </a>
                                     <ul class="submenu {{ $currentSection == $section->slug ? 'd-block' : '' }}">
@@ -289,22 +293,27 @@
                 </div>
             </div>
         </div>
-        <div id="main">
-            <header class="mb-3">
-                <a href="#" class="burger-btn d-block d-xl-none">
-                    <i class="bi bi-justify fs-3"></i>
-                </a>
-            </header>
-            @yield('content')
-            <footer class="mt-auto">
-                <div class="footer clearfix mb-0 text-muted">
-                    <div class="float-start">
-                        <div>Copyright {{ date('Y') }} {{ config('app.name') }}. All Rights Reversed.</div>
-                    </div>
-                    <div class="float-end">
-                    </div>
-                </div>
-            </footer>
+        <div id="main" class="{{ request()->is('/') || request()->is('index') ? 'p-0' : '' }}">
+            <div class="p-3 d-block d-xl-none">
+              <header>
+                  <a href="#" class="burger-btn d-block d-xl-none">
+                      <i class="bi bi-justify fs-3"></i>
+                  </a>
+              </header>
+            </div>
+            @yield('hero')
+            <div class="p-3">
+              @yield('content')
+              <footer class="mt-auto">
+                  <div class="footer clearfix mb-0 text-muted">
+                      <div class="float-start">
+                          <div>Copyright {{ date('Y') }} {{ config('app.name') }}. All Rights Reversed.</div>
+                      </div>
+                      <div class="float-end">
+                      </div>
+                  </div>
+              </footer>
+            </div>
         </div>
     </div>
     <script src="{{ asset('vendor/mazer/dist/assets/static/js/components/dark.js') }}"></script>
@@ -320,6 +329,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/dropzone.min.js"></script>
     <script src="https://cdn.tiny.cloud/1/{{ config('services.tinymce.key') }}/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="{{ asset('js/tinymce.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
     @stack('scripts')
     <script>
         document.addEventListener('focusin', function(e) {

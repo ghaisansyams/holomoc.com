@@ -16,7 +16,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(UrlGenerator $url): void
     {
-        URL::forceScheme('https');
+        // URL::forceScheme('https');
         
         view()->composer('*', function ($view) {
             $sections = Section::with(['categories' => function ($q) {

@@ -15,6 +15,9 @@ class SectionController extends Controller
             $data = Section::where('status', 1)->orderBy('created_at', 'DESC');
             return DataTables::of($data)
                 ->addIndexColumn()
+                ->addColumn('icon', function ($row) {
+                    return '<i class="' . $row->icon . '"></i>';
+                })
                 ->addColumn('action', function ($row) {
                     $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px; !important">';
                     $html .= '<button type="button" class="btn btn-primary edit" data-id="' . $row->id . '">Edit</button>';
@@ -23,11 +26,13 @@ class SectionController extends Controller
 
                     return $html;
                 })
-                ->rawColumns(['action'])
+                ->rawColumns(['icon', 'action'])
                 ->make(true);
         }
 
-        return view('admin.section');
+        return view('admin.section', [
+            'icons' => config('bootstrap-icons'),
+        ]);
     }
 
     public function create() {}
@@ -40,6 +45,7 @@ class SectionController extends Controller
 
             $data = [
                 'name' => $request['name'],
+                'icon' => $request['icon'],
                 'slug' => $this->generateUniqueSlug(Section::class, $request->name),
             ];
 
@@ -77,6 +83,7 @@ class SectionController extends Controller
 
             $data = [
                 'name' => $request['name'],
+                'icon' => $request['icon'],
                 'slug' => $this->generateUniqueSlug(
                     Section::class,
                     $request->name,

@@ -59,15 +59,15 @@
         <div class="modal-body">
           <div class="form-group">
             <label>Email *</label>
-            <input type="email" class="form-control" name="email" placeholder="Email">
+            <input type="email" class="form-control" name="email">
           </div>
           <div class="form-group">
             <label>Phone *</label>
-            <input type="text" class="form-control" name="phone" placeholder="Phone">
+            <input type="text" class="form-control" name="phone">
           </div>
           <div class="form-group">
             <label>Address *</label>
-            <textarea class="form-control" name="address" rows="5" placeholder="Address"></textarea>
+            <textarea class="form-control" name="address" rows="5"></textarea>
           </div>
         </div>
         <div class="modal-footer">
