@@ -257,51 +257,44 @@
           width: 120px !important;
         }
 
-        /* Untuk wrapper konten TinyMCE */
         .card-text {
             overflow-x: auto;
         }
 
-        /* Images responsive */
         .card-text img {
             max-width: 100% !important;
             height: auto !important;
             display: block;
         }
 
-        /* Tables responsive */
-        /* Untuk semua table di konten TinyMCE */
-.card-text table {
-    border-collapse: collapse !important;
-    width: 100% !important;
-}
+        .card-text table {
+            border-collapse: collapse !important;
+            width: 100% !important;
+        }
 
-.card-text table td,
-.card-text table th {
-    padding: 8px !important;
-}
+        .card-text table td,
+        .card-text table th {
+            padding: 8px !important;
+        }
 
-.card-text table th {
-    font-weight: bold;
-}
+        .card-text table th {
+            font-weight: bold;
+        }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .card-text table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-}
+        @media (max-width: 768px) {
+            .card-text table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
 
-        /* Video/iframe responsive */
         .card-text iframe,
         .card-text video {
             max-width: 100%;
             height: auto;
         }
 
-        /* Preserve whitespace untuk pre/code */
         .card-text pre {
             white-space: pre-wrap;
             word-wrap: break-word;
