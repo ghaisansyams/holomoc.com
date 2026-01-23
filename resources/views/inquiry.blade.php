@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Dashboard')
+@section('title', 'Inquiry')
 @section('content')
 <div class="page-heading">
     <div class="page-title">
@@ -68,20 +68,20 @@
                           </div>
                         @endif
                         <div class="form-group">
-                          <label>Name</label>
-                          <input type="text" class="form-control" name="name" placeholder="Name">
+                          <label>Name *</label>
+                          <input type="text" class="form-control" name="name" placeholder="Example: John Doe">
                         </div>
                         <div class="form-group">
-                          <label>Email</label>
-                          <input type="email" class="form-control" name="email" placeholder="Email">
+                          <label>Email *</label>
+                          <input type="email" class="form-control" name="email" placeholder="Example: johndoe@example.com">
                         </div>
                         <div class="form-group">
-                          <label>Phone</label>
-                          <input type="text" class="form-control number" name="phone" placeholder="Phone">
+                          <label>Phone *</label>
+                          <input type="text" class="form-control number" name="phone" placeholder="Example: 081234567890">
                         </div>
                         <div class="form-group">
-                          <label>Message</label>
-                          <textarea class="form-control" name="message" rows="5" placeholder="Message"></textarea>
+                          <label>Message *</label>
+                          <textarea class="form-control" name="message" rows="5" placeholder="Example: I would like to inquire about your services..."></textarea>
                         </div>
                         <div class="mt-4">
                           <button type="submit" class="btn btn-primary">Submit</button>
@@ -116,7 +116,7 @@
             let formData = new FormData(this);
 
             $.ajax({
-                url: "{{ route('inquiry.whatsapp') }}",
+                url: "{{ route('inquiry.submit') }}",
                 method: "POST",
                 data: formData,
                 contentType: false,

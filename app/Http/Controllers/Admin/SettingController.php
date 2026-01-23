@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
 
 class SettingController extends Controller
@@ -53,16 +54,60 @@ class SettingController extends Controller
             }
 
             $request->validate([
-                'email' => 'required',
+                'email' => 'required|email',
                 'phone' => 'required',
                 'address' => 'required',
+                'title' => 'required',
+                'subtitle' => 'required',
+                'background_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+                'description' => 'required',
+                'description_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+                'description_summary' => 'required',
+                'brochure' => 'nullable|mimes:pdf|max:10240',
             ]);
 
             $data = [
-                'email' => $request['email'],
-                'phone' => $request['phone'],
-                'address' => $request['address'],
+                'email' => $request->email,
+                'phone' => $request->phone,
+                'address' => $request->address,
+                'title' => $request->title,
+                'subtitle' => $request->subtitle,
+                'description' => $request->description,
+                'description_summary' => $request->description_summary,
             ];
+
+            if ($request->hasFile('background_image')) {
+                if ($setting->background_image && Storage::disk('public')->exists($setting->background_image)) {
+                    Storage::disk('public')->delete($setting->background_image);
+                }
+                
+                $backgroundImage = $request->file('background_image');
+                $backgroundImageName = time() . '_background_' . $backgroundImage->getClientOriginalName();
+                $backgroundImagePath = $backgroundImage->storeAs('settings', $backgroundImageName, 'public');
+                $data['background_image'] = $backgroundImagePath;
+            }
+
+            if ($request->hasFile('description_image')) {
+                if ($setting->description_image && Storage::disk('public')->exists($setting->description_image)) {
+                    Storage::disk('public')->delete($setting->description_image);
+                }
+                
+                $descriptionImage = $request->file('description_image');
+                $descriptionImageName = time() . '_description_' . $descriptionImage->getClientOriginalName();
+                $descriptionImagePath = $descriptionImage->storeAs('settings', $descriptionImageName, 'public');
+                $data['description_image'] = $descriptionImagePath;
+            }
+
+            if ($request->hasFile('brochure')) {
+                if ($setting->brochure && Storage::disk('public')->exists($setting->brochure)) {
+                    Storage::disk('public')->delete($setting->brochure);
+                }
+                
+                $brochure = $request->file('brochure');
+                $brochureName = time() . '_brochure_' . $brochure->getClientOriginalName();
+                $brochurePath = $brochure->storeAs('settings', $brochureName, 'public');
+                $data['brochure'] = $brochurePath;
+            }
 
             $setting->update($data);
 

@@ -2,11 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Inquiry;
 use App\Models\Product;
 use App\Models\Section;
+use App\Models\Service;
 use App\Models\Setting;
 use App\Models\Category;
+use App\Models\Partnership;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class IndexController extends Controller
 {
@@ -15,9 +20,22 @@ class IndexController extends Controller
         $products = Product::where('status', 1)
             ->with(['category.section', 'category', 'images'])
             ->inRandomOrder()
-            ->paginate(9);
+            ->limit(4)
+            ->get();
+        
+        $services = Service::where('status', 1)
+            ->inRandomOrder()
+            ->limit(8)
+            ->get();
+        
+        $partnerships = Partnership::where('status', 1)
+            ->get();
 
-        return view('index', compact('products'));
+        return view('index', compact(
+            'products',
+            'services',
+            'partnerships'
+        ));
     }
 
     public function product($section, $category)
@@ -62,7 +80,7 @@ class IndexController extends Controller
         ));
     }
 
-    public function quote(Request $request)
+    public function inquiry(Request $request)
     {
         $product = null;
 
@@ -75,40 +93,79 @@ class IndexController extends Controller
 
         $setting = Setting::where('status', 1)->orderBy('created_at', 'DESC')->first();
 
-        return view('quote', compact(
+        return view('inquiry', compact(
             'product',
             'setting',
         ));
     }
 
-    public function whatsapp(Request $request)
+    public function submit(Request $request)
     {
         $request->validate([
-            'name'    => 'required|string|max:255',
-            'email'   => 'required|email|max:255',
-            'phone'   => 'required|string|max:20',
-            'message' => 'required|string',
             'product' => 'nullable|exists:products,slug',
+            'name' => 'required',
+            'email' => 'required|email',
+            'phone' => 'required',
+            'message' => 'required',
         ]);
 
-        $text = "Hi,\n\n";
-        $text .= "I would like to inquire about the following product :\n\n";
-
+        $product = null;
+        $productId = null;
+        
         if ($request->product) {
-            $product = Product::with(['category.section'])
+            $product = Product::with(['category.section', 'images'])
                 ->where('slug', $request->product)
+                ->where('status', 1)
                 ->first();
-
+            
             if ($product) {
-                $productLink = route('product-detail', [
-                    'section'  => $product->category->section->slug,
-                    'category' => $product->category->slug,
-                    'slug'     => $product->slug,
-                ]);
-
-                $text .= "Product Name: {$product->name}\n";
-                $text .= "Product Link: {$productLink}\n\n";
+                $productId = $product->id;
             }
+        }
+
+        try {
+            Inquiry::create([
+                'product_id' => $productId,
+                'name' => $request->name,
+                'email' => $request->email,
+                'phone' => $request->phone,
+                'message' => $request->message,
+                'is_read' => 0,
+                'status' => 1,
+            ]);
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+        }
+
+        try {
+            Mail::send('emails.inquiry', [
+                'customerName' => $request->name,
+                'customerEmail' => $request->email,
+                'customerPhone' => $request->phone,
+                'customerMessage' => $request->message,
+                'product' => $product,
+            ], function ($message) use ($request) {
+                $setting = Setting::where('status', 1)->latest()->first();
+                $message->to($setting->email)
+                        ->subject('New Product Inquiry from ' . $request->name);
+                $message->replyTo($request->email, $request->name);
+            });
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+        }
+
+        $text = "Hi,\n\n";
+        $text .= "I would like to inquire about the following:\n\n";
+
+        if ($product) {
+            $productLink = route('product-detail', [
+                'section' => $product->category->section->slug,
+                'category' => $product->category->slug,
+                'slug' => $product->slug,
+            ]);
+
+            $text .= "Product Name : {$product->name}\n";
+            $text .= "Product Link : {$productLink}\n\n";
         }
 
         $text .= "Name : {$request->name}\n";
@@ -127,7 +184,8 @@ class IndexController extends Controller
 
         return response()->json([
             'success' => true,
-            'url'     => $waUrl
+            'url' => $waUrl,
+            'message' => 'Inquiry saved successfully'
         ]);
     }
 }

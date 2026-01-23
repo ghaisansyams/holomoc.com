@@ -16,6 +16,13 @@ return new class extends Migration
             $table->string('email');
             $table->string('phone');
             $table->text('address');
+            $table->string('title')->nullable();
+            $table->text('subtitle')->nullable();
+            $table->string('background_image')->nullable();
+            $table->string('brochure')->nullable();
+            $table->text('description')->nullable();
+            $table->string('description_image')->nullable();
+            $table->text('description_summary')->nullable();
             $table->integer('status')->default(1);
             $table->timestamps();
         });

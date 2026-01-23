@@ -1,159 +1,100 @@
-@extends('layouts.app')
-@section('title', 'Index')
-@push('styles')
-<style>
-    .product-slider .slick-track {
-        display: flex !important;
-        margin-bottom: 2rem;
-    }
-    
-    .product-slider .slick-slide {
-        height: inherit !important;
-        display: flex !important;
-    }
-    
-    .product-slider .slick-slide > div {
-        width: 100%;
-        height: 100%;
-        display: flex !important;
-    }
-    
-    .product-slider .px-2 {
-        height: 100%;
-        display: flex !important;
-    }
-    
-    .product-slider .card {
-        width: 100%;
-    }
-    
-    .product-slider .slick-dots {
-        bottom: -50px;
-        margin-bottom: 50px;
-    }
-    
-    .product-slider {
-        margin-bottom: 50px;
-    }
-    
-    .card-title {
-        font-size: 1rem;
-        line-height: 1.3;
-        min-height: 2.6em;
-        max-height: 2.6em;
-        overflow: hidden;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        margin-bottom: 0.5rem;
-    }
-    
-    .card-text {
-        font-size: 0.875rem;
-        line-height: 1.4;
-        overflow: hidden;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-    }
-    
-    .card-body {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-    }
-</style>
-@endpush
-@section('hero')
-<div class="page-heading mb-0">
-	<div 
-		class="text-center mb-5 d-flex align-items-center"
-		style="
-			min-height: 100vh;
-			background-image: linear-gradient(
-				rgba(0,0,0,0.45),
-				rgba(0,0,0,0.45)
-			), url('{{ asset('bg.png') }}');
-			background-size: cover;
-			background-position: center;
-			background-repeat: no-repeat;
-			color: #fff;
-		"
-	>
-	<div class="container">
-		<div class="fs-1 fw-bold mb-4">
-			We listen, We design, We build
-		</div>
-
-		<div class="mb-5 col-md-6 mx-auto">
-			Aesthetics and functionality in interior design, integrated with technology to solve problems in intuitive and futuristic spaces, Holomoc present with happiness.
-		</div>
-
-		<div>
-			<a href="" class="btn btn-primary">
-				View Works
-			</a>
-		</div>
-	</div>
-</div>
-<div class="col-12 col-md-8 fs-3 fw-bold mb-3 mx-auto text-center">
-	<div>Product</div>
-</div>
-@endsection
+@extends('layouts.index')
+@section('title', 'Home')
 @section('content')
 <div class="page-heading">
-    <section>
-        <div class="px-5">
-            <div class="product-slider">
-                @foreach ($products as $product)
-                <div class="px-2">
-                    <div class="card h-100">
-                        <div class="card-content d-flex flex-column h-100">
-                            <div class="image-1x1">
-                                <img src="{{ asset('storage/' . $product->images->first()->image) }}" alt="{{ $product->name }}" class="img card-img-top">
+    <section class="col-md-10 mx-auto">
+        <div class="text-muted fw-light small" style="margin-bottom: 70px;">{!! nl2br($setting->description) !!}</div>
+        <div style="margin-bottom: 80px;">
+            <img src="{{ Storage::url($setting->description_image) }}" class="w-100 img-fluid" alt="">
+        </div>
+        <div class="mb-5 fs-4">PRODUCT</div>
+        <div class="row g-3" style="margin-bottom: 80px;">
+            @foreach ($products as $product)
+                <div class="col-12 col-md-6 d-flex">
+                    <div class="card rounded-3 h-100 mb-0">
+                        <div class="image-1x1 rounded-top-3">
+                            @if($product->images->isNotEmpty())
+                                <img src="{{ Storage::url($product->images->first()->image) }}" class="">
+                            @else
+                                <img src="{{ asset('bg.png') }}" class="">
+                            @endif
+                        </div>
+                        <div class="card-body">
+                            <div class="fs-5 fw-bold text-success mb-2">{{ $product->name }}</div>
+                            <div class="text-muted fw-light mb-4 small">{{ \Illuminate\Support\Str::limit($product->product_summary, 100, '...') }}</div>
+                            <div class="text-end">
+                                <a href="{{ route('product-detail', [
+                                    'section' => $product->category->section->slug,
+                                    'category' => $product->category->slug,
+                                    'slug' => $product->slug,
+                                ]) }}" class="text-muted fw-light small mt-auto">See More <i class="bi bi-arrow-right"></i></a>
                             </div>
-                            <div class="card-body d-flex flex-column">
-                                <div class="card-title">{{ $product->name }}</div>
-                                <p class="card-text">{{ $product->product_summary }}</p>
-                            </div>
-                            <a href="{{ route('product-detail', [
-                                'section' => $product->category->section->slug,
-                                'category' => $product->category->slug,
-                                'slug' => $product->slug,
-                            ]) }}" class="stretched-link"></a>
                         </div>
                     </div>
                 </div>
-                @endforeach
-            </div>
+            @endforeach
+        </div>
+
+        <div class="mb-5 fs-4">SERVICES</div>
+        <div class="row g-3" style="margin-bottom: 80px;">
+            @foreach ($services as $service)
+                <div class="col-12 col-md-3 d-flex">
+                    <div class="card rounded-3 h-100 mb-0">
+                        <div class="card-body">
+                            <div class="fw-bold text-success mb-2">{{ $service->title }}</div>
+                            <div class="text-muted fw-light small">{{ \Illuminate\Support\Str::limit($service->description, 100, '...') }}</div>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        <div class="mb-5 fs-4 text-center">PARTNERSHIP</div>
+        <div class="partnership-slider" style="margin-bottom: 80px;">
+            @foreach ($partnerships as $partnership)
+                <div>
+                    <img src="{{ Storage::url($partnership->logo) }}">
+                </div>
+            @endforeach
         </div>
     </section>
 </div>
 @endsection
+
 @push('scripts')
 <script>
     $(document).ready(function () {
-        $('.product-slider').slick({
-            slidesToShow: 3,
+        $('.partnership-slider').slick({
+            slidesToShow: 5,
             slidesToScroll: 1,
             autoplay: true,
             autoplaySpeed: 1500,
-            arrows: true,
-            dots: true,
-            adaptiveHeight: false,
+            arrows: false,
+            dots: false,
+            infinite: true,
             responsive: [
+                {
+                    breakpoint: 1200,
+                    settings: {
+                        slidesToShow: 4
+                    }
+                },
                 {
                     breakpoint: 992,
                     settings: {
-                        slidesToShow: 2,
-                        adaptiveHeight: false
+                        slidesToShow: 4
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 3
                     }
                 },
                 {
                     breakpoint: 576,
                     settings: {
-                        slidesToShow: 1,
-                        adaptiveHeight: false
+                        slidesToShow: 3
                     }
                 }
             ]

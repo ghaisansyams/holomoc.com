@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Product Inquiry</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body style="margin:0;padding:0;background-color:#1a1d2e;font-family:Arial,Helvetica,sans-serif;">
+
+<table width="100%" cellpadding="0" cellspacing="0" style="background-color:#1a1d2e;">
+<tr>
+<td align="center" style="padding:20px 10px;">
+
+<!-- CONTAINER -->
+<table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background-color:#1a1d2e;">
+
+    <!-- HEADER -->
+    <tr>
+        <td align="center" style="padding:20px;">
+            <h1 style="margin:0;font-size:22px;color:#ffffff;font-weight:600;">
+                Product Inquiry
+            </h1>
+            <p style="margin:10px 0 0;font-size:14px;line-height:1.6;color:#9ca3af;">
+                You have received a new product inquiry from your website.
+            </p>
+        </td>
+    </tr>
+
+    <!-- CONTENT BOX -->
+    <tr>
+        <td style="padding:0 10px;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#252837;border-radius:10px;">
+                <tr>
+                    <td style="padding:20px;">
+
+                        @if(isset($product) && $product)
+<table width="100%" cellpadding="0" cellspacing="0"
+       style="border-collapse:collapse;border:1px solid #374151;margin-bottom:20px;">
+
+    <!-- HEADER -->
+    <tr>
+        <td colspan="2"
+            style="padding:10px;background-color:#1f2937;
+                   color:#ffffff;font-size:16px;font-weight:600;
+                   border-bottom:1px solid #374151;">
+            Product Detail
+        </td>
+    </tr>
+
+    <!-- IMAGE -->
+    <tr>
+        <td colspan="2"
+            style="padding:12px;border-bottom:1px solid #374151;">
+            @if($product->images && $product->images->count() > 0)
+            <img src="{{ asset('storage/' . $product->images->first()->image) }}"
+                 style="max-width:120px;width:100%;display:block;border-radius:6px;">
+            @endif
+        </td>
+    </tr>
+
+    <!-- PRODUCT NAME -->
+    <tr>
+        <!-- LABEL -->
+        <td valign="top"
+            style="width:35%;
+                   padding:10px;
+                   color:#9ca3af;
+                   font-size:13px;
+                   border-right:1px solid #374151;
+                   border-bottom:1px solid #374151;">
+            Product Name
+        </td>
+
+        <!-- VALUE -->
+        <td valign="top"
+            style="width:65%;
+                   padding:10px;
+                   color:#ffffff;
+                   font-size:15px;
+                   border-bottom:1px solid #374151;">
+            {{ $product->name }}
+        </td>
+    </tr>
+
+    <!-- PRODUCT LINK -->
+    <tr>
+        <!-- LABEL -->
+        <td valign="top"
+            style="width:35%;
+                   padding:10px;
+                   color:#9ca3af;
+                   font-size:13px;
+                   border-right:1px solid #374151;">
+            Product Link
+        </td>
+
+        <!-- VALUE -->
+        <td valign="top"
+            style="width:65%;
+                   padding:10px;">
+            <a href="{{ route('product-detail', [
+                'section' => $product->category->section->slug,
+                'category' => $product->category->slug,
+                'slug' => $product->slug
+            ]) }}"
+            style="color:#60a5fa;
+                   font-size:14px;
+                   text-decoration:underline;
+                   word-break:break-all;">
+                View Product
+            </a>
+        </td>
+    </tr>
+
+</table>
+@endif
+
+
+                        <!-- CUSTOMER INFO -->
+                        <table width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td colspan="2" style="padding-bottom:10px;color:#ffffff;font-size:16px;font-weight:600;">
+                                    Customer Information
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="display:block;width:100%;color:#9ca3af;font-size:13px;padding-top:10px;">
+                                    Name
+                                </td>
+                                <td style="display:block;width:100%;color:#ffffff;font-size:15px;">
+                                    {{ $customerName }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="display:block;width:100%;color:#9ca3af;font-size:13px;padding-top:10px;">
+                                    Email
+                                </td>
+                                <td style="display:block;width:100%;color:#ffffff;font-size:15px;">
+                                    {{ $customerEmail }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="display:block;width:100%;color:#9ca3af;font-size:13px;padding-top:10px;">
+                                    Phone
+                                </td>
+                                <td style="display:block;width:100%;color:#ffffff;font-size:15px;">
+                                    {{ $customerPhone }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="display:block;width:100%;color:#9ca3af;font-size:13px;padding-top:10px;">
+                                    Message
+                                </td>
+                                <td style="display:block;width:100%;color:#ffffff;font-size:15px;line-height:1.6;">
+                                    {{ $customerMessage }}
+                                </td>
+                            </tr>
+                        </table>
+
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- FOOTER -->
+    <tr>
+        <td align="center" style="padding:20px 10px;">
+            <p style="margin:0;font-size:12px;color:#6b7280;">
+                © {{ date('Y') }} Holomoc. All Rights Reserved.
+            </p>
+        </td>
+    </tr>
+
+</table>
+<!-- END CONTAINER -->
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>

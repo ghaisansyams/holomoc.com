@@ -69,6 +69,37 @@
             <label>Address *</label>
             <textarea class="form-control" name="address" rows="5"></textarea>
           </div>
+          <div class="form-group">
+            <label>Title *</label>
+            <input type="text" class="form-control" name="title">
+          </div>
+          <div class="form-group">
+            <label>Subtitle *</label>
+            <textarea class="form-control" name="subtitle" rows="5"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Background Image *</label>
+            <input type="file" class="form-control" name="background_image" accept="image/*">
+            <div id="backgroundImagePreview"></div>
+          </div>
+          <div class="form-group">
+            <label>Brochure (PDF) *</label>
+            <input type="file" class="form-control" name="brochure" accept="application/pdf">
+            <div id="brochurePreview"></div>
+          </div>
+          <div class="form-group">
+            <label>Description *</label>
+            <textarea class="form-control" name="description" rows="5"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Description Image *</label>
+            <input type="file" class="form-control" name="description_image" accept="image/*">
+            <div id="descriptionImagePreview"></div>
+          </div>
+          <div class="form-group">
+            <label>Description Summary *</label>
+            <textarea class="form-control" name="description_summary" rows="5"></textarea>
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn" data-bs-dismiss="modal">Close</button>
@@ -160,6 +191,36 @@
       }, 10000);
     });
 
+    // Preview image saat file dipilih
+    $('#editForm input[name="background_image"]').on('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          $('#backgroundImagePreview').html('<img src="' + e.target.result + '" style="max-width: 100%; max-height: 300px; margin-top: 10px;">');
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+
+    $('#editForm input[name="description_image"]').on('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          $('#descriptionImagePreview').html('<img src="' + e.target.result + '" style="max-width: 100%; max-height: 300px; margin-top: 10px;">');
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+
+    $('#editForm input[name="brochure"]').on('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        $('#brochurePreview').html('<div style="margin-top: 10px; padding: 10px; background-color: #f8f9fa; border-radius: 5px;"><i class="bi bi-file-pdf-fill text-danger"></i> <strong>' + file.name + '</strong> (' + (file.size / 1024).toFixed(2) + ' KB)</div>');
+      }
+    });
+
     $(document).on('click', '.edit', function () {
       $.LoadingOverlay("show");
       
@@ -171,6 +232,29 @@
           $('#editForm [name="email"]').val(data.email);
           $('#editForm [name="phone"]').val(data.phone);
           $('#editForm [name="address"]').val(data.address);
+          $('#editForm [name="title"]').val(data.title);
+          $('#editForm [name="subtitle"]').val(data.subtitle);
+          $('#editForm [name="description"]').val(data.description);
+          $('#editForm [name="description_summary"]').val(data.description_summary);
+
+          if (data.background_image) {
+            $('#backgroundImagePreview').html('<img src="/storage/' + data.background_image + '" style="max-width: 100%; max-height: 300px; margin-top: 10px;">');
+          } else {
+            $('#backgroundImagePreview').html('');
+          }
+
+          if (data.description_image) {
+            $('#descriptionImagePreview').html('<img src="/storage/' + data.description_image + '" style="max-width: 100%; max-height: 300px; margin-top: 10px;">');
+          } else {
+            $('#descriptionImagePreview').html('');
+          }
+
+          if (data.brochure) {
+            const fileName = data.brochure.split('/').pop();
+            $('#brochurePreview').html('<div style="margin-top: 10px; padding: 10px; background-color: #f8f9fa; border-radius: 5px;"><i class="bi bi-file-pdf-fill text-danger"></i> <strong>' + fileName + '</strong></div>');
+          } else {
+            $('#brochurePreview').html('');
+          }
 
           $('#editForm').attr('data-bs-id', id);
           $('#editModal').modal('show');

@@ -53,7 +53,7 @@
 
                                 <div class="col-md-6">
                                     <h4 class="card-title mb-4">{{ $product->name }}</h4>
-                                    <a href="{{ route('quote', [
+                                    <a href="{{ route('inquiry', [
                                         'product' => $product->slug
                                     ]) }}" class="btn btn-primary rounded-pill px-4">
                                         Free Quote

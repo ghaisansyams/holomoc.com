@@ -21,7 +21,13 @@ class LoginController extends Controller
         try {
             $request->validate([
                 'email' => 'required|email|exists:users,email',
-                'password' => 'required',
+                'password' => [
+                    'required',
+                    'min:8',
+                    'regex:/^(?=.*[A-Z])(?=.*[0-9])(?=.*[\W_]).+$/',
+                ], [
+                    'password.regex' => 'Password must contain at least 1 uppercase letter, 1 number, and 1 symbol.',
+                ],
             ]);
         
             $credentials = [

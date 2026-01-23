@@ -20,6 +20,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('section', 'App\Http\Controllers\Admin\SectionController');
         Route::resource('category', 'App\Http\Controllers\Admin\CategoryController');
         Route::resource('product', 'App\Http\Controllers\Admin\ProductController');
+        Route::resource('inquiry', 'App\Http\Controllers\Admin\InquiryController');
+        Route::resource('service', 'App\Http\Controllers\Admin\ServiceController');
+        Route::resource('partnership', 'App\Http\Controllers\Admin\PartnershipController');
         Route::resource('setting', 'App\Http\Controllers\Admin\SettingController');
     });
 });
@@ -27,5 +30,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
 Route::get('/', ['App\Http\Controllers\IndexController', 'index'])->name('index');
 Route::get('/{section}/{category}', ['App\Http\Controllers\IndexController', 'product'])->name('product');
 Route::get('/{section}/{category}/{slug}', ['App\Http\Controllers\IndexController', 'productDetail'])->name('product-detail');
-Route::get('quote', ['App\Http\Controllers\IndexController', 'quote'])->name('quote');
-Route::post('/inquiry/whatsapp', ['App\Http\Controllers\IndexController', 'whatsapp'])->name('inquiry.whatsapp');
+Route::get('inquiry', ['App\Http\Controllers\IndexController', 'inquiry'])->name('inquiry');
+Route::post('/inquiry/submit', ['App\Http\Controllers\IndexController', 'submit'])->name('inquiry.submit');

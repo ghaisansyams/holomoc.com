@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,6 +9,68 @@
   <link rel="stylesheet" crossorigin href="{{ asset('vendor/mazer/dist/assets/compiled/css/app.css') }}">
   <link rel="stylesheet" crossorigin href="{{ asset('vendor/mazer/dist/assets/compiled/css/app-dark.css') }}">
   <link rel="stylesheet" crossorigin href="{{ asset('vendor/mazer/dist/assets/compiled/css/auth.css') }}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <style>
+    .password-wrapper {
+      position: relative;
+    }
+    .password-wrapper input {
+      padding-right: 45px;
+    }
+    .toggle-password {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: #ffffff;
+      font-size: 1.2rem;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      width: 24px;
+      height: 24px;
+    }
+    .toggle-password i {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .toggle-password i::before {
+      margin: 0;
+      line-height: 1;
+    }
+    .toggle-password:focus {
+      outline: none;
+    }
+    .toggle-password:hover {
+      color: #e0e0e0;
+    }
+    ::placeholder {
+        color: #6c757d !important;
+        opacity: 0.40;
+    }
+
+    ::-webkit-input-placeholder {
+        color: #6c757d !important;
+        opacity: 0.40;
+    }
+
+    :-ms-input-placeholder {
+        color: #6c757d !important;
+        opacity: 0.40;
+    }
+
+    ::-ms-input-placeholder {
+        color: #6c757d !important;
+        opacity: 0.40;
+    }
+  </style>
 </head>
 <body>
   <script src="{{ asset('vendor/mazer/dist/assets/static/js/initTheme.js') }}"></script>
@@ -17,8 +78,8 @@
     <div class="row h-100">
         <div class="col-lg-5 col-12">
             <div id="auth-left">
-                <div class="auth-logo mb-5">
-                    <a href="{{ route('index') }}"><img src="{{ asset('holomoc.png') }}" alt=""></a>
+                <div class="mb-5">
+                    <a href="{{ route('index') }}"><img src="{{ asset('holomoc.png') }}" alt="" width="170"></a>
                 </div>
                 <h2>Masuk.</h2>
                 <p class="fs-5 mb-5">Silakan masuk menggunakan email dan kata sandi Anda untuk melanjutkan ke sistem.</p>
@@ -38,18 +99,20 @@
                 <form method="POST" action="{{ route('post-login') }}">
                   @csrf
                     <div class="form-group">
-                      <input type="email" class="form-control fs-5" name="email" placeholder="Email">
+                      <input type="email" class="form-control fs-5" name="email" placeholder="Example: johndoe@example.com">
                       @error('email')<div class="text-danger">{{ $message }}</div>@enderror
                     </div>
                     <div class="form-group">
-                      <input type="password" class="form-control fs-5" name="password" placeholder="Password">
+                      <div class="password-wrapper">
+                        <input type="password" class="form-control fs-5" name="password" id="password" placeholder="Password123*">
+                        <button type="button" class="toggle-password" id="togglePassword">
+                          <i class="bi bi-eye-slash"></i>
+                        </button>
+                      </div>
                       @error('password')<div class="text-danger">{{ $message }}</div>@enderror
                     </div>
                     <button type="submit" class="btn btn-primary btn-block mt-5 fs-5">Masuk</button>
                 </form>
-                <div class="text-center mt-5">
-                  <div><a href="">Lupa kata sandi?</a></div>
-                </div>
             </div>
         </div>
         <div class="col-lg-7 d-none d-lg-block">
@@ -69,5 +132,19 @@
         </div>
     </div>
   </div>
+
+  <script>
+    const togglePassword = document.getElementById('togglePassword');
+    const password = document.getElementById('password');
+    const icon = togglePassword.querySelector('i');
+
+    togglePassword.addEventListener('click', function() {
+      const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+      password.setAttribute('type', type);
+      
+      icon.classList.toggle('bi-eye');
+      icon.classList.toggle('bi-eye-slash');
+    });
+  </script>
 </body>
 </html>
