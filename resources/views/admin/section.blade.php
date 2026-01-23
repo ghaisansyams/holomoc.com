@@ -63,7 +63,7 @@
           </div>
           <div class="form-group">
             <label>Icon</label>
-            <select class="form-control" name="icon">
+            <select class="form-control select-icon" name="icon">
               <option value="" selected disabled>Select</option>
               @foreach ($icons as $icon)
                 <option value="{{ $icon }}">{{ $icon }}</option>
@@ -99,7 +99,7 @@
           </div>
           <div class="form-group">
             <label>Icon</label>
-            <select class="form-control" name="icon">
+            <select class="form-control select-icon" name="icon">
               <option value="" selected disabled>Select</option>
               @foreach ($icons as $icon)
                 <option value="{{ $icon }}">{{ $icon }}</option>
@@ -117,7 +117,48 @@
 </div>
 @endsection
 @push('scripts')
-  <script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        function formatIcon (icon) {
+        if (!icon.id) {
+            return icon.text;
+        }
+
+        return $(
+            `<span>
+                <i class="${icon.id}" style="margin-right:5px"></i>
+                ${icon.text}
+            </span>`
+        );
+    }
+
+    function initSelectIcon(modal) {
+        modal.find('.select-icon').select2({
+            theme: 'bootstrap-5',
+            width: '100%',
+            dropdownParent: modal,
+            templateResult: formatIcon,
+            templateSelection: formatIcon,
+            escapeMarkup: markup => markup
+        });
+    }
+
+    $('#createModal').on('shown.bs.modal', function () {
+        initSelectIcon($(this));
+    });
+
+    $('#editModal').on('shown.bs.modal', function () {
+        initSelectIcon($(this));
+    });
+
+    $('#createModal, #editModal').on('hidden.bs.modal', function () {
+        $(this).find('.select-icon').select2('destroy');
+    });
+
     $(document).ready(function () {
         $('#dataTable').DataTable({
             processing: true,

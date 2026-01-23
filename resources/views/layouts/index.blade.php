@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdn.datatables.net/2.3.6/css/dataTables.bootstrap4.css">
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/compiled/css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/compiled/css/app-dark.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/compiled/css/themes/dark.css') }}">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/fotorama/4.6.4/fotorama.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/dropzone.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
@@ -37,7 +38,7 @@
             }
             
             #sidebar .sidebar-wrapper.active {
-                width: 300px;
+                width: 350px;
             }
             
             #sidebar .sidebar-wrapper.mini {
@@ -125,7 +126,7 @@
             }
             
             body:has(#sidebar .sidebar-wrapper.active:not(.mini)) #main {
-                margin-left: 300px !important;
+                margin-left: 350px !important;
             }
             
             #sidebar .sidebar-wrapper.mini .sidebar-item.active .sidebar-link {
