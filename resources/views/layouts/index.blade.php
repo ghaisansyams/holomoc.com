@@ -265,9 +265,61 @@
         .logo img {
           width: 120px !important;
         }
+
+        .floating-action-btn {
+            position: fixed;
+            bottom: 60px;
+            right: 0;
+            transform: translateY(50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999999999;
+            text-decoration: none;
+            padding: 20px;
+            gap: 5px;
+        }
+
+        .floating-action-btn .icon-box {
+            width: 50px;
+            height: 50px;
+            background: #2dd4bf;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-action-btn .icon-box i {
+            color: #ffffff;
+            font-size: 25px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-action-btn .text {
+            color: #4AFFF0;
+            font-size: 10px;
+            word-wrap: break-word;
+            max-width: 50px;
+            font-weight: 700;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
+    <a href="{{ route('inquiry') }}" class="floating-action-btn">
+        <div class="icon-box">
+            <i class="bi bi-envelope-fill"></i>
+        </div>
+        <div class="text">
+            GET IN TOUCH
+        </div>
+    </a>
     <script src="assets/static/js/initTheme.js"></script>
     <div id="app">
         <div id="sidebar">
