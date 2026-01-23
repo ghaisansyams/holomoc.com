@@ -254,51 +254,79 @@
         }
 
         .logo img {
-          width: 120px !important;
-        }
+        width: 120px !important;
+    }
 
-        .card-text {
-            overflow-x: auto;
-        }
+    .card-text {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
 
-        .card-text img {
-            max-width: 100% !important;
-            height: auto !important;
-            display: block;
-        }
+    .card-text img {
+        max-width: 100% !important;
+        height: auto !important;
+        display: block;
+    }
 
+    .card-text table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+        border: 1px solid #dee2e6 !important;
+        margin: 15px 0;
+    }
+
+    .card-text table td,
+    .card-text table th {
+        border: 1px solid #dee2e6 !important;
+        padding: 12px !important;
+        word-wrap: break-word !important;
+        word-break: break-word !important;
+        white-space: normal !important;
+    }
+
+    .card-text table th {
+        font-weight: bold;
+        background-color: #f8f9fa;
+    }
+
+    @media (max-width: 768px) {
         .card-text table {
-            border-collapse: collapse !important;
-            width: 100% !important;
+            display: block;
+            overflow-x: auto;
+            font-size: 13px;
         }
 
         .card-text table td,
         .card-text table th {
             padding: 8px !important;
+            min-width: 120px;
         }
+    }
 
-        .card-text table th {
-            font-weight: bold;
-        }
+    .card-text iframe,
+    .card-text video {
+        max-width: 100%;
+        height: auto;
+    }
 
-        @media (max-width: 768px) {
-            .card-text table {
-                display: block;
-                overflow-x: auto;
-                white-space: nowrap;
-            }
-        }
+    .card-text pre {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        background: #f5f5f5;
+        padding: 10px;
+        border-radius: 4px;
+        overflow-x: auto;
+    }
 
-        .card-text iframe,
-        .card-text video {
-            max-width: 100%;
-            height: auto;
-        }
+    .tinymce-content p {
+        margin-bottom: 1em;
+    }
 
-        .card-text pre {
-            white-space: pre-wrap;
-            word-wrap: break-word;
-        }
+    .tinymce-content ul,
+    .tinymce-content ol {
+        margin-left: 20px;
+        margin-bottom: 1em;
+    }
     </style>
 </head>
 <body>
