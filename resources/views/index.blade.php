@@ -11,7 +11,7 @@
         <div class="row g-3" style="margin-bottom: 80px;">
             @foreach ($products as $product)
                 <div class="col-12 col-md-6 d-flex">
-                    <div class="card rounded-3 h-100 mb-0">
+                    <div class="card rounded-3 h-100 mb-0 w-100">
                         <div class="image-1x1 rounded-top-3" style="height:300px; overflow:hidden;">
                             @if($product->images->isNotEmpty())
                                 <img src="{{ Storage::url($product->images->first()->image) }}" class="" style="width:100%; height:100%; object-fit:cover;">
