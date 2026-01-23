@@ -62,14 +62,15 @@
                             </div>
                             <div class="row">
                                 <div class="card-text">
-                                    {!! request()->isSecure()
-                                        ? preg_replace('/(src|href)=["\']?(http:\/\/|\/\/)/i', '$1="https://', $product->description)
-                                        : $product->description
-                                    !!}
+                                    <div class="tinymce-content">
+                                        {!! request()->isSecure()
+                                            ? preg_replace('/(src|href)=["\']?(http:\/\/|\/\/)/i', '$1="https://', $product->description)
+                                            : $product->description
+                                        !!}
+                                    </div>
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>

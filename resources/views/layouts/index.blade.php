@@ -219,39 +219,52 @@
         }
 
         .partnership-slider .slick-slide {
+            height: 100px;
             padding: 0 15px;
             display: flex !important;
             align-items: center;
             justify-content: center;
         }
 
+        .partnership-slider .slick-slide > div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
         .partnership-slider img {
+            display: block;
             max-width: 150px;
-            max-height: 80px;
+            max-height: 60px;
             object-fit: contain;
         }
 
-      .hero-section {
-          position: relative;
-          margin-bottom: 0 !important;
-          padding-bottom: 100px !important;
-      }
+        .hero-section {
+            position: relative;
+            margin-bottom: 0 !important;
+            padding-bottom: 100px !important;
+        }
 
-      #more {
-          position: relative;
-          z-index: 100;
-          margin-top: -140px !important;
-          margin-bottom: 80px !important;
-      }
+        #more {
+            position: relative;
+            z-index: 100;
+            margin-top: -140px !important;
+            margin-bottom: 80px !important;
+        }
 
-      #more .card {
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-          border: none;
-      }
+        #more .card {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border: none;
+        }
 
-      html {
-          scroll-behavior: smooth;
-      }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .logo img {
+          width: 120px !important;
+        }
     </style>
 </head>
 <body>
@@ -426,22 +439,42 @@
                 <div class="row g-3">
                   <div class="col-6 col-md-3">
                     <div class="card mb-0">
-                      <div class="card-body" style="height: 130px;"></div>
+                      <div class="card-body d-flex flex-column justify-content-center align-items-center text-center" style="height: 130px;">
+                          <div>
+                            <i class="bi bi-star-fill fs-2"></i>
+                            <div>Commercial</div>
+                          </div>
+                      </div>
                     </div>
                   </div>
                   <div class="col-6 col-md-3">
                     <div class="card mb-0">
-                      <div class="card-body" style="height: 130px;"></div>
+                      <div class="card-body d-flex flex-column justify-content-center align-items-center text-center" style="height: 130px;">
+                          <div>
+                            <i class="bi bi-star-fill fs-2"></i>
+                            <div>Commercial</div>
+                          </div>
+                      </div>
                     </div>
                   </div>
                   <div class="col-6 col-md-3">
                     <div class="card mb-0">
-                      <div class="card-body" style="height: 130px;"></div>
+                      <div class="card-body d-flex flex-column justify-content-center align-items-center text-center" style="height: 130px;">
+                          <div>
+                            <i class="bi bi-star-fill fs-2"></i>
+                            <div>Commercial</div>
+                          </div>
+                      </div>
                     </div>
                   </div>
                   <div class="col-6 col-md-3">
                     <div class="card mb-0">
-                      <div class="card-body" style="height: 130px;"></div>
+                      <div class="card-body d-flex flex-column justify-content-center align-items-center text-center" style="height: 130px;">
+                          <div>
+                            <i class="bi bi-star-fill fs-2"></i>
+                            <div>Commercial</div>
+                          </div>
+                      </div>
                     </div>
                   </div>
                 </div>

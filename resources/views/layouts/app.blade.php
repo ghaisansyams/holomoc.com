@@ -231,27 +231,81 @@
             object-fit: contain;
         }
 
-      .hero-section {
-          position: relative;
-          margin-bottom: 0 !important;
-          padding-bottom: 100px !important;
-      }
+        .hero-section {
+            position: relative;
+            margin-bottom: 0 !important;
+            padding-bottom: 100px !important;
+        }
 
-      #more {
-          position: relative;
-          z-index: 100;
-          margin-top: -140px !important;
-          margin-bottom: 80px !important;
-      }
+        #more {
+            position: relative;
+            z-index: 100;
+            margin-top: -140px !important;
+            margin-bottom: 80px !important;
+        }
 
-      #more .card {
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-          border: none;
-      }
+        #more .card {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border: none;
+        }
 
-      html {
-          scroll-behavior: smooth;
-      }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .logo img {
+          width: 120px !important;
+        }
+
+        /* Untuk wrapper konten TinyMCE */
+        .card-text {
+            overflow-x: auto;
+        }
+
+        /* Images responsive */
+        .card-text img {
+            max-width: 100% !important;
+            height: auto !important;
+            display: block;
+        }
+
+        /* Tables responsive */
+        /* Untuk semua table di konten TinyMCE */
+.card-text table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+}
+
+.card-text table td,
+.card-text table th {
+    padding: 8px !important;
+}
+
+.card-text table th {
+    font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .card-text table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+        /* Video/iframe responsive */
+        .card-text iframe,
+        .card-text video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Preserve whitespace untuk pre/code */
+        .card-text pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
     </style>
 </head>
 <body>

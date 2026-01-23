@@ -1,14 +1,10 @@
-/**
- * TinyMCE Configuration
- * File: public/js/tinymce-config.js
- */
-
 const TinyMCEConfig = {
-    // Default configuration
     default: {
         height: 500,
         menubar: false,
         statusbar: false,
+        skin: 'oxide-dark',
+        content_css: 'dark',
         plugins: [
             'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
             'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
@@ -28,7 +24,6 @@ const TinyMCEConfig = {
         content_style: 'body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 14px }'
     },
 
-    // Simple configuration (less features)
     simple: {
         height: 400,
         menubar: false,
@@ -42,7 +37,6 @@ const TinyMCEConfig = {
             'removeformat code fullscreen help'
     },
 
-    // Minimal configuration (basic features only)
     minimal: {
         height: 300,
         menubar: false,
@@ -50,12 +44,6 @@ const TinyMCEConfig = {
         toolbar: 'undo redo bold italic bullist numlist link'
     },
 
-    /**
-     * Initialize TinyMCE with custom configuration
-     * @param {string} selector - CSS selector for textarea
-     * @param {string} configType - Configuration type: 'default', 'simple', or 'minimal'
-     * @param {object} customConfig - Optional custom configuration to override
-     */
     init: function(selector, configType = 'default', customConfig = {}) {
         const baseConfig = this[configType] || this.default;
         const config = {
@@ -67,30 +55,17 @@ const TinyMCEConfig = {
         tinymce.init(config);
     },
 
-    /**
-     * Initialize multiple TinyMCE instances
-     * @param {array} instances - Array of {selector, configType, customConfig}
-     */
     initMultiple: function(instances) {
         instances.forEach(instance => {
             this.init(instance.selector, instance.configType, instance.customConfig);
         });
     },
 
-    /**
-     * Get content from TinyMCE editor
-     * @param {string} selector - Editor ID (without #)
-     */
     getContent: function(selector) {
         const editor = tinymce.get(selector);
         return editor ? editor.getContent() : '';
     },
 
-    /**
-     * Set content to TinyMCE editor
-     * @param {string} selector - Editor ID (without #)
-     * @param {string} content - Content to set
-     */
     setContent: function(selector, content) {
         const editor = tinymce.get(selector);
         if (editor) {
@@ -98,10 +73,6 @@ const TinyMCEConfig = {
         }
     },
 
-    /**
-     * Save TinyMCE content to textarea
-     * @param {string} selector - Editor ID (without #)
-     */
     save: function(selector) {
         const editor = tinymce.get(selector);
         if (editor) {
@@ -109,10 +80,6 @@ const TinyMCEConfig = {
         }
     },
 
-    /**
-     * Remove TinyMCE instance
-     * @param {string} selector - Editor ID (without #)
-     */
     remove: function(selector) {
         const editor = tinymce.get(selector);
         if (editor) {
@@ -120,26 +87,16 @@ const TinyMCEConfig = {
         }
     },
 
-    /**
-     * Reset TinyMCE editor content
-     * @param {string} selector - Editor ID (without #)
-     */
     reset: function(selector) {
         this.setContent(selector, '');
     },
 
-    /**
-     * Close all TinyMCE popups/dialogs
-     */
     closePopups: function() {
         if (tinymce.activeEditor) {
             tinymce.activeEditor.windowManager.close();
         }
     },
 
-    /**
-     * Close all TinyMCE popups for all editors
-     */
     closeAllPopups: function() {
         tinymce.editors.forEach(editor => {
             if (editor.windowManager) {
@@ -149,5 +106,4 @@ const TinyMCEConfig = {
     }
 };
 
-// Make it available globally
 window.TinyMCEConfig = TinyMCEConfig;
