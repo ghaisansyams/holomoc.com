@@ -1,71 +1,49 @@
-@extends('templates.authentications')
+@extends('layouts.auth')
 @section('title', 'Reset Password')
 @section('content')
-<div class="container">
-  <div class="row justify-content-center">
-    <div class="col-12 col-md-6">
-      <div class="title">
-        <img src="{{ asset('pd.png') }}" alt="Logo">
-        <h1>Reset Kata Sandi</h1>
-        <p>Silakan masukkan kata sandi baru Anda untuk mengatur ulang akun Anda.</p>
-      </div>
-    </div>
+<div class="fs-3 fw-bold mb-3">Reset Password.</div>
+<p class="fs-5 text-muted mb-5">Create a new password for your account.</p>
+
+@if (Session::get('success'))
+  <div class="alert alert-important alert-primary" role="alert">
+    {{ Session::get('success') }}
   </div>
+@endif
 
-  <form method="POST" action="{{ route('post-reset-password') }}">
-    @csrf
-    <div class="row g-4 justify-content-center">
-      <div class="col-12 col-md-6">
-        <div class="pricing-card p-4 h-100">
-          <h4 class="mb-3">Formulir Ubah Kata Sandi</h4>
-          <div class="info mb-3">
-            Pastikan kata sandi baru Anda kuat dan berbeda dari sebelumnya.
-          </div>
+@if (Session::get('error'))
+  <div class="alert alert-danger">
+    {{ Session::get('error') }}
+  </div>
+@endif
 
-          <div>
-            @if(Session::get('success'))
-              <div class="alert alert-important alert-primary" role="alert">
-                {{ Session::get('success') }}
-              </div>
-            @endif
-          
-            @if(Session::get('error'))
-              <div class="alert alert-important alert-danger" role="alert">
-                {{ Session::get('error') }}
-              </div>
-            @endif
-          </div>
+<form method="POST" action="{{ route('post-reset-password') }}">
+  @csrf
+    <input type="hidden" name="token" value="{{ $token }}">
+    <input type="hidden" name="email" value="{{ $email }}">
 
-          <input type="hidden" name="token" value="{{ $token }}">
-          <input type="hidden" name="email" value="{{ $email }}">
-
-          <div class="mb-3">
-            <label for="password" class="form-label">Kata Sandi Baru</label>
-            <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" required>
-            <div class="form-text">
-              Kata sandi minimal 8 karakter dan harus mengandung huruf besar, huruf kecil, angka, dan simbol (@$!%*#?&).
-            </div>
-            @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
-          </div>
-
-          <div class="mb-3">
-            <label for="password_confirmation" class="form-label">Konfirmasi Kata Sandi</label>
-            <input type="password" class="form-control @error('password_confirmation') is-invalid @enderror" name="password_confirmation" required>
-            <div class="form-text">
-              Masukkan kembali kata sandi yang sama untuk konfirmasi.
-            </div>
-            @error('password_confirmation')<div class="invalid-feedback">{{ $message }}</div>@enderror
-          </div>
-
-
-          <button type="submit" class="btn btn-primary btn-package w-100">Reset Kata Sandi</button>
-
-          <div class="text-center small mt-3">
-            <a href="{{ route('login') }}">Kembali ke halaman masuk</a>
-          </div>
+    <div class="form-group">
+        <div class="password-wrapper">
+        <input type="password" class="form-control fs-5 password-input" name="password" placeholder="Include uppercase, number, and symbol." value="{{ old('password') }}">
+        <button type="button" class="toggle-password">
+            <i class="bi bi-eye-slash"></i>
+        </button>
         </div>
-      </div>
+        @error('password')<div class="text-danger">{{ $message }}</div>@enderror
     </div>
-  </form>
+
+    <div class="form-group">
+        <div class="password-wrapper">
+        <input type="password" class="form-control fs-5 password-input" name="password_confirmation" placeholder="Please enter the same password again" value="{{ old('password_confirmation') }}">
+        <button type="button" class="toggle-password">
+            <i class="bi bi-eye-slash"></i>
+        </button>
+        </div>
+        @error('password_confirmation')<div class="text-danger">{{ $message }}</div>@enderror
+    </div>
+    <button type="submit" class="btn btn-primary btn-block fs-5">Reset Password</button>
+</form>
+
+<div class="text-center mt-5">
+  <div class="fs-5 text-muted">Already have an account? <a href="{{ route('login') }}" class="font-bold">Log in</a>.</div>
 </div>
 @endsection

@@ -13,11 +13,13 @@ use Illuminate\Support\Facades\Mail;
 
 class LoginController extends Controller
 {
-    public function login() {
+    public function login()
+    {
         return view('login');
     }
 
-    public function postLogin(Request $request) {
+    public function postLogin(Request $request)
+    {
         try {
             $request->validate([
                 'email' => 'required|email|exists:users,email',

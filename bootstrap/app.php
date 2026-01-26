@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -11,14 +12,33 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->redirectGuestsTo(fn () => route('login'));
-        $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
+        $middleware->redirectGuestsTo(function ($request) {
+            if ($request->is('admin/*')) {
+                return route('admin.login');
+            }
+
+            return route('login');
+        });
+
+        $middleware->redirectUsersTo(function () {
+            $user = Auth::user();
+
+            if ($user->role == 0) {
+                return route('admin.dashboard');
+            }
+
+            if ($user->role == 1) {
+                return route('index');
+            }
+
+            return route('login');
+        });
         
         $middleware->alias([
             'disableBack' => \App\Http\Middleware\DisableBack::class,
             'disableRedirect' => \App\Http\Middleware\DisableRedirect::class,
             'admin' => \App\Http\Middleware\Admin::class,
-            'member' => \App\Http\Middleware\Member::class,
+            'user' => \App\Http\Middleware\User::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

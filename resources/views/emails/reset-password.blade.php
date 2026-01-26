@@ -1,89 +1,54 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Password Reset Request</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 20px;
-      background: #f7f7f7;
-      font-family: Arial, sans-serif;
-      color: #333;
-    }
-    .card {
-      max-width: 600px;
-      margin: auto;
-      background: #fff;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    }
-    .card-header {
-      background-color: #6777EF;
-      color: #fff;
-      padding: 30px 20px;
-      text-align: center;
-    }
-    .card-header h1 {
-      margin: 0;
-      font-size: 24px;
-    }
-    .card-body {
-      padding: 30px 25px;
-    }
-    .logo {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    .logo img {
-      height: 70px;
-    }
-    .btn {
-      display: inline-block;
-      padding: 12px 24px;
-      background-color: #6777EF;
-      color: #fff !important;
-      text-decoration: none;
-      border-radius: 6px;
-      font-weight: bold;
-    }
-    .footer {
-      margin-top: 30px;
-      font-size: 0.85em;
-      color: #999;
-      text-align: center;
-      padding-bottom: 10px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Your Password</title>
 </head>
-<body>
-  <div class="card">
-    <div class="card-header">
-      <h1>Password Reset Request</h1>
-    </div>
-    <div class="card-body">
-      <div class="logo">
-        <img src="{{ config('app.url') . '/' . env('APP_LOGO', '') }}" alt="">
-      </div>
+<body style="margin:0; padding:0; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background-color:#1a1d2e;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#1a1d2e;">
+        <tr>
+            <td style="padding:40px 20px;">
 
-      <p>Hi {{ $user->name ?? 'User' }},</p>
+                <table width="100%" cellpadding="0" cellspacing="0" style="margin:0 auto 20px; max-width:600px;">
+                    <tr>
+                        <td align="center">
+                            <img src="{{ asset('holomoc.png') }}" alt="" style="max-width:140px; height:auto;">
+                        </td>
+                    </tr>
+                </table>
 
-      <p>We received a request to reset your account password on <strong>{{ config('app.name') }}</strong>. If this was you, please click the button below to create a new password.</p>
+                <table width="100%" cellpadding="0" cellspacing="0" style="margin:0 auto; max-width:600px; background-color:#252837; border-radius:10px; padding:30px; box-sizing:border-box;">
+                    <tr>
+                        <td align="center">
+                            <h1 style="color:#ffffff; font-size:24px; margin:0 0 10px; font-weight:600;">
+                                Reset Your Password
+                            </h1>
 
-      <div style="text-align: center; margin: 24px 0;">
-        <a href="{{ $setNewPasswordURL ?? '' }}" class="btn">Create New Password</a>
-      </div>
+                            <p style="color:#9ca3af; font-size:14px; line-height:1.6; margin:0 0 25px; max-width:480px;">
+                                You are receiving this email because we received a password reset request for your account. Click the button below to reset your password.
+                            </p>
 
-      <p style="color: #666; font-size: 0.95em;">
-        If you did not initiate this request, no further action is needed and your current password will remain unchanged.
-      </p>
+                            <a href="{{ $url }}"
+                               style="display:inline-block; background-color:#6366f1; color:#ffffff; text-decoration:none; padding:12px 26px; border-radius:8px; font-size:14px; font-weight:600; word-break:break-all;">
+                                Reset Password
+                            </a>
+                        </td>
+                    </tr>
+                </table>
 
-      <p style="margin-top: 30px; font-size: 0.95em;">Thank you,<br>The {{ config('app.name') }} Team</p>
-    </div>
-    <div class="footer">
-      &copy; {{ date('Y') }} {{ config('app.name') }}. All rights reserved.
-    </div>
-  </div>
+                <table width="100%" cellpadding="0" cellspacing="0" style="margin:20px auto 0; max-width:600px;">
+                    <tr>
+                        <td align="center">
+                            <p style="color:#6b7280; font-size:12px; margin:0;">
+                                Copyright {{ date('Y') }} {{ config('app.name') }}. All Rights Reserved.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+        </tr>
+    </table>
 </body>
 </html>

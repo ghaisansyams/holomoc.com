@@ -1,55 +1,31 @@
-@extends('templates.authentications')
-@section('title', 'Lupa Password')
+@extends('layouts.auth')
+@section('title', 'Forgot Password')
 @section('content')
-<div class="container">
-  <div class="row justify-content-center">
-    <div class="col-12 col-md-6">
-      <div class="title">
-        <img src="{{ asset('pd.png') }}" alt="Logo">
-        <h1>Lupa Kata Sandi</h1>
-        <p>Masukkan alamat email Anda, kami akan mengirimkan link untuk mengatur ulang kata sandi Anda.</p>
-      </div>
-    </div>
+<div class="fs-3 fw-bold mb-3">Forgot Password.</div>
+<p class="fs-5 text-muted mb-5">Please enter your email address. A password reset link will be sent to your email.</p>
+
+@if (Session::get('success'))
+  <div class="alert alert-important alert-primary" role="alert">
+    {{ Session::get('success') }}
   </div>
+@endif
 
-  <form method="POST" action="{{ route('post-forgot-password') }}">
-    @csrf
-    <div class="row g-4 justify-content-center">
-      <div class="col-12 col-md-6">
-        <div class="pricing-card p-4 h-100">
-          <h4 class="mb-3">Formulir Permintaan Reset</h4>
-          <div class="info mb-3">
-            Pastikan email yang Anda masukkan adalah email yang terdaftar di sistem kami.
-          </div>
+@if (Session::get('error'))
+  <div class="alert alert-danger">
+    {{ Session::get('error') }}
+  </div>
+@endif
 
-          <div>
-            @if(Session::get('success'))
-              <div class="alert alert-important alert-primary" role="alert">
-                {{ Session::get('success') }}
-              </div>
-            @endif
-          
-            @if(Session::get('error'))
-              <div class="alert alert-important alert-danger" role="alert">
-                {{ Session::get('error') }}
-              </div>
-            @endif
-          </div>
-
-          <div class="mb-3">
-            <label for="email" class="form-label">Alamat Email</label>
-            <input type="email" class="form-control @error('email') is-invalid @enderror" name="email" id="email" required>
-            @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-package w-100">Kirim Tautan Reset</button>
-
-          <div class="text-center small mt-3">
-            <a href="{{ route('login') }}">Kembali ke halaman masuk</a>
-          </div>
-        </div>
-      </div>
+<form method="POST" action="{{ route('post-forgot-password') }}">
+  @csrf
+    <div class="form-group">
+      <input type="email" class="form-control fs-5" name="email" placeholder="johndoe@example.com" value="{{ old('email') }}">
+      @error('email')<div class="text-danger">{{ $message }}</div>@enderror
     </div>
-  </form>
+    <button type="submit" class="btn btn-primary btn-block fs-5">Request Reset Password Link</button>
+</form>
+
+<div class="text-center mt-5">
+  <div class="fs-5 text-muted">Already have an account? <a href="{{ route('login') }}" class="font-bold">Log in</a>.</div>
 </div>
 @endsection
