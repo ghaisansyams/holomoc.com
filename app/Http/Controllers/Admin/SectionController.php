@@ -41,6 +41,7 @@ class SectionController extends Controller
         try {
             $request->validate([
                 'name' => 'required',
+                'icon' => 'required',
             ]);
 
             $data = [
@@ -79,6 +80,7 @@ class SectionController extends Controller
 
             $request->validate([
                 'name' => 'required',
+                'icon' => 'required',
             ]);
 
             $data = [

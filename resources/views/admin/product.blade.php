@@ -1,52 +1,51 @@
 @extends('layouts.app')
 @section('title', 'Product')
 @section('content')
-<div class="page-heading">
-    <div class="page-title">
-        <div class="row">
-            <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Product</h3>
-                <p class="text-subtitle text-muted"></p>
+<div class="page-title">
+    <div class="row mb-3">
+        <div class="col-12 col-md-6 order-md-1 order-last">
+            <h3>Product</h3>
+        </div>
+        <div class="col-12 col-md-6 order-md-2 order-first">
+            <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
+                    <li class="breadcrumb-item" aria-current="page">Product</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+<section class="section">
+    <div class="card">
+        <div class="card-content">
+            <div class="card-header">
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal"><i class="fas fa-plus"></i> Create</button>
             </div>
-            <div class="col-12 col-md-6 order-md-2 order-first">
-                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                        <li class="breadcrumb-item" aria-current="page">Product</li>
-                    </ol>
-                </nav>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="dataTable" class="table table-lg">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Section</th>
+                                <th>Category</th>
+                                <th>Thumbnail</th>
+                                <th>Name</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
-    <section class="section">
-        <div class="card">
-            <div class="card-content">
-                <div class="card-header">
-                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal"><i class="fas fa-plus"></i> Create</button>
-                </div>
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table id="dataTable" class="table table-lg">
-                            <thead>
-                                <tr>
-                                    <th>No.</th>
-                                    <th>Category</th>
-                                    <th>Name</th>
-                                    <th>Product Summary</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-</div>
-
+</section>
+@endsection
+@section('modal')
 <div class="modal fade" id="createModal" data-bs-backdrop="static" aria-hidden="true">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
@@ -56,33 +55,42 @@
             <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <form id="createForm">
+      <form id="createForm" enctype="multipart/form-data" autocomplete="off">
         @csrf
         <div class="modal-body">
           <div class="form-group">
             <label>Category *</label>
-            <select class="form-control" name="category_id">
+            <select class="form-control select2" name="category_id">
               <option value="" selected disabled>Select</option>
               @foreach ($categories as $category)
                 <option value="{{ $category->id }}">{{ $category->name }}</option>
               @endforeach
             </select>
+            <div class="invalid-feedback"></div>
           </div>
+
           <div class="form-group">
             <label>Name *</label>
             <input type="text" class="form-control" name="name">
+            <div class="invalid-feedback"></div>
           </div>
+
           <div class="form-group">
             <label>Description *</label>
             <textarea id="createDescription" class="form-control" name="description"></textarea>
+            <div class="invalid-feedback"></div>
           </div>
+
           <div class="form-group">
             <label>Product Summary *</label>
             <textarea class="form-control" name="product_summary" rows="5" placeholder="Short summary of this product"></textarea>
+            <div class="invalid-feedback"></div>
           </div>
+
           <div class="form-group">
             <label>Image *</label>
             <div id="createDropzone" class="dropzone"></div>
+            <div class="invalid-feedback"></div>
           </div>
         </div>
         <div class="modal-footer">
@@ -103,34 +111,43 @@
             <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <form id="editForm" data-bs-id="">
+      <form id="editForm" data-bs-id="" enctype="multipart/form-data" autocomplete="off">
         @csrf
         @method('PUT')
         <div class="modal-body">
           <div class="form-group">
             <label>Category *</label>
-            <select class="form-control" name="category_id">
+            <select class="form-control select2" name="category_id">
               <option value="" selected disabled>Select</option>
               @foreach ($categories as $category)
                 <option value="{{ $category->id }}">{{ $category->name }}</option>
               @endforeach
             </select>
+            <div class="invalid-feedback"></div>
           </div>
+
           <div class="form-group">
             <label>Name *</label>
             <input type="text" class="form-control" name="name">
+            <div class="invalid-feedback"></div>
           </div>
+
           <div class="form-group">
             <label>Description *</label>
             <textarea id="editDescription" class="form-control" name="description"></textarea>
+            <div class="invalid-feedback"></div>
           </div>
+
           <div class="form-group">
             <label>Product Summary *</label>
             <textarea class="form-control" name="product_summary" rows="5" placeholder="Short summary of this product"></textarea>
+            <div class="invalid-feedback"></div>
           </div>
+
           <div class="form-group">
             <label>Image</label>
             <div id="editDropzone" class="dropzone"></div>
+            <div class="invalid-feedback"></div>
           </div>
         </div>
         <div class="modal-footer">
@@ -142,7 +159,7 @@
   </div>
 </div>
 @endsection
-@push('scripts')
+@push('script')
 <script>
     Dropzone.autoDiscover = false;
     var createDropzone;
@@ -161,6 +178,8 @@
             ordering: true,
             info: true,
             autoWidth: true,
+            scrollX: true,
+            responsive: false,
             ajax: "{{ route('admin.product.index') }}",
             columns: [
                 {
@@ -172,9 +191,10 @@
                     return meta.row + 1;
                   }
                 },
-                { data: 'category', name: 'category', className: 'align-middle', },
-                { data: 'name', name: 'name', className: 'align-middle', },
-                { data: 'product_summary', name: 'product_summary', className: 'align-middle', },
+                { data: 'section', name: 'section', className: 'align-middle' },
+                { data: 'category', name: 'category', className: 'align-middle' },
+                { data: 'thumbnail', name: 'thumbnail', className: 'align-middle' },
+                { data: 'name', name: 'name', className: 'align-middle' },
                 { data: 'action', name: 'action', className: 'align-middle', orderable: false, searchable: false }
             ]
         });
@@ -214,20 +234,23 @@
 
     $('#createForm').on('submit', function (e) {
         e.preventDefault();
+        $.LoadingOverlay("show");
+
+        // Clear previous errors
+        $(this).find('.invalid-feedback').text('');
 
         var files = createDropzone.getAcceptedFiles();
         if (files.length === 0) {
+            $.LoadingOverlay("hide");
             Swal.fire({
                 icon: 'error',
-                title: 'Error!',
+                title: 'Validation Error!',
                 text: 'Please upload at least one image.',
             });
             return false;
         }
 
         TinyMCEConfig.save('createDescription');
-
-        $.LoadingOverlay("show");
 
         var formData = new FormData(this);
         
@@ -246,6 +269,7 @@
                     Swal.fire({
                         icon: 'success',
                         title: 'Success!',
+                        text: response.message || 'Product created successfully!'
                     });
 
                     $('#createModal').modal('hide');
@@ -262,15 +286,26 @@
 
                 if (xhr.status === 422) {
                     var errors = xhr.responseJSON.errors;
-                    var errorMessage = '';
+                    
                     $.each(errors, function (key, value) {
-                        errorMessage += value[0] + '\n';
+                        var input = $('#createForm [name="' + key + '"]');
+                        var feedback = input.siblings('.invalid-feedback');
+                        if (feedback.length === 0) {
+                            feedback = input.parent().siblings('.invalid-feedback');
+                        }
+                        feedback.text(value[0]).css('display', 'block');
                     });
 
                     Swal.fire({
                         icon: 'error',
+                        title: 'Validation Error!',
+                        text: 'Please check the form and try again.',
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
                         title: 'Error!',
-                        text: errorMessage,
+                        text: 'An error occurred. Please try again.',
                     });
                 }
             }
@@ -334,12 +369,23 @@
                 $('#editForm').attr('data-bs-id', id);
                 $('#editModal').modal('show');
                 $.LoadingOverlay("hide");
+            },
+            error: function() {
+                $.LoadingOverlay("hide");
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error!',
+                    text: 'Failed to load product data.',
+                });
             }
         });
     });
 
     $('#editForm').on('submit', function (e) {
         e.preventDefault();
+        $.LoadingOverlay("show");
+
+        $(this).find('.invalid-feedback').text('');
 
         var allFiles = editDropzone.files;
         var deletedIds = window.deletedImageIds || [];
@@ -353,17 +399,16 @@
         var totalImages = remainingExistingImages.length + newImages.length;
         
         if (totalImages < 1) {
+            $.LoadingOverlay("hide");
             Swal.fire({
                 icon: 'error',
-                title: 'Error!',
+                title: 'Validation Error!',
                 text: 'Product must have at least one image.',
             });
             return false;
         }
 
         TinyMCEConfig.save('editDescription');
-        
-        $.LoadingOverlay("show");
 
         var formData = new FormData(this);
         const id = $(this).attr('data-bs-id');
@@ -392,6 +437,7 @@
                     Swal.fire({
                         icon: 'success',
                         title: 'Success!',
+                        text: response.message || 'Product updated successfully!'
                     });
 
                     $('#editModal').modal('hide');
@@ -407,15 +453,26 @@
 
                 if (xhr.status === 422) {
                     var errors = xhr.responseJSON.errors;
-                    var errorMessage = '';
+                    
                     $.each(errors, function (key, value) {
-                        errorMessage += value[0] + '\n';
+                        var input = $('#editForm [name="' + key + '"]');
+                        var feedback = input.siblings('.invalid-feedback');
+                        if (feedback.length === 0) {
+                            feedback = input.parent().siblings('.invalid-feedback');
+                        }
+                        feedback.text(value[0]).css('display', 'block');
                     });
 
                     Swal.fire({
                         icon: 'error',
+                        title: 'Validation Error!',
+                        text: 'Please check the form and try again.',
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
                         title: 'Error!',
-                        text: errorMessage,
+                        text: 'An error occurred. Please try again.',
                     });
                 }
             }
@@ -440,6 +497,8 @@
             cancelButtonText: 'Cancel'
         }).then((result) => {
             if (result.isConfirmed) {
+                $.LoadingOverlay("show");
+                
                 $.ajax({
                     url: deleteUrl,
                     method: 'DELETE',
@@ -447,10 +506,12 @@
                         _token: '{{ csrf_token() }}',
                     },
                     success: function (response) {
+                        $.LoadingOverlay("hide");
+                        
                         if (response.success) {
                             Swal.fire(
                                 'Success!',
-                                'Data deleted successfully.',
+                                response.message || 'Product deleted successfully.',
                                 'success'
                             );
                             $('#dataTable').DataTable().ajax.reload();
@@ -463,6 +524,7 @@
                         }
                     },
                     error: function (error) {
+                        $.LoadingOverlay("hide");
                         console.log(error)
                         Swal.fire(
                             'Error!',
@@ -475,26 +537,24 @@
         });
     });
 
-    document.getElementById('createModal').addEventListener('hide.bs.modal', function () {
-        TinyMCEConfig.closeAllPopups();
-    })
-    
     document.getElementById('createModal').addEventListener('hidden.bs.modal', function () {
         const form = document.getElementById('createForm')
         form.reset()
-        form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'))
+        form.querySelectorAll('.invalid-feedback').forEach(el => {
+            el.textContent = ''
+            el.style.display = 'none'
+        })
         TinyMCEConfig.reset('createDescription');
         createDropzone.removeAllFiles();
     })
 
-    document.getElementById('editModal').addEventListener('hide.bs.modal', function () {
-        TinyMCEConfig.closeAllPopups();
-    })
-    
     document.getElementById('editModal').addEventListener('hidden.bs.modal', function () {
         const form = document.getElementById('editForm')
         form.reset()
-        form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'))
+        form.querySelectorAll('.invalid-feedback').forEach(el => {
+            el.textContent = ''
+            el.style.display = 'none'
+        })
         TinyMCEConfig.reset('editDescription');
         editDropzone.removeAllFiles();
     })

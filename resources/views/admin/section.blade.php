@@ -1,50 +1,49 @@
 @extends('layouts.app')
 @section('title', 'Section')
 @section('content')
-<div class="page-heading">
-    <div class="page-title">
-        <div class="row">
-            <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Section</h3>
-                <p class="text-subtitle text-muted"></p>
+<div class="page-title">
+    <div class="row mb-3">
+        <div class="col-12 col-md-6 order-md-1 order-last">
+            <h3>Section</h3>
+        </div>
+        <div class="col-12 col-md-6 order-md-2 order-first">
+            <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
+                    <li class="breadcrumb-item" aria-current="page">Section</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+<section class="section">
+    <div class="card">
+        <div class="card-content">
+            <div class="card-header">
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal"><i class="fas fa-plus"></i> Create</button>
             </div>
-            <div class="col-12 col-md-6 order-md-2 order-first">
-                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                        <li class="breadcrumb-item" aria-current="page">Section</li>
-                    </ol>
-                </nav>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="dataTable" class="table table-lg">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Name</th>
+                                <th>Icon</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
-    <section class="section">
-        <div class="card">
-            <div class="card-content">
-                <div class="card-header">
-                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal"><i class="fas fa-plus"></i> Create</button>
-                </div>
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table id="dataTable" class="table table-lg">
-                            <thead>
-                                <tr>
-                                    <th>No.</th>
-                                    <th>Name</th>
-                                    <th>Icon</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-</div>
+</section>
+@endsection
+@section('modal')
 <div class="modal fade" id="createModal" data-bs-backdrop="static" aria-hidden="true">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
@@ -62,7 +61,7 @@
             <input type="text" class="form-control" name="name">
           </div>
           <div class="form-group">
-            <label>Icon</label>
+            <label>Icon *</label>
             <select class="form-control select-icon" name="icon">
               <option value="" selected disabled>Select</option>
               @foreach ($icons as $icon)
@@ -98,7 +97,7 @@
             <input type="text" class="form-control" name="name">
           </div>
           <div class="form-group">
-            <label>Icon</label>
+            <label>Icon *</label>
             <select class="form-control select-icon" name="icon">
               <option value="" selected disabled>Select</option>
               @foreach ($icons as $icon)
@@ -116,49 +115,8 @@
   </div>
 </div>
 @endsection
-@push('scripts')
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css">
-
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-
-    <script>
-        function formatIcon (icon) {
-        if (!icon.id) {
-            return icon.text;
-        }
-
-        return $(
-            `<span>
-                <i class="${icon.id}" style="margin-right:5px"></i>
-                ${icon.text}
-            </span>`
-        );
-    }
-
-    function initSelectIcon(modal) {
-        modal.find('.select-icon').select2({
-            theme: 'bootstrap-5',
-            width: '100%',
-            dropdownParent: modal,
-            templateResult: formatIcon,
-            templateSelection: formatIcon,
-            escapeMarkup: markup => markup
-        });
-    }
-
-    $('#createModal').on('shown.bs.modal', function () {
-        initSelectIcon($(this));
-    });
-
-    $('#editModal').on('shown.bs.modal', function () {
-        initSelectIcon($(this));
-    });
-
-    $('#createModal, #editModal').on('hidden.bs.modal', function () {
-        $(this).find('.select-icon').select2('destroy');
-    });
-
+@push('script')
+<script>
     $(document).ready(function () {
         $('#dataTable').DataTable({
             processing: true,
@@ -169,6 +127,8 @@
             ordering: true,
             info: true,
             autoWidth: true,
+            scrollX: true,
+            responsive: false,
             ajax: "{{ route('admin.section.index') }}",
             columns: [
                 {
@@ -365,5 +325,5 @@
         form.reset()
         form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'))
     })
-  </script>
+</script>
 @endpush

@@ -2,42 +2,39 @@
 
 namespace App\Http\Controllers\Admin;
 
+use Carbon\Carbon;
 use App\Models\User;
-use Illuminate\Support\Str;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Mail;
-use App\Mail\RegisterPaymentSuccessMail;
 use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Validator;
 
 class UserController extends Controller
 {
     public function index(Request $request) {
         if ($request->ajax()) {
-            $data = User::where('role', 1)->orderBy('created_at', 'DESC');
+            $data = User::where('role', 1)->where('status', 1)->orderBy('created_at', 'DESC');
             return DataTables::of($data)
                 ->addIndexColumn()
-                ->addColumn('status', function ($row) {
-                    if ($row->status == 1) {
-                        return '<span class="badge badge-primary">Aktif</span>';
-                    } else {
-                        return '<span class="badge badge-danger">Tidak Aktif</span>';
+                ->addColumn('status_verification', function ($row) {
+                    if ($row->email_verified_at) {
+                        return '<span class="badge bg-primary text-white">Verified</span>';
                     }
+
+                    return '<span class="badge bg-danger text-white">Unverified</span>';
                 })
                 ->addColumn('action', function ($row) {
                     $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px; !important">';
-                    $html .= '<button type="button" class="btn btn-primary edit" data-id="' . $row->id . '">Edit</button>';
-                    if ($row->status == 0) {
-                        $html .= '<button type="button" class="btn btn-danger delete" data-id="' . $row->id . '" style="text-wrap: nowrap;">Delete Permanently</button>';
-                    } else {
-                        $html .= '<button type="button" class="btn btn-danger delete" data-id="' . $row->id . '">Delete</button>';
+                    if (!$row->email_verified_at) {
+                        $html .= '<button type="button" class="btn btn-warning verify" data-id="' . $row->id . '" data-name="' . $row->name . '">Verify</button>';
                     }
+                    $html .= '<button type="button" class="btn btn-primary edit" data-id="' . $row->id . '">Edit</button>';
+                    $html .= '<button type="button" class="btn btn-danger delete" data-id="' . $row->id . '" data-name="' . $row->name . '">Delete</button>';
                     $html .= '</div>';
 
                     return $html;
                 })
-                ->rawColumns(['status', 'action'])
+                ->rawColumns(['status_verification', 'action'])
                 ->make(true);
         }
 
@@ -48,39 +45,47 @@ class UserController extends Controller
 
     public function store(Request $request) {
         try {
-            $request->validate([
-                'name' => 'required',
+            $validator = Validator::make($request->all(), [
+                'name' => 'required|string|max:255',
                 'email' => 'required|email|unique:users,email',
+                'phone_number' => 'required|string|min:10|max:15',
                 'password' => [
                     'required',
-                    'confirmed',
                     'min:8',
-                    'regex:/[a-z]/',
-                    'regex:/[A-Z]/',
-                    'regex:/[0-9]/',
-                    'regex:/[@$!%*#?&]/'
+                    'regex:/^(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/',
+                    'confirmed',
                 ],
-                'phone_number' => 'required',
+            ], [
+                'password.regex' => 'Password must contain at least 1 uppercase letter, 1 number, and 1 symbol.',
             ]);
 
-            $data = [
+            if ($validator->fails()) {
+                return response()->json(['errors' => $validator->errors()], 422);
+            }
+
+            User::create([
                 'name' => $request['name'],
                 'email' => $request['email'],
-                'password' => bcrypt($request['password']),
                 'phone_number' => $request['phone_number'],
-            ];
-
-            User::create($data);
+                'email_verified_at' => Carbon::now(),
+                'password' => bcrypt($request['password']),
+                'role' => 1,
+                'status' => 1,
+            ]);
 
             return response()->json(['success' => true]);
-        } catch (\Illuminate\Validation\ValidationException $e) {
-            return response()->json(['errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
     public function show($id) {
         $user = User::find($id);
-        if (!$user) return response()->json(['error' => 'User not found.'], 404);
+
+        if (!$user) {
+            return response()->json(['error' => 'User not found.'], 404);
+        }
+
         return response()->json($user);
     }
 
@@ -89,42 +94,44 @@ class UserController extends Controller
     public function update(Request $request, $id) {
         try {
             $user = User::find($id);
-            if (!$user) return response()->json(['error' => 'User not found.'], 404);
 
+            if (!$user) {
+                return response()->json(['error' => 'User not found.'], 404);
+            }
 
-            $request->validate([
-                'name' => 'required',
+            $validator = Validator::make($request->all(), [
+                'name' => 'required|string|max:255',
                 'email' => 'required|email|unique:users,email,' . $id,
+                'phone_number' => 'required|string|min:10|max:15',
                 'password' => [
                     'nullable',
-                    'confirmed',
                     'min:8',
-                    'regex:/[a-z]/',
-                    'regex:/[A-Z]/',
-                    'regex:/[0-9]/',
-                    'regex:/[@$!%*#?&]/'
+                    'regex:/^(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/',
+                    'confirmed',
                 ],
-                'phone_number' => 'required',
+            ], [
+                'password.regex' => 'Password must contain at least 1 uppercase letter, 1 number, and 1 symbol.',
             ]);
+
+            if ($validator->fails()) {
+                return response()->json(['errors' => $validator->errors()], 422);
+            }
 
             $data = [
                 'name' => $request['name'],
                 'email' => $request['email'],
                 'phone_number' => $request['phone_number'],
-                'status' => $request['status'],
             ];
 
-            if ($request->password) {
-                $data['password'] = bcrypt($request->password);
+            if ($request->filled('password')) {
+                $data['password'] = bcrypt($request['password']);
             }
 
             $user->update($data);
 
             return response()->json(['success' => true]);
-
-            return response()->json(['success' => true]);
-        } catch (\Illuminate\Validation\ValidationException $e) {
-            return response()->json(['errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
@@ -136,17 +143,36 @@ class UserController extends Controller
                 return response()->json(['success' => false, 'message' => 'User not found.'], 404);
             }
 
-            if ($user->status == 0) {
-                $user->delete();
-            } else {
-                $user->update([
-                    'status' => 0,
-                ]);
-            }
+            $user->update([
+                'status' => 0,
+            ]);
 
             return response()->json(['success' => true]);
         } catch (\Illuminate\Validation\ValidationException $e) {
             return response()->json(['errors' => $e->errors()], 422);
+        }
+    }
+
+    public function verify($id) {
+        try {
+            $user = User::find($id);
+
+            if (!$user) {
+                return response()->json(['success' => false, 'message' => 'User not found.'], 404);
+            }
+
+            if ($user->email_verified_at) {
+                return response()->json(['success' => false, 'message' => 'User already verified.'], 400);
+            }
+
+            $user->update([
+                'email_verified_at' => now(),
+                'email_verification_token' => null,
+            ]);
+
+            return response()->json(['success' => true]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
         }
     }
 }

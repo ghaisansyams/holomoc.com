@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-
+  @stack('style')
   <style>
     * {
       font-family: "Inter", sans-serif !important;
@@ -135,7 +135,7 @@
 
   <script src="{{ asset('vendor/mazer/dist/assets/extensions/jquery/jquery.min.js') }}"></script>
   <script src="{{ asset('vendor/loadingoverlay.min.js') }}"></script>
-  @stack('scripts')
+  @stack('script')
   <script>
     document.querySelectorAll('.toggle-password').forEach(button => {
       button.addEventListener('click', function () {

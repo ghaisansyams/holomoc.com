@@ -2,8 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\Setting;
 use App\Models\User;
+use App\Models\Format;
+use App\Models\Setting;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -14,7 +15,13 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Admin',
                 'email' => 'admin@holomoc.com',
-                'password' => bcrypt('Admin123*'),
+                'password' => bcrypt('admiN123*'),
+                'role' => 0,
+            ],
+            [
+                'name' => 'Angga',
+                'email' => 'angga@ferdani.com',
+                'password' => bcrypt('anggA123*'),
                 'role' => 0,
             ],
         ];
@@ -30,5 +37,14 @@ class DatabaseSeeder extends Seeder
         ];
 
         Setting::insert($settings);
+
+        $formats = [
+            ['extension' => '.obj'],
+            ['extension' => '.skp'],
+            ['extension' => '.fbx'],
+            ['extension' => '.max'],
+        ];
+
+        Format::insert($formats);
     }
 }

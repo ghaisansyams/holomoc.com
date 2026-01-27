@@ -107,7 +107,7 @@
     </section>
 </div>
 @endsection
-@push('scripts')
+@push('script')
     <script>
         $('#inquiryForm').on('submit', function (e) {
             e.preventDefault();

@@ -57,7 +57,6 @@ return [
     'bi bi-key-fill',
 
     'bi bi-folder-fill',
-    'bi bi-folder2-open-fill',
     'bi bi-cloud-fill',
     'bi bi-cloud-arrow-up-fill',
     'bi bi-cloud-arrow-down-fill',

@@ -9,17 +9,34 @@ use App\Models\ProductImage;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
     public function index(Request $request) {
         if ($request->ajax()) {
-            $data = Product::with('category')->where('status', 1)->orderBy('created_at', 'DESC');
+            $data = Product::with('category.section', 'category', 'images')->where('status', 1)->orderBy('created_at', 'DESC');
             return DataTables::of($data)
                 ->addIndexColumn()
+                ->addColumn('section', function ($row) {
+                    return $row->category && $row->category->section ? $row->category->section->name : '-';
+                })
                 ->addColumn('category', function ($row) {
                     return $row->category ? $row->category->name : '-';
+                })
+                ->addColumn('thumbnail', function ($row) {
+                    $image = $row->images->first();
+
+                    if ($image) {
+                        return '<img src="' . Storage::url($image->image) . '" 
+                                alt="" 
+                                width="100" 
+                                height="70"
+                                style="object-fit: cover;">';
+                    }
+
+                    return '-';
                 })
                 ->addColumn('action', function ($row) {
                     $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px; !important">';
@@ -29,48 +46,47 @@ class ProductController extends Controller
 
                     return $html;
                 })
-                ->rawColumns(['action'])
+                ->rawColumns(['thumbnail', 'action'])
                 ->make(true);
         }
 
         $categories = Category::where('status', 1)->get();
 
-        return view('admin.product', compact(
-            'categories',
-        ));
+        return view('admin.product', compact('categories'));
     }
 
     public function create() {}
 
     public function store(Request $request) {
         try {
-            $request->validate([
+            $validator = Validator::make($request->all(), [
                 'category_id' => 'required|exists:categories,id',
-                'slug' => $this->generateUniqueSlug(Product::class, $request->name),
-                'name' => 'required',
-                'description' => 'required',
-                'product_summary' => 'required|max:255',
+                'name' => 'required|string|max:255',
+                'description' => 'required|string',
+                'product_summary' => 'required|string|max:255',
                 'images' => 'required|array|min:1',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048'
             ]);
 
-            $data = [
+            if ($validator->fails()) {
+                return response()->json(['errors' => $validator->errors()], 422);
+            }
+
+            $product = Product::create([
                 'category_id' => $request['category_id'],
                 'name' => $request['name'],
                 'slug' => $this->generateUniqueSlug(Product::class, $request->name),
                 'description' => $request['description'],
                 'product_summary' => $request['product_summary'],
-            ];
-
-            $product = Product::create($data);
+            ]);
 
             if ($request->hasFile('images')) {
                 $this->uploadProductImages($request->file('images'), $product->id);
             }
 
             return response()->json(['success' => true]);
-        } catch (\Illuminate\Validation\ValidationException $e) {
-            return response()->json(['errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
@@ -105,16 +121,20 @@ class ProductController extends Controller
                 return response()->json(['error' => 'Product not found.'], 404);
             }
 
-            $request->validate([
+            $validator = Validator::make($request->all(), [
                 'category_id' => 'required|exists:categories,id',
-                'name' => 'required',
-                'description' => 'required',
-                'product_summary' => 'required|max:255',
+                'name' => 'required|string|max:255',
+                'description' => 'required|string',
+                'product_summary' => 'required|string|max:255',
                 'images' => 'nullable|array',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
                 'deleted_images' => 'nullable|array',
                 'deleted_images.*' => 'integer|exists:product_images,id'
             ]);
+
+            if ($validator->fails()) {
+                return response()->json(['errors' => $validator->errors()], 422);
+            }
 
             $currentImagesCount = $product->images()->count();
             $deletedImagesCount = $request->has('deleted_images') ? count($request->deleted_images) : 0;
@@ -128,19 +148,13 @@ class ProductController extends Controller
                 ], 422);
             }
 
-            $data = [
+            $product->update([
                 'category_id' => $request['category_id'],
                 'name' => $request['name'],
-                'slug' => $this->generateUniqueSlug(
-                    Product::class,
-                    $request->name,
-                    $product->id
-                ),
+                'slug' => $this->generateUniqueSlug(Product::class, $request->name, $product->id),
                 'description' => $request['description'],
                 'product_summary' => $request['product_summary'],
-            ];
-
-            $product->update($data);
+            ]);
 
             if ($request->has('deleted_images') && !empty($request->deleted_images)) {
                 $this->deleteProductImages($request->deleted_images);
@@ -151,8 +165,8 @@ class ProductController extends Controller
             }
 
             return response()->json(['success' => true]);
-        } catch (\Illuminate\Validation\ValidationException $e) {
-            return response()->json(['errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
@@ -169,8 +183,8 @@ class ProductController extends Controller
             ]);
 
             return response()->json(['success' => true]);
-        } catch (\Illuminate\Validation\ValidationException $e) {
-            return response()->json(['errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
@@ -192,10 +206,8 @@ class ProductController extends Controller
         $imageName = '';
 
         do {
-            $imageName = \Illuminate\Support\Str::random(16) . '.' . $image->getClientOriginalExtension();
-
+            $imageName = Str::random(16) . '.' . $image->getClientOriginalExtension();
             $imagePath = $folder . '/' . $imageName;
-
         } while (ProductImage::where('image', $imagePath)->exists());
 
         Storage::disk('public')->put($imagePath, file_get_contents($image));

@@ -1,0 +1,245 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Models\Game;
+use App\Models\Category;
+use Illuminate\Support\Str;
+use App\Models\ProductImage;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Models\GameImage;
+use Illuminate\Support\Facades\Storage;
+use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Validator;
+
+class GameController extends Controller
+{
+    public function index(Request $request) {
+        if ($request->ajax()) {
+            $data = Game::with('gameImages')->where('status', 1)->orderBy('created_at', 'DESC');
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->addColumn('thumbnail', function ($row) {
+                    $image = $row->gameImages->first();
+
+                    if ($image) {
+                        return '<img src="' . Storage::url($image->image) . '" 
+                                alt="" 
+                                width="100" 
+                                height="70"
+                                style="object-fit: cover;">';
+                    }
+
+                    return '-';
+                })
+                ->addColumn('action', function ($row) {
+                    $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px; !important">';
+                    $html .= '<button type="button" class="btn btn-primary edit" data-id="' . $row->id . '">Edit</button>';
+                    $html .= '<button type="button" class="btn btn-danger delete" data-id="' . $row->id . '" data-name="' . $row->name . '">Delete</button>';
+                    $html .= '</div>';
+
+                    return $html;
+                })
+                ->rawColumns(['thumbnail', 'action'])
+                ->make(true);
+        }
+
+        return view('admin.game');
+    }
+
+    public function create() {}
+
+    public function store(Request $request) {
+        try {
+            $validator = Validator::make($request->all(), [
+                'name' => 'required|string|max:255',
+                'description' => 'required|string',
+                'summary' => 'required|string|max:255',
+                'images' => 'required|array|min:1',
+                'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+                'download_url' => 'required|string',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json(['errors' => $validator->errors()], 422);
+            }
+
+            $game = Game::create([
+                'name' => $request['name'],
+                'slug' => $this->generateUniqueSlug(Game::class, $request->name),
+                'description' => $request['description'],
+                'summary' => $request['summary'],
+                'download_url' => $request['download_url'],
+            ]);
+
+            if ($request->hasFile('images')) {
+                $this->uploadImages($request->file('images'), $game->id);
+            }
+
+            return response()->json(['success' => true]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function show($id) {
+        $game = Game::with('gameImages')->find($id);
+
+        if (!$game) {
+            return response()->json(['error' => 'Game not found.'], 404);
+        }
+
+        $game->images_data = $game->gameImages->map(function($image) {
+            return [
+                'id' => $image->id,
+                'name' => basename($image->image),
+                'url' => Storage::url($image->image),
+                'size' => Storage::exists('public/' . $image->image) 
+                    ? Storage::size('public/' . $image->image) 
+                    : 0
+            ];
+        });
+
+        return response()->json($game);
+    }
+
+    public function edit($id) {}
+
+    public function update(Request $request, $id) {
+        try {
+            $game = Game::find($id);
+
+            if (!$game) {
+                return response()->json(['error' => 'Game not found.'], 404);
+            }
+
+            $validator = Validator::make($request->all(), [
+                'name' => 'required|string|max:255',
+                'description' => 'required|string',
+                'summary' => 'required|string|max:255',
+                'images' => 'nullable|array',
+                'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+                'deleted_images' => 'nullable|array',
+                'deleted_images.*' => 'integer|exists:product_images,id',
+                'download_url' => 'required|string',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json(['errors' => $validator->errors()], 422);
+            }
+
+            $currentImagesCount = $game->gameImages()->count();
+            $deletedImagesCount = $request->has('deleted_images') ? count($request->deleted_images) : 0;
+            $newImagesCount = $request->hasFile('images') ? count($request->file('images')) : 0;
+            
+            $finalImagesCount = $currentImagesCount - $deletedImagesCount + $newImagesCount;
+            
+            if ($finalImagesCount < 1) {
+                return response()->json([
+                    'errors' => ['images' => ['Game must have at least one image.']]
+                ], 422);
+            }
+
+            $game->update([
+                'name' => $request['name'],
+                'slug' => $this->generateUniqueSlug(Game::class, $request->name, $game->id),
+                'description' => $request['description'],
+                'summary' => $request['summary'],
+                'download_url' => $request['download_url'],
+            ]);
+
+            if ($request->has('deleted_images') && !empty($request->deleted_images)) {
+                $this->deleteImages($request->deleted_images);
+            }
+
+            if ($request->hasFile('images')) {
+                $this->uploadImages($request->file('images'), $game->id);
+            }
+
+            return response()->json(['success' => true]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function destroy($id) {
+        try {
+            $game = Game::find($id);
+
+            if (!$game) {
+                return response()->json(['success' => false, 'message' => 'Game not found.'], 404);
+            }
+
+            $game->update([
+                'status' => 0,
+            ]);
+
+            return response()->json(['success' => true]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
+    private function uploadImages($images, $gameId)
+    {
+        foreach ($images as $image) {
+            $imageData = $this->storeImage($image);
+
+            GameImage::create([
+                'game_id' => $gameId,
+                'image' => $imageData['imagePath'],
+            ]);
+        }
+    }
+
+    private function storeImage($image)
+    {
+        $folder = 'products';
+        $imageName = '';
+
+        do {
+            $imageName = Str::random(16) . '.' . $image->getClientOriginalExtension();
+            $imagePath = $folder . '/' . $imageName;
+        } while (GameImage::where('image', $imagePath)->exists());
+
+        Storage::disk('public')->put($imagePath, file_get_contents($image));
+
+        return [
+            'imagePath' => $imagePath,
+        ];
+    }
+
+    private function deleteImages($imageIds)
+    {
+        $images = GameImage::whereIn('id', $imageIds)->get();
+
+        foreach ($images as $image) {
+            if (Storage::disk('public')->exists($image->image)) {
+                Storage::disk('public')->delete($image->image);
+            }
+
+            $image->delete();
+        }
+    }
+
+    private function generateUniqueSlug($model, $name, $id = null)
+    {
+        $slug = Str::slug($name);
+        $originalSlug = $slug;
+        $count = 1;
+
+        while (
+            $model::where('slug', $slug)
+                ->when($id, function ($query) use ($id) {
+                    $query->where('id', '!=', $id);
+                })
+                ->exists()
+        ) {
+            $slug = $originalSlug . '-' . $count;
+            $count++;
+        }
+
+        return $slug;
+    }
+}

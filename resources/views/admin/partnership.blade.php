@@ -123,7 +123,7 @@
 </div>
 @endsection
 
-@push('scripts')
+@push('script')
   <script>
     $(document).ready(function () {
         $('#dataTable').DataTable({

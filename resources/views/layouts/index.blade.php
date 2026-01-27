@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-    @stack('styles')
+    @stack('style')
     <style>
         * {
             font-family: "Inter", sans-serif !important;
@@ -616,7 +616,7 @@
     <script src="https://cdn.tiny.cloud/1/{{ config('services.tinymce.key') }}/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="{{ asset('js/tinymce.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
-    @stack('scripts')
+    @stack('script')
     <script>
         document.addEventListener('focusin', function(e) {
             if (

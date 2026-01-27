@@ -1,6 +1,6 @@
 @extends('templates.pages')
 @section('title', 'Program & Kurikulum')
-@push('styles')
+@push('style')
 <style>
   .toggle-icon {
     font-size: 20px;
