@@ -11,6 +11,7 @@ use App\Mail\ResetPasswordMail;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use App\Mail\VerificationSuccessMail;
 
 class AuthController extends Controller
 {
@@ -80,6 +81,10 @@ class AuthController extends Controller
             'email_verified_at' => Carbon::now(),
             'email_verification_token' => null,
         ]);
+
+        Mail::to($user->email)->send(
+            new VerificationSuccessMail($user)
+        );
 
         return redirect()->route('login')
             ->with('success', 'Your email has been verified successfully. Please log in to continue.');

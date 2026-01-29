@@ -1,7 +1,7 @@
-@extends('layouts.app')
+@extends('layouts.user')
 @section('title', $product->name)
 @section('content')
-<div class="page-heading">
+<div class="page-heading p-5">
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">

@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\VerificationSuccessMail;
 
 class UserController extends Controller
 {
@@ -18,7 +20,7 @@ class UserController extends Controller
                 ->addIndexColumn()
                 ->addColumn('status_verification', function ($row) {
                     if ($row->email_verified_at) {
-                        return '<span class="badge bg-primary text-white">Verified</span>';
+                        return '<span class="badge bg-success text-white">Verified</span>';
                     }
 
                     return '<span class="badge bg-danger text-white">Unverified</span>';
@@ -169,6 +171,10 @@ class UserController extends Controller
                 'email_verified_at' => now(),
                 'email_verification_token' => null,
             ]);
+
+            Mail::to($user->email)->send(
+                new VerificationSuccessMail($user)
+            );
 
             return response()->json(['success' => true]);
         } catch (\Exception $e) {

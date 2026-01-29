@@ -1,0 +1,119 @@
+@extends('layouts.app')
+@section('sidebar')
+<li class="sidebar-item {{ Route::is('index') ? 'active' : '' }}">
+    <a href="{{ route('index') }}" class="sidebar-link" title="Home">
+        <i class="bi bi-grid-fill"></i>
+        <span>Home</span>
+    </a>
+</li>
+@foreach ($sections as $section)
+    <li class="sidebar-item has-sub {{ $currentSection == $section->slug ? 'active' : '' }}">
+        <span class="sidebar-link" title="{{ $section->name }}">
+            @if($section->icon)
+                <img src="{{ asset('storage/' . $section->icon) }}" 
+                    alt="{{ $section->name }}" 
+                    class="sidebar-icon-img"
+                    data-url="{{ route('section', $section->slug) }}">
+            @else
+                <img src="{{ asset('img/question.png') }}" 
+                    alt="{{ $section->name }}" 
+                    class="sidebar-icon-img"
+                    data-url="{{ route('section', $section->slug) }}">
+            @endif
+            <a
+                href="{{ route('section', $section->slug) }}"
+                class="text-decoration-underline section-title"
+            >
+                {{ $section->name }}
+            </a>
+        </span>
+
+        <ul class="submenu {{ $currentSection == $section->slug ? 'd-block' : '' }}">
+            @foreach ($section->categories as $category)
+                <li class="submenu-item {{ $currentCategory == $category->slug ? 'active' : '' }}">
+                    <a href="{{ route('product', [
+                        'section' => $section->slug,
+                        'category' => $category->slug
+                    ]) }}" class="submenu-link">
+                        {{ $category->name }}
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+    </li>
+@endforeach
+<li class="sidebar-item">
+    <a href="{{ route('inquiry') }}" class="sidebar-link" title="Get In Touch">
+        <i class="bi bi-grid-fill"></i>
+        <span>Get In Touch</span>
+    </a>
+</li>
+<li class="sidebar-item">
+    <a href="{{ route('logout') }}" class="sidebar-link logout" title="Logout">
+        <i class="bi bi-grid-fill"></i>
+        <span>Logout</span>
+    </a>
+</li>
+@endsection
+@section('button')
+<a href="{{ route('inquiry') }}" class="floating-action-btn">
+  <div class="icon-box">
+    <i class="bi bi-envelope-fill"></i>
+  </div>
+  <div class="text">GET IN TOUCH</div>
+</a>
+@endsection
+@section('main')
+<div id="main" class="p-0">
+  <div class="py-3 d-block d-xl-none">
+    <a href="#" class="burger-btn d-block d-xl-none">
+        <i class="bi bi-justify fs-3"></i>
+    </a>
+  </div>
+  
+  @yield('content')
+
+  <div class="container-fluid p-3 p-md-5" style="background-color:#1C1C36;">
+    <div class="row g-3 justify-content-between text-light">
+
+      <div class="col-12 col-md-5">
+        <img src="{{ asset('holomoc.png') }}" alt="Holomoc" class="img-fluid mb-3" width="150">
+        <p class="text-muted fw-light small">{{ $setting->description_summary }}</p>
+      </div>
+
+      <div class="col-12 col-md-2">
+        <h6 class="mb-3">Get Started</h6>
+        <ul class="list-unstyled">
+            @foreach ($footerSections as $footerSection)
+                <li class="mb-2">
+                    <a href=""
+                      class="text-decoration-none text-muted fw-light small">
+                        {{ $footerSection->name }}
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+      </div>
+
+      <div class="col-12 col-md-3">
+        <h6 class="mb-3">Contact</h6>
+        <ul class="list-unstyled">
+          <li class="mb-2 text-muted fw-light small d-flex align-items-start gap-2">
+            <i class="bi bi-geo-alt-fill mt-1"></i>
+            <span>{{ $setting->address }}</span>
+          </li>
+          <li class="mb-2 text-muted fw-light small d-flex align-items-center gap-2">
+            <i class="bi bi-envelope-fill"></i>
+            <span>{{ $setting->email }}</span>
+          </li>
+          <li class="mb-2 text-muted fw-light small d-flex align-items-center gap-2">
+            <i class="bi bi-whatsapp"></i>
+            <span>{{ '+' . $setting->phone }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <hr class="mb-0">
+  </div>
+</div>
+@endsection

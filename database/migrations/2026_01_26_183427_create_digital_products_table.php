@@ -17,10 +17,9 @@ return new class extends Migration
             $table->string('name');
             $table->longText('description');
             $table->string('summary');
-            $table->string('image')->nullable();
             $table->unsignedBigInteger('format_id');
             $table->text('download_url');
-            $table->text('url');
+            $table->text('embed_url');
             $table->integer('status')->default(1);
             $table->timestamps();
         });

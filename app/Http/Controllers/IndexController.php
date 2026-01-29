@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Widget;
 use App\Models\Inquiry;
 use App\Models\Product;
 use App\Models\Section;
@@ -30,12 +31,22 @@ class IndexController extends Controller
         
         $partnerships = Partnership::where('status', 1)
             ->get();
+            
+        $widgets = Widget::where('status', 1)
+            ->take(8)
+            ->get();
 
         return view('index', compact(
             'products',
             'services',
-            'partnerships'
+            'partnerships',
+            'widgets',
         ));
+    }
+
+    public function section()
+    {
+        return view('section');
     }
 
     public function product($section, $category)

@@ -1,120 +1,133 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 @section('title', 'Section')
 @section('content')
-<div class="page-title">
-    <div class="row mb-3">
-        <div class="col-12 col-md-6 order-md-1 order-last">
-            <h3>Section</h3>
-        </div>
-        <div class="col-12 col-md-6 order-md-2 order-first">
-            <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                    <li class="breadcrumb-item" aria-current="page">Section</li>
-                </ol>
-            </nav>
+<div class="page-heading mb-0">
+    <div class="page-title">
+        <div class="row mb-3">
+            <div class="col-12 col-md-6 order-md-1 order-last">
+                <h3>Section</h3>
+            </div>
+            <div class="col-12 col-md-6 order-md-2 order-first">
+                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Section</li>
+                    </ol>
+                </nav>
+            </div>
         </div>
     </div>
-</div>
-<section class="section">
-    <div class="card">
-        <div class="card-content">
-            <div class="card-header">
-                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal"><i class="fas fa-plus"></i> Create</button>
-            </div>
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table id="dataTable" class="table table-lg">
-                        <thead>
-                            <tr>
-                                <th>No.</th>
-                                <th>Name</th>
-                                <th>Icon</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            
-                        </tbody>
-                    </table>
+    <section class="section">
+        <div class="card">
+            <div class="card-content">
+                <div class="card-header">
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal">
+                        <i class="fas fa-plus"></i> Create
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="dataTable" class="table table-lg">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Icon</th>
+                                    <th>Name</th>
+                                    <th>Slug</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+</div>
 @endsection
+
 @section('modal')
 <div class="modal fade" id="createModal" data-bs-backdrop="static" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Create</h5>
-        <button type="button" class="btn" data-bs-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <form id="createForm" enctype="multipart/form-data">
-        @csrf
-        <div class="modal-body">
-          <div class="form-group">
-            <label>Name *</label>
-            <input type="text" class="form-control" name="name">
-          </div>
-          <div class="form-group">
-            <label>Icon *</label>
-            <select class="form-control select-icon" name="icon">
-              <option value="" selected disabled>Select</option>
-              @foreach ($icons as $icon)
-                <option value="{{ $icon }}">{{ $icon }}</option>
-              @endforeach
-            </select>
-          </div>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="createForm" enctype="multipart/form-data" autocomplete="off">
+                @csrf
+                <div class="modal-body">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Name *</label>
+                        <input type="text" class="form-control" name="name" placeholder="Enter section name">
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Icon (1:1 Ratio) *</label>
+                        <input type="file" class="form-control" id="createIcon" name="icon" accept="image/*">
+                        <small class="text-muted">Image must be square (1:1 aspect ratio). Max: 2MB</small>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group mb-3" id="createIconPreview" style="display: none;">
+                        <img id="createIconImage" src="" alt="Preview" width="100" height="100" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Submit
+                    </button>
+                </div>
+            </form>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn" data-bs-dismiss="modal">Close</button>
-          <button type="submit" class="btn btn-primary">Submit</button>
-        </div>
-      </form>
     </div>
-  </div>
 </div>
 
 <div class="modal fade" id="editModal" data-bs-backdrop="static" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Edit</h5>
-        <button type="button" class="btn" data-bs-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <form id="editForm" data-bs-id="" enctype="multipart/form-data">
-        @csrf
-        @method('PUT')
-        <div class="modal-body">
-          <div class="form-group">
-            <label>Name *</label>
-            <input type="text" class="form-control" name="name">
-          </div>
-          <div class="form-group">
-            <label>Icon *</label>
-            <select class="form-control select-icon" name="icon">
-              <option value="" selected disabled>Select</option>
-              @foreach ($icons as $icon)
-                <option value="{{ $icon }}">{{ $icon }}</option>
-              @endforeach
-            </select>
-          </div>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="editForm" data-bs-id="" enctype="multipart/form-data" autocomplete="off">
+                @csrf
+                @method('PUT')
+                <div class="modal-body">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Name *</label>
+                        <input type="text" class="form-control" name="name" placeholder="Enter section name">
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Icon (1:1 Ratio)</label>
+                        <input type="file" class="form-control" id="editIcon" name="icon" accept="image/*">
+                        <small class="text-muted">Image must be square (1:1 aspect ratio). Leave empty to keep current icon. Max: 2MB</small>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group mb-3" id="editIconPreview">
+                        <img id="editIconImage" src="" alt="" width="100" height="100" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Update
+                    </button>
+                </div>
+            </form>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn" data-bs-dismiss="modal">Close</button>
-          <button type="submit" class="btn btn-primary">Submit</button>
-        </div>
-      </form>
     </div>
-  </div>
 </div>
 @endsection
+
 @push('script')
 <script>
     $(document).ready(function () {
@@ -132,92 +145,223 @@
             ajax: "{{ route('admin.section.index') }}",
             columns: [
                 {
-                  data: null,
-                  orderable: false,
-                  searchable: false,
-                  className: 'align-middle text-center',
-                  render: function (data, type, row, meta) {
-                    return meta.row + 1;
-                  }
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: 'align-middle text-center',
+                    render: function (data, type, row, meta) {
+                        return meta.row + meta.settings._iDisplayStart + 1;
+                    }
                 },
-                { data: 'name', name: 'name', className: 'align-middle', },
-                { data: 'icon', name: 'icon', className: 'align-middle', },
+                { data: 'icon', name: 'icon', className: 'align-middle', orderable: false, searchable: false },
+                { data: 'name', name: 'name', className: 'align-middle' },
+                { data: 'slug', name: 'slug', className: 'align-middle' },
                 { data: 'action', name: 'action', className: 'align-middle', orderable: false, searchable: false }
             ]
+        });
+
+        $('#createIcon').on('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                if (!file.type.match('image.*')) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Invalid File',
+                        text: 'Please select an image file.',
+                    });
+                    $(this).val('');
+                    $('#createIconPreview').hide();
+                    return;
+                }
+
+                if (file.size > 2048 * 1024) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'File Too Large',
+                        text: 'Image size must not exceed 2MB.',
+                    });
+                    $(this).val('');
+                    $('#createIconPreview').hide();
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        if (this.width !== this.height) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Invalid Aspect Ratio',
+                                text: 'Icon must be a square image (1:1 aspect ratio).',
+                            });
+                            $('#createIcon').val('');
+                            $('#createIconPreview').hide();
+                            return;
+                        }
+
+                        $('#createIconImage').attr('src', e.target.result);
+                        $('#createIconPreview').show();
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                $('#createIconPreview').hide();
+            }
+        });
+
+        $('#editIcon').on('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                if (!file.type.match('image.*')) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Invalid File',
+                        text: 'Please select an image file.',
+                    });
+                    $(this).val('');
+                    return;
+                }
+
+                if (file.size > 2048 * 1024) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'File Too Large',
+                        text: 'Image size must not exceed 2MB.',
+                    });
+                    $(this).val('');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        if (this.width !== this.height) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Invalid Aspect Ratio',
+                                text: 'Icon must be a square image (1:1 aspect ratio).',
+                            });
+                            $('#editIcon').val('');
+                            return;
+                        }
+
+                        $('#editIconImage').attr('src', e.target.result);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
         });
     });
 
     $('#createForm').on('submit', function (e) {
-      e.preventDefault();
-      $.LoadingOverlay("show");
+        e.preventDefault();
+        $.LoadingOverlay("show");
 
-      var formData = new FormData(this);
+        $(this).find('.invalid-feedback').text('').hide();
+        $(this).find('.is-invalid').removeClass('is-invalid');
 
-      $.ajax({
-          url: "{{ route('admin.section.store') }}",
-          method: "POST",
-          data: formData,
-          contentType: false,
-          processData: false,
-          success: function (response) {
-              if (response.success) {
-                  Swal.fire({
-                      icon: 'success',
-                      title: 'Success!',
-                  });
+        var formData = new FormData(this);
 
-                  $('#createModal').modal('hide');
-                  $('#dataTable').DataTable().ajax.reload();
-                  $('#createForm')[0].reset();
-              }
+        $.ajax({
+            url: "{{ route('admin.section.store') }}",
+            method: "POST",
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                $.LoadingOverlay("hide");
+                
+                if (response.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success!',
+                        text: response.message || 'Section created successfully!',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
 
-              $.LoadingOverlay("hide");
-          },
-          error: function (xhr) {
-            $.LoadingOverlay("hide");
+                    $('#createModal').modal('hide');
+                    $('#dataTable').DataTable().ajax.reload();
+                    $('#createForm')[0].reset();
+                    $('#createIconPreview').hide();
+                }
+            },
+            error: function (xhr) {
+                $.LoadingOverlay("hide");
 
-            if (xhr.status === 422) {
-                var errors = xhr.responseJSON.errors;
-                var errorMessage = '';
-                $.each(errors, function (key, value) {
-                    errorMessage += value[0] + '\n';
-                });
+                if (xhr.status === 422) {
+                    var errors = xhr.responseJSON.errors;
+                    
+                    $.each(errors, function (key, value) {
+                        var input = $('#createForm [name="' + key + '"]');
+                        input.addClass('is-invalid');
+                        var feedback = input.siblings('.invalid-feedback');
+                        if (feedback.length === 0) {
+                            feedback = input.parent().siblings('.invalid-feedback');
+                        }
+                        if (feedback.length === 0) {
+                            feedback = input.closest('.form-group').find('.invalid-feedback');
+                        }
+                        feedback.text(value[0]).show();
+                    });
 
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Error!',
-                    text: errorMessage,
-                });
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Validation Error!',
+                        text: 'Please check the form and try again.',
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error!',
+                        text: xhr.responseJSON?.message || 'An error occurred. Please try again.',
+                    });
+                }
             }
-          }
-      });
-
-      setTimeout(function () {
-          $.LoadingOverlay("hide");
-      }, 10000);
+        });
     });
 
     $(document).on('click', '.edit', function () {
-      $.LoadingOverlay("show");
-      
-      const id = $(this).data('id');
-      $.ajax({
-        url: "{{ route('admin.section.show', ':id') }}".replace(':id', id),
-        method: 'GET',
-        success: function (data) {
-          $('#editForm [name="name"]').val(data.name);
-          $('#editForm [name="icon"]').val(data.icon).trigger('change');
+        $.LoadingOverlay("show");
+        
+        const id = $(this).data('id');
+        $.ajax({
+            url: "{{ route('admin.section.show', ':id') }}".replace(':id', id),
+            method: 'GET',
+            success: function (data) {
+                $('#editForm [name="name"]').val(data.name);
+                
+                if (data.icon_url) {
+                    $('#editIconImage').attr('src', data.icon_url);
+                }
 
-          $('#editForm').attr('data-bs-id', id);
-          $('#editModal').modal('show');
-          $.LoadingOverlay("hide");
-        }
-      });
+                $('#editIcon').val('');
+
+                $('#editForm').attr('data-bs-id', id);
+                $('#editModal').modal('show');
+                $.LoadingOverlay("hide");
+            },
+            error: function(xhr) {
+                $.LoadingOverlay("hide");
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error!',
+                    text: xhr.responseJSON?.message || 'Failed to load Section data.',
+                });
+            }
+        });
     });
 
     $('#editForm').on('submit', function (e) {
         e.preventDefault();
         $.LoadingOverlay("show");
+
+        $(this).find('.invalid-feedback').text('').hide();
+        $(this).find('.is-invalid').removeClass('is-invalid');
 
         var formData = new FormData(this);
         const id = $(this).attr('data-bs-id');
@@ -229,40 +373,54 @@
             contentType: false,
             processData: false,
             success: function (response) {
+                $.LoadingOverlay("hide");
+                
                 if (response.success) {
                     Swal.fire({
                         icon: 'success',
                         title: 'Success!',
+                        text: response.message || 'Section updated successfully!',
+                        timer: 2000,
+                        showConfirmButton: false
                     });
 
                     $('#editModal').modal('hide');
                     $('#dataTable').DataTable().ajax.reload();
                 }
-
-                $.LoadingOverlay("hide");
             },
             error: function (xhr) {
                 $.LoadingOverlay("hide");
 
                 if (xhr.status === 422) {
                     var errors = xhr.responseJSON.errors;
-                    var errorMessage = '';
+                    
                     $.each(errors, function (key, value) {
-                        errorMessage += value[0] + '\n';
+                        var input = $('#editForm [name="' + key + '"]');
+                        input.addClass('is-invalid');
+                        var feedback = input.siblings('.invalid-feedback');
+                        if (feedback.length === 0) {
+                            feedback = input.parent().siblings('.invalid-feedback');
+                        }
+                        if (feedback.length === 0) {
+                            feedback = input.closest('.form-group').find('.invalid-feedback');
+                        }
+                        feedback.text(value[0]).show();
                     });
 
                     Swal.fire({
                         icon: 'error',
+                        title: 'Validation Error!',
+                        text: 'Please check the form and try again.',
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
                         title: 'Error!',
-                        text: errorMessage,
+                        text: xhr.responseJSON?.message || 'An error occurred. Please try again.',
                     });
                 }
             }
         });
-
-        setTimeout(function () {
-            $.LoadingOverlay("hide");
-        }, 10000);
     });
 
     $(document).on('click', '.delete', function () {
@@ -272,13 +430,17 @@
 
         Swal.fire({
             title: 'Are you sure?',
-            text: "Are you sure you want to delete \"" + name + "\"? This action cannot be undone.",
+            html: 'Are you sure you want to delete <strong>"' + name + '"</strong>?<br>This action cannot be undone.',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonText: 'Delete!',
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: '<i class="fas fa-trash"></i> Delete',
             cancelButtonText: 'Cancel'
         }).then((result) => {
             if (result.isConfirmed) {
+                $.LoadingOverlay("show");
+                
                 $.ajax({
                     url: deleteUrl,
                     method: 'DELETE',
@@ -286,28 +448,32 @@
                         _token: '{{ csrf_token() }}',
                     },
                     success: function (response) {
+                        $.LoadingOverlay("hide");
+                        
                         if (response.success) {
-                            Swal.fire(
-                                'Success!',
-                                'Data deleted successfully.',
-                                'success'
-                            );
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Deleted!',
+                                text: response.message || 'Section deleted successfully.',
+                                timer: 2000,
+                                showConfirmButton: false
+                            });
                             $('#dataTable').DataTable().ajax.reload();
                         } else {
-                            Swal.fire(
-                                'Error!',
-                                'An error occurred. Please try again.',
-                                'error'
-                            );
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error!',
+                                text: 'An error occurred. Please try again.',
+                            });
                         }
                     },
-                    error: function (error) {
-                        console.log(error)
-                        Swal.fire(
-                            'Error!',
-                            'An error occurred. Please try again.',
-                            'error'
-                        );
+                    error: function (xhr) {
+                        $.LoadingOverlay("hide");
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error!',
+                            text: xhr.responseJSON?.message || 'An error occurred. Please try again.',
+                        });
                     }
                 });
             }
@@ -315,15 +481,28 @@
     });
 
     document.getElementById('createModal').addEventListener('hidden.bs.modal', function () {
-        const form = document.getElementById('createForm')
-        form.reset()
-        form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'))
-    })
+        const form = document.getElementById('createForm');
+        form.reset();
+        form.querySelectorAll('.invalid-feedback').forEach(el => {
+            el.textContent = '';
+            el.style.display = 'none';
+        });
+        form.querySelectorAll('.is-invalid').forEach(el => {
+            el.classList.remove('is-invalid');
+        });
+        document.getElementById('createIconPreview').style.display = 'none';
+    });
 
     document.getElementById('editModal').addEventListener('hidden.bs.modal', function () {
-        const form = document.getElementById('editForm')
-        form.reset()
-        form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'))
-    })
+        const form = document.getElementById('editForm');
+        form.reset();
+        form.querySelectorAll('.invalid-feedback').forEach(el => {
+            el.textContent = '';
+            el.style.display = 'none';
+        });
+        form.querySelectorAll('.is-invalid').forEach(el => {
+            el.classList.remove('is-invalid');
+        });
+    });
 </script>
 @endpush

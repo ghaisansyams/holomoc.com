@@ -31,6 +31,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('user', 'App\Http\Controllers\Admin\UserController');
         Route::post('user/verify/{id}', ['App\Http\Controllers\Admin\UserController', 'verify'])->name('user.verify');
         Route::resource('game', 'App\Http\Controllers\Admin\GameController');
+        Route::resource('widget', 'App\Http\Controllers\Admin\WidgetController');
         Route::resource('digital-product', 'App\Http\Controllers\Admin\DigitalProductController');
         Route::resource('section', 'App\Http\Controllers\Admin\SectionController');
         Route::resource('category', 'App\Http\Controllers\Admin\CategoryController');
@@ -43,6 +44,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 });
 
 Route::get('/', ['App\Http\Controllers\IndexController', 'index'])->name('index');
+Route::get('/{section}', ['App\Http\Controllers\IndexController', 'section'])->name('section');
 Route::get('/{section}/{category}', ['App\Http\Controllers\IndexController', 'product'])->name('product');
 Route::get('/{section}/{category}/{slug}', ['App\Http\Controllers\IndexController', 'productDetail'])->name('product-detail');
 Route::get('inquiry', ['App\Http\Controllers\IndexController', 'inquiry'])->name('inquiry');

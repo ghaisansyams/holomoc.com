@@ -10,7 +10,7 @@
             <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                    <li class="breadcrumb-item" aria-current="page">Digital Product</li>
+                    <li class="breadcrumb-item active" aria-current="page">Digital Product</li>
                 </ol>
             </nav>
         </div>
@@ -20,7 +20,9 @@
     <div class="card">
         <div class="card-content">
             <div class="card-header">
-                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal"><i class="fas fa-plus"></i> Create</button>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal">
+                    <i class="fas fa-plus"></i> Create
+                </button>
             </div>
             <div class="card-body">
                 <div class="table-responsive">
@@ -28,7 +30,7 @@
                         <thead>
                             <tr>
                                 <th>No.</th>
-                                <th>Image</th>
+                                <th>Thumbnail</th>
                                 <th>Name</th>
                                 <th>Summary</th>
                                 <th>Format</th>
@@ -45,149 +47,156 @@
     </div>
 </section>
 @endsection
+
 @section('modal')
+<!-- Create Modal -->
 <div class="modal fade" id="createModal" data-bs-backdrop="static" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Create</h5>
-        <button type="button" class="btn" data-bs-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <form id="createForm" enctype="multipart/form-data" autocomplete="off">
-        @csrf
-        <div class="modal-body">
-          <div class="form-group">
-            <label>Name *</label>
-            <input type="text" class="form-control" name="name">
-            <div class="invalid-feedback"></div>
-          </div>
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="createForm" enctype="multipart/form-data" autocomplete="off">
+                @csrf
+                <div class="modal-body">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Name *</label>
+                        <input type="text" class="form-control" name="name" placeholder="Enter product name">
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <div class="form-group">
-            <label>Description *</label>
-            <textarea id="createDescription" class="form-control" name="description"></textarea>
-            <div class="invalid-feedback"></div>
-          </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Format *</label>
+                        <select class="form-select select2" name="format_id">
+                            <option value="">Select Format</option>
+                            @foreach($formats as $format)
+                                <option value="{{ $format->id }}">{{ $format->extension }}</option>
+                            @endforeach
+                        </select>
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <div class="form-group">
-            <label>Summary *</label>
-            <textarea class="form-control" name="summary" rows="5" placeholder="Short summary of this product"></textarea>
-            <div class="invalid-feedback"></div>
-          </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Description *</label>
+                        <textarea id="createDescription" class="form-control" name="description"></textarea>
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <div class="form-group">
-            <label>Image *</label>
-            <input type="file" class="form-control" name="image" id="createImage" accept="image/*">
-            <div class="invalid-feedback"></div>
-            <div id="createImagePreview" class="mt-2"></div>
-          </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Summary *</label>
+                        <textarea class="form-control" name="summary" rows="3" placeholder="Short summary of this product"></textarea>
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <div class="form-group">
-            <label>Format *</label>
-            <select class="form-control" name="format_id">
-                <option value="">Select Format</option>
-                @foreach($formats as $format)
-                    <option value="{{ $format->id }}">{{ $format->extension }}</option>
-                @endforeach
-            </select>
-            <div class="invalid-feedback"></div>
-          </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Images *</label>
+                        <div id="createDropzone" class="dropzone"></div>
+                        <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP (Max: 2MB)</small>
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <div class="form-group">
-            <label>Download URL *</label>
-            <input type="text" class="form-control" name="download_url" placeholder="https://example.com/download">
-            <div class="invalid-feedback"></div>
-          </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Download URL *</label>
+                        <input type="text" class="form-control" name="download_url" placeholder="https://example.com/download">
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <div class="form-group">
-            <label>URL *</label>
-            <input type="text" class="form-control" name="url" placeholder="https://example.com">
-            <div class="invalid-feedback"></div>
-          </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Embed URL *</label>
+                        <input type="text" class="form-control" name="embed_url" placeholder="https://example.com/product">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Submit
+                    </button>
+                </div>
+            </form>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn" data-bs-dismiss="modal">Close</button>
-          <button type="submit" class="btn btn-primary">Submit</button>
-        </div>
-      </form>
     </div>
-  </div>
 </div>
 
+<!-- Edit Modal -->
 <div class="modal fade" id="editModal" data-bs-backdrop="static" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Edit</h5>
-        <button type="button" class="btn" data-bs-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <form id="editForm" data-bs-id="" enctype="multipart/form-data" autocomplete="off">
-        @csrf
-        @method('PUT')
-        <div class="modal-body">
-          <div class="form-group">
-            <label>Name *</label>
-            <input type="text" class="form-control" name="name">
-            <div class="invalid-feedback"></div>
-          </div>
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="editForm" data-bs-id="" enctype="multipart/form-data" autocomplete="off">
+                @csrf
+                @method('PUT')
+                <div class="modal-body">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Name *</label>
+                        <input type="text" class="form-control" name="name" placeholder="Enter product name">
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <div class="form-group">
-            <label>Description *</label>
-            <textarea id="editDescription" class="form-control" name="description"></textarea>
-            <div class="invalid-feedback"></div>
-          </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Format *</label>
+                        <select class="form-select select2" name="format_id">
+                            <option value="">Select Format</option>
+                            @foreach($formats as $format)
+                                <option value="{{ $format->id }}">{{ $format->extension }}</option>
+                            @endforeach
+                        </select>
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <div class="form-group">
-            <label>Summary *</label>
-            <textarea class="form-control" name="summary" rows="5" placeholder="Short summary of this product"></textarea>
-            <div class="invalid-feedback"></div>
-          </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Description *</label>
+                        <textarea id="editDescription" class="form-control" name="description"></textarea>
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <div class="form-group">
-            <label>Image</label>
-            <input type="file" class="form-control" name="image" id="editImage" accept="image/*">
-            <div class="invalid-feedback"></div>
-            <div id="editImagePreview" class="mt-2"></div>
-            <input type="hidden" name="delete_image" id="deleteImageFlag" value="0">
-          </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Summary *</label>
+                        <textarea class="form-control" name="summary" rows="3" placeholder="Short summary of this product"></textarea>
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <div class="form-group">
-            <label>Format *</label>
-            <select class="form-control" name="format_id">
-                <option value="">Select Format</option>
-                @foreach($formats as $format)
-                    <option value="{{ $format->id }}">{{ $format->extension }}</option>
-                @endforeach
-            </select>
-            <div class="invalid-feedback"></div>
-          </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Images</label>
+                        <div id="editDropzone" class="dropzone"></div>
+                        <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP (Max: 2MB)</small>
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <div class="form-group">
-            <label>Download URL *</label>
-            <input type="text" class="form-control" name="download_url" placeholder="https://example.com/download">
-            <div class="invalid-feedback"></div>
-          </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Download URL *</label>
+                        <input type="text" class="form-control" name="download_url" placeholder="https://example.com/download">
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <div class="form-group">
-            <label>URL *</label>
-            <input type="text" class="form-control" name="url" placeholder="https://example.com">
-            <div class="invalid-feedback"></div>
-          </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Embed URL *</label>
+                        <input type="text" class="form-control" name="embed_url" placeholder="https://example.com/product">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Update
+                    </button>
+                </div>
+            </form>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn" data-bs-dismiss="modal">Close</button>
-          <button type="submit" class="btn btn-primary">Submit</button>
-        </div>
-      </form>
     </div>
-  </div>
 </div>
 @endsection
+
 @push('script')
 <script>
+    Dropzone.autoDiscover = false;
+    var createDropzone;
+    var editDropzone;
+
     $(document).ready(function () {
         TinyMCEConfig.init('#createDescription', 'default');
         TinyMCEConfig.init('#editDescription', 'default');
@@ -206,48 +215,51 @@
             ajax: "{{ route('admin.digital-product.index') }}",
             columns: [
                 {
-                  data: null,
-                  orderable: false,
-                  searchable: false,
-                  className: 'align-middle text-center',
-                  render: function (data, type, row, meta) {
-                    return meta.row + 1;
-                  }
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: 'align-middle text-center',
+                    render: function (data, type, row, meta) {
+                        return meta.row + meta.settings._iDisplayStart + 1;
+                    }
                 },
-                { data: 'thumbnail', name: 'thumbnail', className: 'align-middle', orderable: false, searchable: false },
+                { data: 'thumbnail', name: 'thumbnail', className: 'align-middle text-center', orderable: false, searchable: false },
                 { data: 'name', name: 'name', className: 'align-middle' },
                 { data: 'summary', name: 'summary', className: 'align-middle' },
-                { data: 'format', name: 'format.extension', className: 'align-middle' },
-                { data: 'action', name: 'action', className: 'align-middle', orderable: false, searchable: false }
+                { data: 'format', name: 'format.name', className: 'align-middle text-center' },
+                { data: 'action', name: 'action', className: 'align-middle text-center', orderable: false, searchable: false }
             ]
         });
 
-        $('#createImage').on('change', function(e) {
-            const file = e.target.files[0];
-            const preview = $('#createImagePreview');
-            
-            preview.empty();
-            
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    preview.html(`<img src="${e.target.result}" alt="Preview" style="max-width: 200px; max-height: 200px; object-fit: cover;">`);
-                }
-                reader.readAsDataURL(file);
-            }
+        createDropzone = new Dropzone("#createDropzone", {
+            url: "#",
+            autoProcessQueue: false,
+            uploadMultiple: true,
+            parallelUploads: 10,
+            maxFiles: 10,
+            acceptedFiles: 'image/*',
+            addRemoveLinks: true,
+            dictDefaultMessage: "Drop files here or click to upload",
         });
 
-        $('#editImage').on('change', function(e) {
-            const file = e.target.files[0];
-            const preview = $('#editImagePreview');
-            
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    preview.html(`<img src="${e.target.result}" alt="Preview" style="max-width: 200px; max-height: 200px; object-fit: cover;">`);
-                }
-                reader.readAsDataURL(file);
-                $('#deleteImageFlag').val('0');
+        editDropzone = new Dropzone("#editDropzone", {
+            url: "#",
+            autoProcessQueue: false,
+            uploadMultiple: true,
+            parallelUploads: 10,
+            maxFiles: 10,
+            acceptedFiles: 'image/*',
+            addRemoveLinks: true,
+            dictDefaultMessage: "Drop files here or click to upload",
+            init: function() {
+                this.on("removedfile", function(file) {
+                    if (file.imageId) {
+                        if (!window.deletedImageIds) {
+                            window.deletedImageIds = [];
+                        }
+                        window.deletedImageIds.push(file.imageId);
+                    }
+                });
             }
         });
     });
@@ -257,14 +269,15 @@
         $.LoadingOverlay("show");
 
         $(this).find('.invalid-feedback').text('').hide();
+        $(this).find('.is-invalid').removeClass('is-invalid');
 
-        const imageFile = $('#createImage')[0].files[0];
-        if (!imageFile) {
+        var files = createDropzone.getAcceptedFiles();
+        if (files.length === 0) {
             $.LoadingOverlay("hide");
             Swal.fire({
                 icon: 'error',
                 title: 'Validation Error!',
-                text: 'Please upload an image.',
+                text: 'Please upload at least one image.',
             });
             return false;
         }
@@ -272,6 +285,10 @@
         TinyMCEConfig.save('createDescription');
 
         var formData = new FormData(this);
+        
+        for (var i = 0; i < files.length; i++) {
+            formData.append('images[]', files[i]);
+        }
 
         $.ajax({
             url: "{{ route('admin.digital-product.store') }}",
@@ -280,21 +297,23 @@
             contentType: false,
             processData: false,
             success: function (response) {
+                $.LoadingOverlay("hide");
+                
                 if (response.success) {
                     Swal.fire({
                         icon: 'success',
                         title: 'Success!',
-                        text: 'Digital product created successfully!'
+                        text: response.message || 'Digital Product created successfully!',
+                        timer: 2000,
+                        showConfirmButton: false
                     });
 
                     $('#createModal').modal('hide');
                     $('#dataTable').DataTable().ajax.reload();
                     $('#createForm')[0].reset();
                     TinyMCEConfig.reset('createDescription');
-                    $('#createImagePreview').empty();
+                    createDropzone.removeAllFiles();
                 }
-
-                $.LoadingOverlay("hide");
             },
             error: function (xhr) {
                 $.LoadingOverlay("hide");
@@ -304,9 +323,10 @@
                     
                     $.each(errors, function (key, value) {
                         var input = $('#createForm [name="' + key + '"]');
+                        input.addClass('is-invalid');
                         var feedback = input.siblings('.invalid-feedback');
                         if (feedback.length === 0) {
-                            feedback = input.parent().find('.invalid-feedback');
+                            feedback = input.parent().siblings('.invalid-feedback');
                         }
                         if (feedback.length === 0) {
                             feedback = input.closest('.form-group').find('.invalid-feedback');
@@ -323,19 +343,17 @@
                     Swal.fire({
                         icon: 'error',
                         title: 'Error!',
-                        text: xhr.responseJSON?.error || 'An error occurred. Please try again.',
+                        text: xhr.responseJSON?.message || 'An error occurred. Please try again.',
                     });
                 }
             }
         });
-
-        setTimeout(function () {
-            $.LoadingOverlay("hide");
-        }, 10000);
     });
 
     $(document).on('click', '.edit', function () {
         $.LoadingOverlay("show");
+        
+        window.deletedImageIds = [];
         
         const id = $(this).data('id');
         $.ajax({
@@ -343,31 +361,57 @@
             method: 'GET',
             success: function (data) {
                 $('#editForm [name="name"]').val(data.name);
-                $('#editForm [name="summary"]').val(data.summary);
                 $('#editForm [name="format_id"]').val(data.format_id);
+                $('#editForm [name="summary"]').val(data.summary);
                 $('#editForm [name="download_url"]').val(data.download_url);
-                $('#editForm [name="url"]').val(data.url);
+                $('#editForm [name="embed_url"]').val(data.embed_url);
                 
                 TinyMCEConfig.setContent('editDescription', data.description);
 
-                $('#editImage').val('');
-                $('#editImagePreview').empty();
-                $('#deleteImageFlag').val('0');
+                editDropzone.removeAllFiles();
 
-                if (data.image_data) {
-                    $('#editImagePreview').html(`<img src="${data.image_data.url}" alt="${data.image_data.name}" style="max-width: 200px; max-height: 200px; object-fit: cover;">`);
+                if (data.images_data && data.images_data.length > 0) {
+                    data.images_data.forEach(function(image) {
+                        fetch(image.url)
+                            .then(res => res.blob())
+                            .then(blob => {
+                                var file = new File([blob], image.name, { type: blob.type });
+                                file.imageId = image.id;
+                                file.accepted = true;
+                                
+                                editDropzone.emit("addedfile", file);
+                                editDropzone.emit("thumbnail", file, image.url);
+                                editDropzone.emit("complete", file);
+                                
+                                editDropzone.files.push(file);
+                            })
+                            .catch(err => {
+                                console.error('Error loading image:', err);
+                                var mockFile = { 
+                                    name: image.name, 
+                                    size: image.size,
+                                    accepted: true,
+                                    imageId: image.id
+                                };
+                                
+                                editDropzone.emit("addedfile", mockFile);
+                                editDropzone.emit("thumbnail", mockFile, image.url);
+                                editDropzone.emit("complete", mockFile);
+                                editDropzone.files.push(mockFile);
+                            });
+                    });
                 }
 
                 $('#editForm').attr('data-bs-id', id);
                 $('#editModal').modal('show');
                 $.LoadingOverlay("hide");
             },
-            error: function() {
+            error: function(xhr) {
                 $.LoadingOverlay("hide");
                 Swal.fire({
                     icon: 'error',
                     title: 'Error!',
-                    text: 'Failed to load digital product data.',
+                    text: xhr.responseJSON?.message || 'Failed to load Digital Product data.',
                 });
             }
         });
@@ -378,11 +422,46 @@
         $.LoadingOverlay("show");
 
         $(this).find('.invalid-feedback').text('').hide();
+        $(this).find('.is-invalid').removeClass('is-invalid');
+
+        var allFiles = editDropzone.files;
+        var deletedIds = window.deletedImageIds || [];
+        
+        var remainingExistingImages = allFiles.filter(file => {
+            return file.imageId && !deletedIds.includes(file.imageId);
+        });
+        
+        var newImages = allFiles.filter(file => !file.imageId);
+        
+        var totalImages = remainingExistingImages.length + newImages.length;
+        
+        if (totalImages < 1) {
+            $.LoadingOverlay("hide");
+            Swal.fire({
+                icon: 'error',
+                title: 'Validation Error!',
+                text: 'Digital Product must have at least one image.',
+            });
+            return false;
+        }
 
         TinyMCEConfig.save('editDescription');
 
         var formData = new FormData(this);
         const id = $(this).attr('data-bs-id');
+
+        var files = editDropzone.getAcceptedFiles();
+        for (var i = 0; i < files.length; i++) {
+            if (!files[i].imageId) {
+                formData.append('images[]', files[i]);
+            }
+        }
+
+        if (window.deletedImageIds && window.deletedImageIds.length > 0) {
+            window.deletedImageIds.forEach(function(imageId) {
+                formData.append('deleted_images[]', imageId);
+            });
+        }
 
         $.ajax({
             url: "{{ route('admin.digital-product.update', ':id') }}".replace(':id', id),
@@ -391,18 +470,22 @@
             contentType: false,
             processData: false,
             success: function (response) {
+                $.LoadingOverlay("hide");
+                
                 if (response.success) {
                     Swal.fire({
                         icon: 'success',
                         title: 'Success!',
-                        text: 'Digital product updated successfully!'
+                        text: response.message || 'Digital Product updated successfully!',
+                        timer: 2000,
+                        showConfirmButton: false
                     });
 
                     $('#editModal').modal('hide');
                     $('#dataTable').DataTable().ajax.reload();
+                    
+                    window.deletedImageIds = [];
                 }
-
-                $.LoadingOverlay("hide");
             },
             error: function (xhr) {
                 $.LoadingOverlay("hide");
@@ -412,9 +495,10 @@
                     
                     $.each(errors, function (key, value) {
                         var input = $('#editForm [name="' + key + '"]');
+                        input.addClass('is-invalid');
                         var feedback = input.siblings('.invalid-feedback');
                         if (feedback.length === 0) {
-                            feedback = input.parent().find('.invalid-feedback');
+                            feedback = input.parent().siblings('.invalid-feedback');
                         }
                         if (feedback.length === 0) {
                             feedback = input.closest('.form-group').find('.invalid-feedback');
@@ -431,15 +515,11 @@
                     Swal.fire({
                         icon: 'error',
                         title: 'Error!',
-                        text: xhr.responseJSON?.error || 'An error occurred. Please try again.',
+                        text: xhr.responseJSON?.message || 'An error occurred. Please try again.',
                     });
                 }
             }
         });
-
-        setTimeout(function () {
-            $.LoadingOverlay("hide");
-        }, 10000);
     });
 
     $(document).on('click', '.delete', function () {
@@ -449,10 +529,12 @@
 
         Swal.fire({
             title: 'Are you sure?',
-            text: "Are you sure you want to delete \"" + name + "\"? This action cannot be undone.",
+            html: 'Are you sure you want to delete <strong>"' + name + '"</strong>?<br>This action cannot be undone.',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonText: 'Delete!',
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: '<i class="fas fa-trash"></i> Delete',
             cancelButtonText: 'Cancel'
         }).then((result) => {
             if (result.isConfirmed) {
@@ -468,28 +550,29 @@
                         $.LoadingOverlay("hide");
                         
                         if (response.success) {
-                            Swal.fire(
-                                'Success!',
-                                'Digital product deleted successfully.',
-                                'success'
-                            );
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Deleted!',
+                                text: response.message || 'Digital Product deleted successfully.',
+                                timer: 2000,
+                                showConfirmButton: false
+                            });
                             $('#dataTable').DataTable().ajax.reload();
                         } else {
-                            Swal.fire(
-                                'Error!',
-                                'An error occurred. Please try again.',
-                                'error'
-                            );
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error!',
+                                text: 'An error occurred. Please try again.',
+                            });
                         }
                     },
-                    error: function (error) {
+                    error: function (xhr) {
                         $.LoadingOverlay("hide");
-                        console.log(error)
-                        Swal.fire(
-                            'Error!',
-                            'An error occurred. Please try again.',
-                            'error'
-                        );
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error!',
+                            text: xhr.responseJSON?.message || 'An error occurred. Please try again.',
+                        });
                     }
                 });
             }
@@ -497,26 +580,32 @@
     });
 
     document.getElementById('createModal').addEventListener('hidden.bs.modal', function () {
-        const form = document.getElementById('createForm')
-        form.reset()
+        const form = document.getElementById('createForm');
+        form.reset();
         form.querySelectorAll('.invalid-feedback').forEach(el => {
-            el.textContent = ''
-            el.style.display = 'none'
-        })
+            el.textContent = '';
+            el.style.display = 'none';
+        });
+        form.querySelectorAll('.is-invalid').forEach(el => {
+            el.classList.remove('is-invalid');
+        });
         TinyMCEConfig.reset('createDescription');
-        $('#createImagePreview').empty();
-    })
+        createDropzone.removeAllFiles();
+    });
 
     document.getElementById('editModal').addEventListener('hidden.bs.modal', function () {
-        const form = document.getElementById('editForm')
-        form.reset()
+        const form = document.getElementById('editForm');
+        form.reset();
         form.querySelectorAll('.invalid-feedback').forEach(el => {
-            el.textContent = ''
-            el.style.display = 'none'
-        })
+            el.textContent = '';
+            el.style.display = 'none';
+        });
+        form.querySelectorAll('.is-invalid').forEach(el => {
+            el.classList.remove('is-invalid');
+        });
         TinyMCEConfig.reset('editDescription');
-        $('#editImagePreview').empty();
-        $('#deleteImageFlag').val('0');
-    })
+        editDropzone.removeAllFiles();
+        window.deletedImageIds = [];
+    });
 </script>
 @endpush

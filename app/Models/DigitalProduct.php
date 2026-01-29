@@ -14,4 +14,9 @@ class DigitalProduct extends Model
     {
         return $this->belongsTo(Format::class, 'format_id');
     }
+
+    public function digitalProductImages()
+    {
+        return $this->hasMany(DigitalProductImage::class);
+    }
 }

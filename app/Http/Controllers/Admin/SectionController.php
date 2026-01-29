@@ -2,21 +2,33 @@
 
 namespace App\Http\Controllers\Admin;
 
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Section;
-use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 
 class SectionController extends Controller
 {
+    private const MAX_ICON_SIZE_KB = 50;
+    
     public function index(Request $request) {
         if ($request->ajax()) {
             $data = Section::where('status', 1)->orderBy('created_at', 'DESC');
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('icon', function ($row) {
-                    return '<i class="' . $row->icon . '"></i>';
+                    if ($row->icon && Storage::disk('public')->exists($row->icon)) {
+                        $src = Storage::url($row->icon);
+                    } else {
+                        $src = asset('img/question.png');
+                    }
+
+                    return '<img src="'.$src.'" alt="'.$row->name.'" width="50" height="50" style="object-fit: cover;">';
                 })
                 ->addColumn('action', function ($row) {
                     $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px; !important">';
@@ -30,31 +42,47 @@ class SectionController extends Controller
                 ->make(true);
         }
 
-        return view('admin.section', [
-            'icons' => config('bootstrap-icons'),
-        ]);
+        return view('admin.section');
     }
 
     public function create() {}
 
     public function store(Request $request) {
         try {
-            $request->validate([
-                'name' => 'required',
-                'icon' => 'required',
+            $validator = Validator::make($request->all(), [
+                'name' => 'required|string|max:255',
+                'icon' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
             ]);
 
-            $data = [
-                'name' => $request['name'],
-                'icon' => $request['icon'],
+            if ($validator->fails()) {
+                return response()->json(['errors' => $validator->errors()], 422);
+            }
+
+            if ($request->hasFile('icon')) {
+                $image = $request->file('icon');
+                list($width, $height) = getimagesize($image->getRealPath());
+                
+                if ($width != $height) {
+                    return response()->json([
+                        'errors' => ['icon' => ['Icon image must have a 1:1 aspect ratio (square image).']]
+                    ], 422);
+                }
+            }
+
+            $iconPath = $this->storeIcon($request->file('icon'));
+
+            Section::create([
+                'name' => $request->name,
+                'icon' => $iconPath,
                 'slug' => $this->generateUniqueSlug(Section::class, $request->name),
-            ];
+            ]);
 
-            Section::create($data);
-
-            return response()->json(['success' => true]);
-        } catch (\Illuminate\Validation\ValidationException $e) {
-            return response()->json(['errors' => $e->errors()], 422);
+            return response()->json([
+                'success' => true,
+                'message' => 'Section created successfully!'
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
@@ -64,6 +92,8 @@ class SectionController extends Controller
         if (!$section) {
             return response()->json(['error' => 'Section not found.'], 404);
         }
+
+        $section->icon_url = $section->icon ? Storage::url($section->icon) : null;
 
         return response()->json($section);
     }
@@ -78,26 +108,50 @@ class SectionController extends Controller
                 return response()->json(['error' => 'Section not found.'], 404);
             }
 
-            $request->validate([
-                'name' => 'required',
-                'icon' => 'required',
+            $validator = Validator::make($request->all(), [
+                'name' => 'required|string|max:255',
+                'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
             ]);
 
-            $data = [
-                'name' => $request['name'],
-                'icon' => $request['icon'],
+            if ($validator->fails()) {
+                return response()->json(['errors' => $validator->errors()], 422);
+            }
+
+            if ($request->hasFile('icon')) {
+                $image = $request->file('icon');
+                list($width, $height) = getimagesize($image->getRealPath());
+                
+                if ($width != $height) {
+                    return response()->json([
+                        'errors' => ['icon' => ['Icon image must have a 1:1 aspect ratio (square image).']]
+                    ], 422);
+                }
+            }
+
+            $section->update([
+                'name' => $request->name,
                 'slug' => $this->generateUniqueSlug(
                     Section::class,
                     $request->name,
                     $section->id
                 ),
-            ];
+            ]);
 
-            $section->update($data);
+            if ($request->hasFile('icon')) {
+                if ($section->icon && Storage::disk('public')->exists($section->icon)) {
+                    Storage::disk('public')->delete($section->icon);
+                }
 
-            return response()->json(['success' => true]);
-        } catch (\Illuminate\Validation\ValidationException $e) {
-            return response()->json(['errors' => $e->errors()], 422);
+                $iconPath = $this->storeIcon($request->file('icon'));
+                $section->update(['icon' => $iconPath]);
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Section updated successfully!'
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
@@ -109,14 +163,73 @@ class SectionController extends Controller
                 return response()->json(['success' => false, 'message' => 'Section not found.'], 404);
             }
 
+            if ($section->icon && Storage::disk('public')->exists($section->icon)) {
+                Storage::disk('public')->delete($section->icon);
+            }
+
             $section->update([
                 'status' => 0,
             ]);
 
-            return response()->json(['success' => true]);
-        } catch (\Illuminate\Validation\ValidationException $e) {
-            return response()->json(['errors' => $e->errors()], 422);
+            return response()->json([
+                'success' => true,
+                'message' => 'Section deleted successfully!'
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
         }
+    }
+
+    private function storeIcon($icon)
+    {
+        $folder = 'sections';
+        $iconName = '';
+
+        do {
+            $iconName = Str::random(16) . '.webp';
+            $iconPath = $folder . '/' . $iconName;
+        } while (Section::where('icon', $iconPath)->exists());
+
+        $manager = new ImageManager(new Driver());
+
+        $originalSizeKB = $icon->getSize() / 1024;
+
+        if ($originalSizeKB <= self::MAX_ICON_SIZE_KB) {
+
+            $img = $manager->read($icon->getRealPath());
+            $encoded = $img->toWebp(90);
+
+            Storage::disk('public')->put($iconPath, $encoded);
+
+        } else {
+
+            $img = $manager->read($icon->getRealPath());
+
+            $img->resize(128, 128, function ($constraint) {
+                $constraint->aspectRatio();
+                $constraint->upsize();
+            });
+
+            $quality = 85;
+            $encoded = null;
+
+            do {
+                $encoded = $img->toWebp($quality);
+                $currentSizeKB = strlen($encoded) / 1024;
+
+                if ($currentSizeKB > self::MAX_ICON_SIZE_KB) {
+                    $quality -= 5;
+                }
+
+                if ($quality < 50) {
+                    break;
+                }
+            } while ($currentSizeKB > self::MAX_ICON_SIZE_KB && $quality >= 50);
+
+            Storage::disk('public')->put($iconPath, $encoded);
+        }
+
+        return $iconPath;
     }
 
     private function generateUniqueSlug($model, $name, $id = null)

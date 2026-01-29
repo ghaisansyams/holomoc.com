@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 @section('title', 'Product')
 @section('content')
 <div class="page-title">
@@ -63,7 +63,7 @@
             <select class="form-control select2" name="category_id">
               <option value="" selected disabled>Select</option>
               @foreach ($categories as $category)
-                <option value="{{ $category->id }}">{{ $category->name }}</option>
+                <option value="{{ $category->id }}">{{ $category->section->name }} > {{ $category->name }}</option>
               @endforeach
             </select>
             <div class="invalid-feedback"></div>
@@ -120,7 +120,7 @@
             <select class="form-control select2" name="category_id">
               <option value="" selected disabled>Select</option>
               @foreach ($categories as $category)
-                <option value="{{ $category->id }}">{{ $category->name }}</option>
+                <option value="{{ $category->id }}">{{ $category->section->name }} > {{ $category->name }}</option>
               @endforeach
             </select>
             <div class="invalid-feedback"></div>

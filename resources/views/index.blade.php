@@ -1,11 +1,58 @@
-@extends('layouts.index')
+@extends('layouts.user')
 @section('title', 'Home')
 @section('content')
+<div 
+    class="text-center mb-5 d-flex align-items-center"
+    style="
+      min-height: 100vh;
+      background-image: linear-gradient(
+        rgba(0,0,0,0.70),
+        rgba(0,0,0,0.70)
+      ), url('{{ $setting->background_image ? Storage::url($setting->background_image) : asset('bg.png') }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #fff;
+    "
+  >
+    <div class="container">
+        <div class="col-10 col-md-12 display-5 mx-auto fw-bold mb-3 text-white">{{ $setting->title }}</div>
+
+        <div class="mb-5 col-10 col-md-7 mx-auto fw-light text-white">{{ $setting->subtitle }}</div>
+
+        <div class="d-flex flex-column flex-md-row gap-3 justify-content-center align-items-center">
+            <a href="#more" class="btn btn-primary">
+                View Works
+            </a>
+            <a href="{{ Storage::url($setting->brochure) }}" class="btn btn-success" download>
+                Brochure <i class="bi bi-download"></i>
+            </a>
+        </div>
+    </div>
+</div>
+<div class="p-3">
+  <div id="more" class="col-md-10 mx-auto" style="margin-bottom: 50px;">
+      <div class="row g-3">
+          @foreach ($widgets as $widget)
+          <div class="col-6 col-md-3">
+              <div class="card mb-0">
+                  <div class="card-body d-flex flex-column justify-content-center align-items-center text-center" style="height: 130px;">
+                      <div>
+                          <img src="{{ $widget->icon ? Storage::url($widget->icon) : asset('star.png') }}" style="width: 50px; height: 50px; object-fit: cover;" class="mb-1">
+                          <div>{{ $widget->name }}</div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          @endforeach
+      </div>
+  </div>
+</div>
 <div class="page-heading">
     <section class="col-md-10 mx-auto">
         <div class="text-muted fw-light small" style="margin-bottom: 70px;">{!! nl2br($setting->description) !!}</div>
         <div style="margin-bottom: 80px;">
-            <img src="{{ Storage::url($setting->description_image) }}" class="w-100 img-fluid" alt="">
+            <img src="{{ $setting->description_image ? Storage::url($setting->description_image) : asset('about.png') }}" class="w-100 img-fluid" alt="">
         </div>
         <div class="mb-5 fs-4">PRODUCT</div>
         <div class="row g-3" style="margin-bottom: 80px;">
@@ -60,7 +107,6 @@
     </section>
 </div>
 @endsection
-
 @push('script')
 <script>
     $(document).ready(function () {

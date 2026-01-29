@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title') | {{ config('app.name') }}</title>
     <link rel="shortcut icon" href="{{ asset('h.ico') }}" type="image/x-icon">
-    <link rel="shortcut icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAiCAYAAADRcLDBAAAEs2lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iWE1QIENvcmUgNS41LjAiPgogPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgeG1sbnM6ZXhpZj0iaHR0cDovL25zLmFkb2JlLmNvbS9leGlmLzEuMC8iCiAgICB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyIKICAgIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIKICAgIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIKICAgIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIgogICAgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIKICAgZXhpZjpQaXhlbFhEaW1lbnNpb249IjMzIgogICBleGlmOlBpeGVsWURpbWVuc2lvbj0iMzQiCiAgIGV4aWY6Q29sb3JTcGFjZT0iMSIKICAgdGlmZjpJbWFnZVdpZHRoPSIzMyIKICAgdGlmZjpJbWFnZUxlbmd0aD0iMzQiCiAgIHRpZmY6UmVzb2x1dGlvblVuaXQ9IjIiCiAgIHRpZmY6WFJlc29sdXRpb249Ijk2LjAiCiAgIHRpZmY6WVJlc29sdXRpb249Ijk2LjAiCiAgIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiCiAgIHBob3Rvc2hvcDpJQ0NQcm9maWxlPSJzUkdCIElFQzYxOTY2LTIuMSIKICAgeG1wOk1vZGlmeURhdGU9IjIwMjItMDMtMzFUMTA6NTA6MjMrMDI6MDAiCiAgIHhtcDpNZXRhZGF0YURhdGU9IjIwMjItMDMtMzFUMTA6NTA6MjMrMDI6MDAiPgogICA8eG1wTU06SGlzdG9yeT4KICAgIDxyZGY6U2VxPgogICAgIDxyZGY6bGkKICAgICAgc3RFdnQ6YWN0aW9uPSJwcm9kdWNlZCIKICAgICAgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWZmaW5pdHkgRGVzaWduZXIgMS4xMC4xIgogICAgICBzdEV2dDp3aGVuPSIyMDIyLTAzLTMxVDEwOjUwOjIzKzAyOjAwIi8+CiAgICA8L3JkZjpTZXE+CiAgIDwveG1wTU06SGlzdG9yeT4KICA8L3JkZjpEZXNjcmlwdGlvbj4KIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+Cjw/eHBhY2tldCBlbmQ9InIiPz5V57uAAAABgmlDQ1BzUkdCIElFQzYxOTY2LTIuMQAAKJF1kc8rRFEUxz9maORHo1hYKC9hISNGTWwsRn4VFmOUX5uZZ36oeTOv954kW2WrKLHxa8FfwFZZK0WkZClrYoOe87ypmWTO7dzzud97z+nec8ETzaiaWd4NWtYyIiNhZWZ2TvE946WZSjqoj6mmPjE1HKWkfdxR5sSbgFOr9Ll/rXoxYapQVik8oOqGJTwqPL5i6Q5vCzeo6dii8KlwpyEXFL519LjLLw6nXP5y2IhGBsFTJ6ykijhexGra0ITl5bRqmWU1fx/nJTWJ7PSUxBbxJkwijBBGYYwhBgnRQ7/MIQIE6ZIVJfK7f/MnyUmuKrPOKgZLpEhj0SnqslRPSEyKnpCRYdXp/9++msneoFu9JgwVT7b91ga+LfjetO3PQ9v+PgLvI1xkC/m5A+h7F32zoLXug38dzi4LWnwHzjeg8UGPGbFfySvuSSbh9QRqZ6H+Gqrm3Z7l9zm+h+iafNUV7O5Bu5z3L/wAdthn7QIme0YAAAAJcEhZcwAADsQAAA7EAZUrDhsAAAJTSURBVFiF7Zi9axRBGIefEw2IdxFBRQsLWUTBaywSK4ubdSGVIY1Y6HZql8ZKCGIqwX/AYLmCgVQKfiDn7jZeEQMWfsSAHAiKqPiB5mIgELWYOW5vzc3O7niHhT/YZvY37/swM/vOzJbIqVq9uQ04CYwCI8AhYAlYAB4Dc7HnrOSJWcoJcBS4ARzQ2F4BZ2LPmTeNuykHwEWgkQGAet9QfiMZjUSt3hwD7psGTWgs9pwH1hC1enMYeA7sKwDxBqjGnvNdZzKZjqmCAKh+U1kmEwi3IEBbIsugnY5avTkEtIAtFhBrQCX2nLVehqyRqFoCAAwBh3WGLAhbgCRIYYinwLolwLqKUwwi9pxV4KUlxKKKUwxC6ZElRCPLYAJxGfhSEOCz6m8HEXvOB2CyIMSk6m8HoXQTmMkJcA2YNTHm3congOvATo3tE3A29pxbpnFzQSiQPcB55IFmFNgFfEQeahaAGZMpsIJIAZWAHcDX2HN+2cT6r39GxmvC9aPNwH5gO1BOPFuBVWAZue0vA9+A12EgjPadnhCuH1WAE8ivYAQ4ohKaagV4gvxi5oG7YSA2vApsCOH60WngKrA3R9IsvQUuhIGY00K4flQG7gHH/mLytB4C42EgfrQb0mV7us8AAMeBS8mGNMR4nwHamtBB7B4QRNdaS0M8GxDEog7iyoAguvJ0QYSBuAOcAt71Kfl7wA8DcTvZ2KtOlJEr+ByyQtqqhTyHTIeB+ONeqi3brh+VgIN0fohUgWGggizZFTplu12yW8iy/YLOGWMpDMTPXnl+Az9vj2HERYqPAAAAAElFTkSuQmCC" type="image/png">
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/compiled/css/table-datatable-jquery.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/extensions/sweetalert2/sweetalert2.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/compiled/css/app.css') }}">
@@ -81,6 +80,26 @@
             #sidebar .sidebar-wrapper.mini .sidebar-link span {
                 display: none;
             }
+
+            #sidebar .sidebar-wrapper.mini .sidebar-link span {
+                display: none;
+            }
+
+            #sidebar .sidebar-wrapper.mini .sidebar-link a.section-title {
+                display: none !important;
+            }
+
+            #sidebar .sidebar-wrapper.mini .has-sub .sidebar-link {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                margin: 0 auto;
+                border-radius: 0.5rem;
+                position: relative;
+                width: 48px;
+                height: 48px;
+            }
             
             #sidebar .sidebar-wrapper.mini .sidebar-link {
                 display: flex;
@@ -111,7 +130,8 @@
             }
             
             #sidebar .sidebar-wrapper.mini .submenu {
-                display: none !important;
+                height: 0 !important;
+                overflow: hidden !important;
             }
             
             #sidebar .sidebar-wrapper.mini .sidebar-item a {
@@ -338,9 +358,137 @@
         .select2-container {
             z-index: 999999999 !important;
         }
+
+        .section-title {
+            cursor: pointer;
+            color: inherit !important;
+        }
+
+        .section-title:hover {
+            color: #ffffff !important;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.25rem;
+            width: 100%;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .sidebar-link i {
+            font-size: 1.1rem;
+        }
+        .sidebar-link span {
+            margin-left: 0px !important;
+        }
+
+        .sidebar-item:hover > .sidebar-link {
+            border-radius: 0.5rem;
+        }
+
+        .sidebar-item.active > .sidebar-link {
+            color: #ffffff !important;
+        }
+
+        .sidebar-item.active > .sidebar-link i {
+            color: #ffffff !important;
+        }
+
+        .sidebar-icon-img {
+            width: 1.3rem;
+            height: 1.3rem;
+            object-fit: contain;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+
+        #sidebar .sidebar-wrapper.mini .sidebar-icon-img {
+            width: 1.5rem;
+            height: 1.5rem;
+            opacity: 0.6;
+        }
+
+        .sidebar-item:hover .sidebar-icon-img {
+            opacity: 0.8;
+        }
+
+        .sidebar-item.active .sidebar-icon-img {
+            opacity: 1;
+            filter: brightness(0) invert(1);
+        }
+
+        #sidebar .sidebar-wrapper.mini .sidebar-item.active .sidebar-icon-img {
+            opacity: 1;
+            filter: brightness(0) invert(1);
+        }
+
+        .sidebar-icon-img {
+            width: 1.3rem;
+            height: 1.3rem;
+            object-fit: contain;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+
+        #sidebar .sidebar-wrapper.mini .sidebar-icon-img {
+            width: 1.5rem;
+            height: 1.5rem;
+            opacity: 0.6;
+            cursor: pointer;
+        }
+
+        .floating-action-btn {
+            position: fixed;
+            bottom: 60px;
+            right: 0;
+            transform: translateY(50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999999999;
+            text-decoration: none;
+            padding: 20px;
+            gap: 5px;
+        }
+
+        .floating-action-btn .icon-box {
+            width: 50px;
+            height: 50px;
+            background: #2dd4bf;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-action-btn .icon-box i {
+            color: #ffffff;
+            font-size: 25px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-action-btn .text {
+            color: #4AFFF0;
+            font-size: 10px;
+            word-wrap: break-word;
+            max-width: 50px;
+            font-weight: 700;
+            text-align: center;
+        }
     </style>
 </head>
 <body class="theme-dark">
+    @yield('button')
     <script src="assets/static/js/initTheme.js"></script>
     <div id="app">
         <div id="sidebar">
@@ -364,104 +512,12 @@
                                 <i class="bi bi-justify fs-3"></i>
                             </a>
                         </li>
-                        <li class="sidebar-title">Dashboard</li>
-                        <li class="sidebar-item {{ Route::is('admin.dashboard') ? 'active' : '' }}">
-                            <a href="{{ route('admin.dashboard') }}" class="sidebar-link">
-                                <i class="bi bi-grid-fill"></i>
-                                <span>Dashboard</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-title">Management</li>
-                        <li class="sidebar-item {{ Route::is('admin.user.*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.user.index') }}" class="sidebar-link">
-                                <i class="bi bi-person-fill"></i>
-                                <span>User</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item {{ Route::is('admin.game.*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.game.index') }}" class="sidebar-link">
-                                <i class="bi bi-controller"></i>
-                                <span>Game</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item {{ Route::is('admin.digital-product.*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.digital-product.index') }}" class="sidebar-link">
-                                <i class="bi bi-box2"></i>
-                                <span>Digital Product</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item {{ Route::is('admin.section.*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.section.index') }}" class="sidebar-link">
-                                <i class="bi bi-grid-fill"></i>
-                                <span>Section</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item {{ Route::is('admin.category.*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.category.index') }}" class="sidebar-link">
-                                <i class="bi bi-grid-fill"></i>
-                                <span>Category</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item {{ Route::is('admin.product.*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.product.index') }}" class="sidebar-link">
-                                <i class="bi bi-grid-fill"></i>
-                                <span>Product</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item {{ Route::is('admin.service.*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.service.index') }}" class="sidebar-link">
-                                <i class="bi bi-grid-fill"></i>
-                                <span>Service</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item {{ Route::is('admin.partnership.*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.partnership.index') }}" class="sidebar-link">
-                                <i class="bi bi-grid-fill"></i>
-                                <span>Partnership</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-title">Inquiry</li>
-                        <li class="sidebar-item {{ Route::is('admin.inquiry.*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.inquiry.index') }}" class="sidebar-link">
-                                <i class="bi bi-grid-fill"></i>
-                                <span>Inquiry</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item {{ Route::is('admin.setting.*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.setting.index') }}" class="sidebar-link">
-                                <i class="bi bi-grid-fill"></i>
-                                <span>Setting</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item">
-                            <a href="{{ route('admin.logout') }}" class="sidebar-link logout">
-                                <i class="bi bi-grid-fill"></i>
-                                <span>Logout</span>
-                            </a>
-                        </li>
+                        @yield('sidebar')
                     </ul>
                 </div>
             </div>
         </div>
-        <div id="main">
-          <div class="py-3 d-block d-xl-none">
-            <a href="#" class="burger-btn d-block d-xl-none">
-                <i class="bi bi-justify fs-3"></i>
-            </a>
-          </div>
-          <div class="page-heading mb-0">
-            @yield('content')
-          </div>
-          <footer class="mt-auto">
-              <div class="footer clearfix mb-0 text-muted">
-                  <div class="float-start">
-                      <div>Copyright {{ date('Y') }} {{ config('app.name') }}. All Rights Reversed.</div>
-                  </div>
-                  <div class="float-end">
-                  </div>
-              </div>
-          </footer>
-        </div>
+        @yield('main')
     </div>
     @yield('modal')
     <script src="{{ asset('vendor/mazer/dist/assets/static/js/components/dark.js') }}"></script>
@@ -481,6 +537,40 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     @stack('script')
     <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.section-title').forEach(span => {
+                span.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const url = this.dataset.url;
+
+                    if (url) {
+                        window.location.href = url;
+                    }
+                });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.sidebar-icon-img').forEach(icon => {
+                icon.addEventListener('click', function (e) {
+                    const sidebarWrapper = document.querySelector('.sidebar-wrapper');
+                    
+                    if (sidebarWrapper && sidebarWrapper.classList.contains('mini')) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        const url = this.dataset.url;
+                        
+                        if (url) {
+                            window.location.href = url;
+                        }
+                    }
+                });
+            });
+        });
+
         function initSelect2(modalSelector) {
             const modal = $(modalSelector);
 
@@ -525,6 +615,12 @@
                 e.stopImmediatePropagation();
             }
         });
+
+        function fixSubmenuHeight() {
+            document.querySelectorAll('.sidebar-item.has-sub.active .submenu').forEach(submenu => {
+                submenu.style.height = submenu.scrollHeight + 'px';
+            });
+        }
         
         document.addEventListener('DOMContentLoaded', function() {
             const burgerButtons = document.querySelectorAll('.burger-btn, .burger-btn-menu');
@@ -558,6 +654,10 @@
                         } else {
                             sidebarWrapper.classList.add('active');
                             sidebarWrapper.classList.remove('mini');
+
+                            setTimeout(() => {
+                                fixSubmenuHeight();
+                            }, 50);
                         }
                         
                         updateToggleButton();
