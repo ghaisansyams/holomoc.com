@@ -57,17 +57,25 @@ class IndexController extends Controller
             ->where('section_id', $section->id)
             ->firstOrFail();
 
-        $products = Product::where('status', 1)
-            ->where('category_id', $category->id)
-            ->with(['images', 'category.section'])
-            ->orderBy('created_at', 'DESC')
-            ->paginate(9);
+        if (request()->ajax()) {
+            $products = Product::where('status', 1)
+                ->where('category_id', $category->id)
+                ->with(['images', 'category.section'])
+                ->orderBy('created_at', 'DESC')
+                ->paginate(1);
 
-        return view('product', compact(
-            'products',
-            'section',
-            'category'
-        ));
+            return response()->json([
+                'products' => $products->items(),
+                'pagination' => [
+                    'current_page' => $products->currentPage(),
+                    'last_page' => $products->lastPage(),
+                    'per_page' => $products->perPage(),
+                    'total' => $products->total(),
+                ]
+            ]);
+        }
+
+        return view('product', compact('section', 'category'));
     }
 
     public function productDetail($section, $category, $slug)

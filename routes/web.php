@@ -43,9 +43,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     });
 });
 
+Route::get('inquiry', ['App\Http\Controllers\IndexController', 'inquiry'])->name('inquiry');
+Route::post('/inquiry/submit', ['App\Http\Controllers\IndexController', 'submit'])->name('inquiry.submit');
 Route::get('/', ['App\Http\Controllers\IndexController', 'index'])->name('index');
 Route::get('/{section}', ['App\Http\Controllers\IndexController', 'section'])->name('section');
 Route::get('/{section}/{category}', ['App\Http\Controllers\IndexController', 'product'])->name('product');
 Route::get('/{section}/{category}/{slug}', ['App\Http\Controllers\IndexController', 'productDetail'])->name('product-detail');
-Route::get('inquiry', ['App\Http\Controllers\IndexController', 'inquiry'])->name('inquiry');
-Route::post('/inquiry/submit', ['App\Http\Controllers\IndexController', 'submit'])->name('inquiry.submit');

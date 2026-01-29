@@ -22,7 +22,8 @@
             @endif
             <a
                 href="{{ route('section', $section->slug) }}"
-                class="text-decoration-underline section-title"
+                class="section-title"
+                data-url="{{ route('section', $section->slug) }}"
             >
                 {{ $section->name }}
             </a>

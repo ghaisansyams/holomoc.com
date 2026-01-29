@@ -177,8 +177,8 @@
         }
 
         .image-1x1 {
-            aspect-ratio: 1 / 1;
             width: 100%;
+            height: 200px;
             overflow: hidden;
             border-top-left-radius: 0.75rem;
             border-top-right-radius: 0.75rem;
