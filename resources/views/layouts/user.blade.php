@@ -58,6 +58,14 @@
     </a>
 </li>
 @endauth
+@guest
+<li class="sidebar-item">
+    <a href="{{ route('login') }}" class="sidebar-link" title="Login">
+        <i class="bi bi-box-arrow-in-right"></i>
+        <span>Login</span>
+    </a>
+</li>
+@endguest
 @endsection
 @section('button')
 <a href="{{ route('inquiry') }}" class="floating-action-btn">
