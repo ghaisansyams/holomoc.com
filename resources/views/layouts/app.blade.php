@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title') | {{ config('app.name') }}</title>
     <link rel="shortcut icon" href="{{ asset('h.ico') }}" type="image/x-icon">
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/compiled/css/table-datatable-jquery.css') }}">
@@ -227,8 +228,21 @@
             opacity: 0.40;
         }
 
+        .btn-success {
+            background-color: #2dd4bf !important;
+            border-color: #2dd4bf !important;
+            color: #fff !important;
+        }
+
+        .btn-success:hover,
+        .btn-success:focus {
+            background-color: #3fe0d3 !important;
+            border-color: #3fe0d3 !important;
+            color: #fff !important;
+        }
+
         .text-success {
-            color: #4AFFF0 !important;
+            color: #2dd4bf !important;
         }
 
         .sidebar-header img {
@@ -241,16 +255,36 @@
         }
 
         .partnership-slider .slick-slide {
-            padding: 0 15px;
+            padding: 15px;
             display: flex !important;
             align-items: center;
             justify-content: center;
         }
 
+        .partnership-slider .slick-slide > div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .partnership-slider a,
+        .partnership-slider > div > div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
         .partnership-slider img {
-            max-width: 150px;
-            max-height: 80px;
+            max-width: 130px;
+            max-height: 70px;
             object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .partnership-slider img:hover {
+            transform: scale(1.05);
         }
 
         .hero-section {
@@ -263,7 +297,7 @@
             position: relative;
             z-index: 100;
             margin-top: -140px !important;
-            margin-bottom: 80px !important;
+            margin-bottom: 50px !important;
         }
 
         #more .card {
@@ -478,7 +512,7 @@
         }
 
         .floating-action-btn .text {
-            color: #4AFFF0;
+            color: #2dd4bf;
             font-size: 10px;
             word-wrap: break-word;
             max-width: 50px;

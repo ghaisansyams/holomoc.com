@@ -1,49 +1,49 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 @section('title', 'Setting')
 @section('content')
-<div class="page-heading">
-    <div class="page-title">
-        <div class="row">
-            <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Setting</h3>
-                <p class="text-subtitle text-muted"></p>
-            </div>
-            <div class="col-12 col-md-6 order-md-2 order-first">
-                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                        <li class="breadcrumb-item" aria-current="page">Setting</li>
-                    </ol>
-                </nav>
-            </div>
+<div class="page-title">
+    <div class="row mb-3">
+        <div class="col-12 col-md-6 order-md-1 order-last">
+            <h3>Setting</h3>
+            <p class="text-subtitle text-muted"></p>
+        </div>
+        <div class="col-12 col-md-6 order-md-2 order-first">
+            <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"></li>
+                    <li class="breadcrumb-item">admin</li>
+                    <li class="breadcrumb-item">setting</li>
+                </ol>
+            </nav>
         </div>
     </div>
-    <section class="section">
-        <div class="card">
-            <div class="card-content">
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table id="dataTable" class="table table-lg">
-                            <thead>
-                                <tr>
-                                    <th>No.</th>
-                                    <th>Email</th>
-                                    <th>Phone</th>
-                                    <th>Address</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                
-                            </tbody>
-                        </table>
-                    </div>
+</div>
+<section class="section">
+    <div class="card">
+        <div class="card-content">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="dataTable" class="table table-lg">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
-    </section>
-</div>
-
+    </div>
+</section>
+@endsection
+@section('modal')
 <div class="modal fade" id="editModal" data-bs-backdrop="static" aria-hidden="true">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
@@ -122,6 +122,8 @@
             ordering: true,
             info: true,
             autoWidth: true,
+            scrollX: true,
+            responsive: false,
             ajax: "{{ route('admin.setting.index') }}",
             columns: [
                 {

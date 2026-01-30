@@ -1,7 +1,7 @@
 @extends('layouts.user')
 @section('title', 'Product')
 @section('content')
-<div class="p-5">
+<div class="p-3 p-md-4 p-lg-5">
     <div class="page-heading mb-0">
         <div class="page-title">
             <div class="row mb-3">
@@ -20,24 +20,19 @@
             </div>
         </div>
         <section class="section">
-            <!-- Loading Indicator -->
             <div id="loading" class="text-center my-5" style="display: none;">
                 <div class="spinner-border text-primary" role="status">
                     <span class="visually-hidden">Loading...</span>
                 </div>
             </div>
 
-            <!-- Products Container -->
             <div class="row" id="products-container">
-                <!-- Products akan dimuat di sini via Ajax -->
             </div>
 
-            <!-- Pagination -->
             <div class="row mt-4">
                 <div class="col-12">
                     <nav aria-label="Page navigation">
                         <ul class="pagination justify-content-center" id="pagination-container">
-                            <!-- Pagination akan dimuat di sini -->
                         </ul>
                     </nav>
                 </div>
@@ -53,7 +48,6 @@ $(document).ready(function() {
     const sectionSlug = '{{ $section->slug }}';
     const categorySlug = '{{ $category->slug }}';
 
-    // Load products function
     function loadProducts(page = 1) {
         $('#loading').show();
         $('#products-container').hide();
@@ -74,7 +68,6 @@ $(document).ready(function() {
                 
                 currentPage = page;
                 
-                // Scroll to top
                 $('html, body').animate({
                     scrollTop: $('#products-container').offset().top - 100
                 }, 500);
@@ -89,7 +82,6 @@ $(document).ready(function() {
         });
     }
 
-    // Render products
     function renderProducts(products) {
         let html = '';
         
@@ -133,21 +125,17 @@ $(document).ready(function() {
         $('#products-container').html(html);
     }
 
-    // Render pagination
     function renderPagination(pagination) {
         let html = '';
         
         if (pagination.last_page > 1) {
-            // Previous button
             html += `
                 <li class="page-item ${pagination.current_page === 1 ? 'disabled' : ''}">
                     <a class="page-link" href="#" data-page="${pagination.current_page - 1}">Previous</a>
                 </li>
             `;
             
-            // Page numbers
             for (let i = 1; i <= pagination.last_page; i++) {
-                // Show first, last, current, and nearby pages
                 if (i === 1 || i === pagination.last_page || 
                     (i >= pagination.current_page - 2 && i <= pagination.current_page + 2)) {
                     html += `
@@ -160,7 +148,6 @@ $(document).ready(function() {
                 }
             }
             
-            // Next button
             html += `
                 <li class="page-item ${pagination.current_page === pagination.last_page ? 'disabled' : ''}">
                     <a class="page-link" href="#" data-page="${pagination.current_page + 1}">Next</a>
@@ -171,7 +158,6 @@ $(document).ready(function() {
         $('#pagination-container').html(html);
     }
 
-    // Pagination click event
     $(document).on('click', '#pagination-container .page-link', function(e) {
         e.preventDefault();
         
@@ -181,7 +167,6 @@ $(document).ready(function() {
         }
     });
 
-    // Load initial products
     loadProducts(1);
 });
 </script>

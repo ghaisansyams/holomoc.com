@@ -1,10 +1,10 @@
 @extends('layouts.user')
 @section('title', 'Product')
 @section('content')
-<div class="p-5">
+<div class="p-3 p-md-4 p-lg-5">
     <div class="page-heading mb-0">
         <div class="page-title">
-            <div class="row">
+            <div class="row mb-3">
                 <div class="col-12 col-md-6 order-md-1 order-last">
                     <h3>
                         @if($product)
@@ -21,7 +21,14 @@
                             </a>
                         @endif
                     </h3>
-                    <p class="text-subtitle text-muted"></p>
+                </div>
+                <div class="col-12 col-md-6 order-md-2 order-first">
+                    <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"></li>
+                            <li class="breadcrumb-item">inquiry</li>
+                        </ol>
+                    </nav>
                 </div>
             </div>
         </div>

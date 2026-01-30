@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 @section('title', 'User')
 @section('content')
 <div class="page-title">
@@ -9,8 +9,9 @@
         <div class="col-12 col-md-6 order-md-2 order-first">
             <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                    <li class="breadcrumb-item" aria-current="page">User</li>
+                    <li class="breadcrumb-item"></li>
+                    <li class="breadcrumb-item">admin</li>
+                    <li class="breadcrumb-item">user</li>
                 </ol>
             </nav>
         </div>
@@ -50,7 +51,7 @@
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">Create User</h5>
+        <h5 class="modal-title">Create</h5>
         <button type="button" class="btn" data-bs-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
         </button>
@@ -111,7 +112,7 @@
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">Edit User</h5>
+        <h5 class="modal-title">Edit</h5>
         <button type="button" class="btn" data-bs-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
         </button>
@@ -221,7 +222,6 @@
       e.preventDefault();
       $.LoadingOverlay("show");
 
-      // Clear previous errors
       $(this).find('.invalid-feedback').text('');
 
       var formData = new FormData(this);

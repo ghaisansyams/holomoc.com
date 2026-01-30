@@ -35,7 +35,7 @@
                     <a href="{{ route('product', [
                         'section' => $section->slug,
                         'category' => $category->slug
-                    ]) }}" class="submenu-link">
+                    ]) }}" class="submenu-link px-3">
                         {{ $category->name }}
                     </a>
                 </li>
@@ -66,7 +66,7 @@
 @endsection
 @section('main')
 <div id="main" class="p-0">
-  <div class="py-3 d-block d-xl-none">
+  <div class="text-end p-3 d-block d-xl-none">
     <a href="#" class="burger-btn d-block d-xl-none">
         <i class="bi bi-justify fs-3"></i>
     </a>
@@ -74,7 +74,7 @@
   
   @yield('content')
 
-  <div class="container-fluid p-3 p-md-5" style="background-color:#1C1C36;">
+  <div class="container-fluid p-3 p-md-4 p-lg-5" style="background-color:#1C1C36;">
     <div class="row g-3 justify-content-between text-light">
 
       <div class="col-12 col-md-5">

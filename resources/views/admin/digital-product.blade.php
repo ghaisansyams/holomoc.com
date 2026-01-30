@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 @section('title', 'Digital Product')
 @section('content')
 <div class="page-title">
@@ -9,8 +9,9 @@
         <div class="col-12 col-md-6 order-md-2 order-first">
             <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Digital Product</li>
+                    <li class="breadcrumb-item"></li>
+                    <li class="breadcrumb-item">admin</li>
+                    <li class="breadcrumb-item">digital-product</li>
                 </ol>
             </nav>
         </div>
@@ -49,7 +50,6 @@
 @endsection
 
 @section('modal')
-<!-- Create Modal -->
 <div class="modal fade" id="createModal" data-bs-backdrop="static" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -119,7 +119,6 @@
     </div>
 </div>
 
-<!-- Edit Modal -->
 <div class="modal fade" id="editModal" data-bs-backdrop="static" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">

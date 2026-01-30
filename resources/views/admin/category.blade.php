@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 @section('title', 'Category')
 @section('content')
 <div class="page-title">
@@ -9,8 +9,9 @@
         <div class="col-12 col-md-6 order-md-2 order-first">
             <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                    <li class="breadcrumb-item" aria-current="page">Category</li>
+                    <li class="breadcrumb-item"></li>
+                    <li class="breadcrumb-item">admin</li>
+                    <li class="breadcrumb-item">category</li>
                 </ol>
             </nav>
         </div>
