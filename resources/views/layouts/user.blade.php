@@ -49,12 +49,15 @@
         <span>Get In Touch</span>
     </a>
 </li>
+
+@auth
 <li class="sidebar-item">
     <a href="{{ route('logout') }}" class="sidebar-link logout" title="Logout">
         <i class="bi bi-grid-fill"></i>
         <span>Logout</span>
     </a>
 </li>
+@endauth
 @endsection
 @section('button')
 <a href="{{ route('inquiry') }}" class="floating-action-btn">
