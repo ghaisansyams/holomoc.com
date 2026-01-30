@@ -43,6 +43,18 @@
         </ul>
     </li>
 @endforeach
+<li class="sidebar-item {{ Route::is('digital-products') || Route::is('digital-product.detail') ? 'active' : '' }}">
+    <a href="{{ route('digital-products') }}" class="sidebar-link" title="Digital Products">
+        <i class="bi bi-grid-fill"></i>
+        <span>Digital Products</span>
+    </a>
+</li>
+<li class="sidebar-item {{ Route::is('games') || Route::is('game.detail') ? 'active' : '' }}">
+    <a href="{{ route('games') }}" class="sidebar-link" title="Games">
+        <i class="bi bi-grid-fill"></i>
+        <span>Games</span>
+    </a>
+</li>
 <li class="sidebar-item">
     <a href="{{ route('inquiry') }}" class="sidebar-link" title="Get In Touch">
         <i class="bi bi-grid-fill"></i>
@@ -51,12 +63,32 @@
 </li>
 
 @auth
+@if(auth()->user()->role == 0)
 <li class="sidebar-item">
-    <a href="{{ route('logout') }}" class="sidebar-link logout" title="Logout">
-        <i class="bi bi-grid-fill"></i>
+    <a href="{{ route('admin.logout') }}" class="sidebar-link logout" title="Logout">
+        <i class="bi bi-box-arrow-right"></i>
         <span>Logout</span>
     </a>
 </li>
+@else
+<li class="sidebar-item has-sub">
+    <a href="" class="sidebar-link" title="Profile">
+        <i class="bi bi-person-circle"></i>
+        <span>{{ auth()->user()->name }}</span>
+    </a>
+    <ul class="submenu">
+        <li class="submenu-item">
+            <a href="{{ route('digital-product-order.history') }}" class="submenu-link">My Order</a>
+        </li>
+        <li class="submenu-item">
+            <a href="{{ route('game-order-history') }}" class="submenu-link">Game Order History</a>
+        </li>
+        <li class="submenu-item">
+            <a href="{{ route('logout') }}" class="submenu-link logout">Logout</a>
+        </li>
+    </ul>
+</li>
+@endif
 @endauth
 @guest
 <li class="sidebar-item">

@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->longText('description');
             $table->string('summary');
+            $table->string('price');
             $table->text('download_url');
             $table->integer('status')->default(1);
             $table->timestamps();

@@ -17,6 +17,46 @@ class DigitalProduct extends Model
 
     public function digitalProductImages()
     {
-        return $this->hasMany(DigitalProductImage::class);
+        return $this->hasMany(DigitalProductImage::class, 'digital_product_id');
+    }
+
+    public function orders()
+    {
+        return $this->hasMany(DigitalProductOrder::class, 'product_id');
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('status', 1);
+    }
+
+    public function hasFile()
+    {
+        return !empty($this->file) && file_exists(storage_path('app/public/' . $this->file));
+    }
+
+    public function getFileSizeAttribute()
+    {
+        if (!$this->hasFile()) {
+            return null;
+        }
+
+        $bytes = filesize(storage_path('app/public/' . $this->file));
+        $units = ['B', 'KB', 'MB', 'GB'];
+        
+        for ($i = 0; $bytes > 1024; $i++) {
+            $bytes /= 1024;
+        }
+
+        return round($bytes, 2) . ' ' . $units[$i];
+    }
+
+    public function getFileExtensionAttribute()
+    {
+        if (!$this->file) {
+            return null;
+        }
+
+        return strtoupper(pathinfo($this->file, PATHINFO_EXTENSION));
     }
 }

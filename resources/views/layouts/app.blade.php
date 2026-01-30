@@ -519,6 +519,21 @@
             font-weight: 700;
             text-align: center;
         }
+        
+
+        .sketchfab-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+        }
+
+        .sketchfab-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100% !important;
+            height: 100% !important;
+        }
     </style>
 </head>
 <body class="theme-dark">

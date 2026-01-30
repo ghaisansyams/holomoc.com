@@ -20,10 +20,28 @@
         <span>Game</span>
     </a>
 </li>
+<li class="sidebar-item {{ Route::is('admin.game-order.*') ? 'active' : '' }}">
+    <a href="{{ route('admin.game-order.index') }}" class="sidebar-link" title="Game Order">
+        <i class="bi bi-box2"></i>
+        <span>Game Order</span>
+    </a>
+</li>
+<li class="sidebar-item {{ Route::is('admin.game-rent.*') ? 'active' : '' }}">
+    <a href="{{ route('admin.game-rent.index') }}" class="sidebar-link" title="Game Rent">
+        <i class="bi bi-box2"></i>
+        <span>Game Rent</span>
+    </a>
+</li>
 <li class="sidebar-item {{ Route::is('admin.digital-product.*') ? 'active' : '' }}">
     <a href="{{ route('admin.digital-product.index') }}" class="sidebar-link" title="Digital Product">
         <i class="bi bi-box2"></i>
         <span>Digital Product</span>
+    </a>
+</li>
+<li class="sidebar-item {{ Route::is('admin.digital-product-order.*') ? 'active' : '' }}">
+    <a href="{{ route('admin.digital-product-order.index') }}" class="sidebar-link" title="Digital Product Order">
+        <i class="bi bi-box2"></i>
+        <span>Digital Product Order</span>
     </a>
 </li>
 <li class="sidebar-item {{ Route::is('admin.widget.*') ? 'active' : '' }}">

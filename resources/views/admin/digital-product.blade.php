@@ -34,6 +34,7 @@
                                 <th>Thumbnail</th>
                                 <th>Name</th>
                                 <th>Summary</th>
+                                <th>Price</th>
                                 <th>Format</th>
                                 <th>Action</th>
                             </tr>
@@ -74,6 +75,16 @@
                                 <option value="{{ $format->id }}">{{ $format->extension }}</option>
                             @endforeach
                         </select>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Price *</label>
+                        <div class="input-group">
+                            <span class="input-group-text">Rp</span>
+                            <input type="text" class="form-control price-input" id="createPrice" name="price_display" placeholder="0" autocomplete="off">
+                            <input type="hidden" name="price" id="createPriceValue">
+                        </div>
                         <div class="invalid-feedback"></div>
                     </div>
 
@@ -148,6 +159,16 @@
                     </div>
 
                     <div class="form-group mb-3">
+                        <label class="form-label">Price *</label>
+                        <div class="input-group">
+                            <span class="input-group-text">Rp</span>
+                            <input type="text" class="form-control price-input" id="editPrice" name="price_display" placeholder="0" autocomplete="off">
+                            <input type="hidden" name="price" id="editPriceValue">
+                        </div>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group mb-3">
                         <label class="form-label">Description *</label>
                         <textarea id="editDescription" class="form-control" name="description"></textarea>
                         <div class="invalid-feedback"></div>
@@ -196,9 +217,41 @@
     var createDropzone;
     var editDropzone;
 
+    function formatRupiah(angka, prefix = '') {
+        var number_string = angka.replace(/[^,\d]/g, '').toString(),
+            split = number_string.split(','),
+            sisa = split[0].length % 3,
+            rupiah = split[0].substr(0, sisa),
+            ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+
+        if (ribuan) {
+            separator = sisa ? '.' : '';
+            rupiah += separator + ribuan.join('.');
+        }
+
+        rupiah = split[1] != undefined ? rupiah + ',' + split[1] : rupiah;
+        return prefix == undefined ? rupiah : (rupiah ? prefix + rupiah : '');
+    }
+
+    function getNumericValue(formattedValue) {
+        return formattedValue.replace(/\./g, '').replace(/,/g, '');
+    }
+
     $(document).ready(function () {
         TinyMCEConfig.init('#createDescription', 'default');
         TinyMCEConfig.init('#editDescription', 'default');
+
+        $('#createPrice').on('keyup', function(e) {
+            var value = $(this).val();
+            $(this).val(formatRupiah(value));
+            $('#createPriceValue').val(getNumericValue($(this).val()));
+        });
+
+        $('#editPrice').on('keyup', function(e) {
+            var value = $(this).val();
+            $(this).val(formatRupiah(value));
+            $('#editPriceValue').val(getNumericValue($(this).val()));
+        });
 
         $('#dataTable').DataTable({
             processing: true,
@@ -225,6 +278,7 @@
                 { data: 'thumbnail', name: 'thumbnail', className: 'align-middle text-center', orderable: false, searchable: false },
                 { data: 'name', name: 'name', className: 'align-middle' },
                 { data: 'summary', name: 'summary', className: 'align-middle' },
+                { data: 'price', name: 'price', className: 'align-middle text-center' },
                 { data: 'format', name: 'format.name', className: 'align-middle text-center' },
                 { data: 'action', name: 'action', className: 'align-middle text-center', orderable: false, searchable: false }
             ]
@@ -310,6 +364,8 @@
                     $('#createModal').modal('hide');
                     $('#dataTable').DataTable().ajax.reload();
                     $('#createForm')[0].reset();
+                    $('#createPrice').val('');
+                    $('#createPriceValue').val('');
                     TinyMCEConfig.reset('createDescription');
                     createDropzone.removeAllFiles();
                 }
@@ -361,6 +417,11 @@
             success: function (data) {
                 $('#editForm [name="name"]').val(data.name);
                 $('#editForm [name="format_id"]').val(data.format_id);
+                
+                var priceFormatted = formatRupiah(data.price.toString());
+                $('#editPrice').val(priceFormatted);
+                $('#editPriceValue').val(data.price);
+                
                 $('#editForm [name="summary"]').val(data.summary);
                 $('#editForm [name="download_url"]').val(data.download_url);
                 $('#editForm [name="embed_url"]').val(data.embed_url);
@@ -588,6 +649,8 @@
         form.querySelectorAll('.is-invalid').forEach(el => {
             el.classList.remove('is-invalid');
         });
+        $('#createPrice').val('');
+        $('#createPriceValue').val('');
         TinyMCEConfig.reset('createDescription');
         createDropzone.removeAllFiles();
     });
@@ -602,6 +665,8 @@
         form.querySelectorAll('.is-invalid').forEach(el => {
             el.classList.remove('is-invalid');
         });
+        $('#editPrice').val('');
+        $('#editPriceValue').val('');
         TinyMCEConfig.reset('editDescription');
         editDropzone.removeAllFiles();
         window.deletedImageIds = [];

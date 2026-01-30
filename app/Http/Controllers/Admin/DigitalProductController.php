@@ -37,6 +37,9 @@ class DigitalProductController extends Controller
                 ->addColumn('format', function ($row) {
                     return $row->format ? '<span class="badge bg-info">' . $row->format->extension . '</span>' : '-';
                 })
+                ->addColumn('price', function ($row) {
+                    return '<span class="badge bg-success">Rp ' . number_format($row->price, 0, ',', '.') . '</span>';
+                })
                 ->addColumn('action', function ($row) {
                     $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px; !important">';
                     $html .= '<button type="button" class="btn btn-primary edit" data-id="' . $row->id . '">Edit</button>';
@@ -45,7 +48,7 @@ class DigitalProductController extends Controller
 
                     return $html;
                 })
-                ->rawColumns(['thumbnail', 'format', 'action'])
+                ->rawColumns(['thumbnail', 'format', 'price', 'action'])
                 ->make(true);
         }
 
@@ -61,6 +64,7 @@ class DigitalProductController extends Controller
                 'name' => 'required|string|max:255',
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
+                'price' => 'required|numeric|min:0',
                 'format_id' => 'required|exists:formats,id',
                 'images' => 'required|array|min:1',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:2048',
@@ -77,6 +81,7 @@ class DigitalProductController extends Controller
                 'slug' => $this->generateUniqueSlug(DigitalProduct::class, $request->name),
                 'description' => $request->description,
                 'summary' => $request->summary,
+                'price' => $request->price,
                 'format_id' => $request->format_id,
                 'download_url' => $request->download_url,
                 'embed_url' => $request->embed_url,
@@ -130,6 +135,7 @@ class DigitalProductController extends Controller
                 'name' => 'required|string|max:255',
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
+                'price' => 'required|numeric|min:0',
                 'format_id' => 'required|exists:formats,id',
                 'images' => 'nullable|array',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:2048',
@@ -160,6 +166,7 @@ class DigitalProductController extends Controller
                 'slug' => $this->generateUniqueSlug(DigitalProduct::class, $request->name, $digitalProduct->id),
                 'description' => $request->description,
                 'summary' => $request->summary,
+                'price' => $request->price,
                 'format_id' => $request->format_id,
                 'download_url' => $request->download_url,
                 'embed_url' => $request->embed_url ?? '',

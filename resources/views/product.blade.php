@@ -1,44 +1,42 @@
 @extends('layouts.user')
-@section('title', 'Product')
+@section('title', $category->name)
 @section('content')
 <div class="p-3 p-md-4 p-lg-5">
-    <div class="page-heading mb-0">
-        <div class="page-title">
-            <div class="row mb-3">
-                <div class="col-12 col-md-6 order-md-1 order-last">
-                    <h3 id="category-name">{{ $category->name }}</h3>
-                    <p class="text-subtitle text-muted"></p>
-                </div>
-                <div class="col-12 col-md-6 order-md-2 order-first">
-                    <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
-                        <ol class="breadcrumb">
-                            <li class="breadcrumb-item" id="section-name">{{ $section->name }}</li>
-                            <li class="breadcrumb-item"></li>
-                        </ol>
-                    </nav>
-                </div>
+    <div class="page-title">
+        <div class="row mb-3">
+            <div class="col-12 col-md-6 order-md-1 order-last">
+                <h3 id="category-name">{{ $category->name }}</h3>
+            </div>
+            <div class="col-12 col-md-6 order-md-2 order-first">
+                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item" id="section-name">{{ $section->name }}</li>
+                        <li class="breadcrumb-item" id="section-name">{{ $category->name }}</li>
+                        <li class="breadcrumb-item"></li>
+                    </ol>
+                </nav>
             </div>
         </div>
-        <section class="section">
-            <div id="loading" class="text-center my-5" style="display: none;">
-                <div class="spinner-border text-primary" role="status">
-                    <span class="visually-hidden">Loading...</span>
-                </div>
-            </div>
-
-            <div class="row" id="products-container">
-            </div>
-
-            <div class="row mt-4">
-                <div class="col-12">
-                    <nav aria-label="Page navigation">
-                        <ul class="pagination justify-content-center" id="pagination-container">
-                        </ul>
-                    </nav>
-                </div>
-            </div>
-        </section>
     </div>
+    <section class="section">
+        <div id="loading" class="text-center my-5" style="display: none;">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+        <div class="row mb-5" id="products-container">
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="Page navigation">
+                    <ul class="pagination justify-content-center mb-0" id="pagination-container">
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </section>
 </div>
 @endsection
 @push('script')
@@ -91,7 +89,7 @@ $(document).ready(function() {
             products.forEach(function(product) {
                 const imageUrl = product.images && product.images.length > 0 
                     ? `{{ asset("storage") }}/${product.images[0].image}`
-                    : `{{ asset("images/no-image.png") }}`;
+                    : `{{ asset("img/question.png") }}`;
                 
                 const productUrl = `{{ url("/") }}/${product.category.section.slug}/${product.category.slug}/${product.slug}`;
                 

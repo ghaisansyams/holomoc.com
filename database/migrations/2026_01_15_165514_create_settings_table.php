@@ -23,6 +23,9 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('description_image')->nullable();
             $table->text('description_summary')->nullable();
+            $table->string('bank');
+            $table->string('account_name');
+            $table->string('account_number');
             $table->integer('status')->default(1);
             $table->timestamps();
         });

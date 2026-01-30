@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->longText('description');
             $table->string('summary');
+            $table->string('price');
             $table->unsignedBigInteger('format_id');
             $table->text('download_url');
             $table->text('embed_url');

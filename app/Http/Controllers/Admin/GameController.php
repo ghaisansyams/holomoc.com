@@ -31,6 +31,9 @@ class GameController extends Controller
 
                     return '-';
                 })
+                ->addColumn('price', function ($row) {
+                    return '<span class="badge bg-success">Rp ' . number_format($row->price, 0, ',', '.') . '</span>';
+                })
                 ->addColumn('action', function ($row) {
                     $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px; !important">';
                     $html .= '<button type="button" class="btn btn-primary edit" data-id="' . $row->id . '">Edit</button>';
@@ -39,7 +42,7 @@ class GameController extends Controller
 
                     return $html;
                 })
-                ->rawColumns(['thumbnail', 'action'])
+                ->rawColumns(['thumbnail', 'price', 'action'])
                 ->make(true);
         }
 
@@ -54,6 +57,7 @@ class GameController extends Controller
                 'name' => 'required|string|max:255',
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
+                'price' => 'required|numeric|min:0',
                 'images' => 'required|array|min:1',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
                 'download_url' => 'required|string',
@@ -68,6 +72,7 @@ class GameController extends Controller
                 'slug' => $this->generateUniqueSlug(Game::class, $request->name),
                 'description' => $request['description'],
                 'summary' => $request['summary'],
+                'price' => $request->price,
                 'download_url' => $request['download_url'],
             ]);
 
@@ -116,6 +121,7 @@ class GameController extends Controller
                 'name' => 'required|string|max:255',
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
+                'price' => 'required|numeric|min:0',
                 'images' => 'nullable|array',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
                 'deleted_images' => 'nullable|array',
@@ -144,6 +150,7 @@ class GameController extends Controller
                 'slug' => $this->generateUniqueSlug(Game::class, $request->name, $game->id),
                 'description' => $request['description'],
                 'summary' => $request['summary'],
+                'price' => $request->price,
                 'download_url' => $request['download_url'],
             ]);
 
