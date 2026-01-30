@@ -102,11 +102,11 @@
                     <div class="card">
                         <div class="card-body">
                             <h4 class="mb-4">Contact</h4>
-                            <h6 class="mb-2">E-MAIL</h6>
+                            <h6 class="mb-2">Email</h6>
                             <div class="mb-4">{{ $setting->email }}</div>
                             <h6 class="mb-2">Phone</h6>
                             <div class="mb-4">{{ '+' . $setting->phone }}</div>
-                            <h6 class="mb-2">ADDRESS</h6>
+                            <h6 class="mb-2">Address</h6>
                             <div class="mb-4">{{ $setting->address }}</div>
                         </div>
                     </div>
