@@ -48,170 +48,170 @@
 </section>
 @endsection
 @section('modal')
-<div class="modal fade" id="editModal" data-bs-backdrop="static" aria-hidden="true">
+<div class="modal fade" id="showModal" data-bs-backdrop="static" aria-hidden="true">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">Edit</h5>
+        <h5 class="modal-title">Show</h5>
         <button type="button" class="btn" data-bs-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <form id="editForm" data-bs-id="" enctype="multipart/form-data">
-        @csrf
-        @method('PUT')
+      <form id="showForm" data-bs-id="">
         <div class="modal-body">
           <div class="form-group">
-            <label>Product *</label>
-            <select class="form-select" name="prouct_id">
-              <option value="" selected disabled>Select</option>
-              @foreach ($products as $product)
-                <option value="{{ $product->id }}">{{ $product->name }}</option>
-              @endforeach
-            </select>
+            <label>Product</label>
+            <input type="text" class="form-control" name="product_id" readonly>
           </div>
           <div class="form-group">
-            <label>Name *</label>
-            <input type="text" class="form-control" name="name">
+            <label>Name</label>
+            <input type="text" class="form-control" name="name" readonly>
           </div>
           <div class="form-group">
-            <label>Email *</label>
-            <input type="text" class="form-control" name="name">
+            <label>Email</label>
+            <input type="text" class="form-control" name="email" readonly>
           </div>
           <div class="form-group">
-            <label>Phone *</label>
-            <input type="text" class="form-control" name="name">
+            <label>Phone</label>
+            <input type="text" class="form-control" name="phone" readonly>
           </div>
           <div class="form-group">
-            <label>Message *</label>
-            <textarea class="form-control" name="message" rows="5"></textarea>
-          </div>
-          <div class="form-group">
-            <label>Icon</label>
-            <select class="form-control" name="is_read">
-              <option value="" selected disabled>Select</option>
-              <option value="" selected disabled>Select</option>
-            </select>
+            <label>Message</label>
+            <textarea class="form-control" name="message" rows="5" readonly></textarea>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn" data-bs-dismiss="modal">Close</button>
-          <button type="submit" class="btn btn-primary">Submit</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-success mark-read">Mark as Read</button>
         </div>
       </form>
     </div>
   </div>
 </div>
 @endsection
-@push('scripts')
-  <script>
-    $(document).ready(function () {
-        $('#dataTable').DataTable({
-            processing: true,
-            serverSide: true,
-            paging: true,
-            searching: true,
-            lengthChange: true,
-            ordering: true,
-            info: true,
-            autoWidth: true,
-            scrollX: true,
-            responsive: false,
-            ajax: "{{ route('admin.inquiry.index') }}",
-            columns: [
-                {
+@push('script')
+<script>
+  $(document).ready(function () {
+      $('#dataTable').DataTable({
+          processing: true,
+          serverSide: true,
+          paging: true,
+          searching: true,
+          lengthChange: true,
+          ordering: true,
+          info: true,
+          autoWidth: true,
+          scrollX: true,
+          responsive: false,
+          ajax: "{{ route('admin.inquiry.index') }}",
+          columns: [
+              {
                   data: null,
                   orderable: false,
                   searchable: false,
                   className: 'align-middle text-center',
                   render: function (data, type, row, meta) {
-                    return meta.row + 1;
+                      return meta.row + meta.settings._iDisplayStart + 1;
                   }
-                },
-                { data: 'product', name: 'product', className: 'align-middle', },
-                { data: 'name', name: 'name', className: 'align-middle', },
-                { data: 'email', name: 'email', className: 'align-middle', },
-                { data: 'phone', name: 'phone', className: 'align-middle', },
-                { data: 'isRead', name: 'isRead', className: 'align-middle', },
-                { data: 'action', name: 'action', className: 'align-middle', orderable: false, searchable: false }
-            ]
-        });
-    });
+              },
+              { data: 'product', name: 'product', className: 'align-middle' },
+              { data: 'name', name: 'name', className: 'align-middle' },
+              { data: 'email', name: 'email', className: 'align-middle' },
+              { data: 'phone', name: 'phone', className: 'align-middle' },
+              { data: 'is_read', name: 'is_read', className: 'align-middle' },
+              { data: 'action', name: 'action', className: 'align-middle', orderable: false, searchable: false }
+          ]
+      });
+  });
 
-    $(document).on('click', '.show', function () {
+  $(document).on('click', '.show', function () {
       $.LoadingOverlay("show");
       
       const id = $(this).data('id');
       $.ajax({
-        url: "{{ route('admin.inquiry.show', ':id') }}".replace(':id', id),
-        method: 'GET',
-        success: function (data) {
-        $('#showForm [name="product_id"]').val(data.product_id).trigger('change');
-          $('#showForm [name="name"]').val(data.name);
-          $('#showForm [name="email"]').val(data.email);
-          $('#showForm [name="phone"]').val(data.phone);
-          $('#showForm [name="message"]').val(data.message).trigger('change');
+          url: "{{ route('admin.inquiry.show', ':id') }}".replace(':id', id),
+          method: 'GET',
+          success: function (data) {
+              $('#showForm [name="product_id"]').val(data.product ? data.product.name : '-');
+              $('#showForm [name="name"]').val(data.name);
+              $('#showForm [name="email"]').val(data.email);
+              $('#showForm [name="phone"]').val(data.phone);
+              $('#showForm [name="message"]').val(data.message);
 
-          $('#showForm').attr('data-bs-id', id);
-          $('#showModal').modal('show');
-          $.LoadingOverlay("hide");
-        }
+              $('#showForm').attr('data-bs-id', id);
+              $('#showModal').modal('show');
+              $.LoadingOverlay("hide");
+          },
+          error: function() {
+              $.LoadingOverlay("hide");
+              Swal.fire('Error!', 'Failed to load inquiry data.', 'error');
+          }
       });
-    });
+  });
 
-    $(document).on('click', '.delete', function () {
-        var id = $(this).data('id');
-        var name = $(this).data('name');
-        var deleteUrl = "{{ route('admin.inquiry.destroy', ':id') }}".replace(':id', id);
+  $(document).on('click', '.mark-read', function () {
+      const id = $('#showForm').attr('data-bs-id');
+      
+      $.ajax({
+          url: "{{ url('admin/inquiry/read') }}/" + id,
+          method: 'POST',
+          data: {
+              _token: '{{ csrf_token() }}'
+          },
+          success: function (response) {
+              if (response.success) {
+                  Swal.fire('Success!', 'Inquiry marked as read.', 'success');
+                  $('#showModal').modal('hide');
+                  $('#dataTable').DataTable().ajax.reload();
+              }
+          },
+          error: function() {
+              Swal.fire('Error!', 'Failed to mark as read.', 'error');
+          }
+      });
+  });
 
-        Swal.fire({
-            title: 'Are you sure?',
-            text: "Are you sure you want to delete \"" + name + "\"? This action cannot be undone.",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonText: 'Delete!',
-            cancelButtonText: 'Cancel'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $.ajax({
-                    url: deleteUrl,
-                    method: 'DELETE',
-                    data: {
-                        _token: '{{ csrf_token() }}',
-                    },
-                    success: function (response) {
-                        if (response.success) {
-                            Swal.fire(
-                                'Success!',
-                                'Data deleted successfully.',
-                                'success'
-                            );
-                            $('#dataTable').DataTable().ajax.reload();
-                        } else {
-                            Swal.fire(
-                                'Error!',
-                                'An error occurred. Please try again.',
-                                'error'
-                            );
-                        }
-                    },
-                    error: function (error) {
-                        console.log(error)
-                        Swal.fire(
-                            'Error!',
-                            'An error occurred. Please try again.',
-                            'error'
-                        );
-                    }
-                });
-            }
-        });
-    });
+  $(document).on('click', '.delete', function () {
+      var id = $(this).data('id');
+      var name = $(this).data('name');
+      var deleteUrl = "{{ route('admin.inquiry.destroy', ':id') }}".replace(':id', id);
 
-    document.getElementById('showModal').addEventListener('hidden.bs.modal', function () {
-        const form = document.getElementById('showForm')
-        form.reset()
-        form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'))
-    })
-  </script>
+      Swal.fire({
+          title: 'Are you sure?',
+          text: "Are you sure you want to delete \"" + name + "\"? This action cannot be undone.",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Delete!',
+          cancelButtonText: 'Cancel'
+      }).then((result) => {
+          if (result.isConfirmed) {
+              $.ajax({
+                  url: deleteUrl,
+                  method: 'DELETE',
+                  data: {
+                      _token: '{{ csrf_token() }}',
+                  },
+                  success: function (response) {
+                      if (response.success) {
+                          Swal.fire('Success!', 'Data deleted successfully.', 'success');
+                          $('#dataTable').DataTable().ajax.reload();
+                      } else {
+                          Swal.fire('Error!', 'An error occurred. Please try again.', 'error');
+                      }
+                  },
+                  error: function (error) {
+                      console.log(error);
+                      Swal.fire('Error!', 'An error occurred. Please try again.', 'error');
+                  }
+              });
+          }
+      });
+  });
+
+  document.getElementById('showModal').addEventListener('hidden.bs.modal', function () {
+      const form = document.getElementById('showForm');
+      form.reset();
+      form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+  });
+</script>
 @endpush
