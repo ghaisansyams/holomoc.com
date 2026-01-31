@@ -19,13 +19,17 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Admin',
                 'email' => 'admin@holomoc.com',
+                'email_verified_at' => '2026-01-31 00:00:00',
                 'password' => bcrypt('Admin123*'),
+                'phone_number' => '',
                 'role' => 0,
             ],
             [
-                'name' => 'Angga',
+                'name' => 'Angga Ferdani',
                 'email' => 'angga@ferdani.com',
-                'password' => bcrypt('anggA123*'),
+                'email_verified_at' => '2026-01-31 00:00:00',
+                'password' => bcrypt('Angga123*'),
+                'phone_number' => '081290573256',
                 'role' => 0,
             ],
         ];
