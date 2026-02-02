@@ -29,6 +29,7 @@
                         <thead>
                             <tr>
                                 <th>No.</th>
+                                <th>Profile</th>
                                 <th>Name</th>
                                 <th>Email</th>
                                 <th>Phone Number</th>
@@ -59,6 +60,24 @@
       <form id="createForm" enctype="multipart/form-data" autocomplete="off">
         @csrf
         <div class="modal-body">
+          <div class="form-group">
+            <label>Profile Image</label>
+            <input type="file" 
+                   class="form-control" 
+                   name="profile_image" 
+                   id="createProfileImage"
+                   accept="image/jpeg,image/png,image/jpg,image/gif,image/webp">
+            <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP. Max: 2MB. Optional.</small>
+            <div class="invalid-feedback"></div>
+            
+            <div id="createImagePreviewContainer" class="mt-2" style="display: none;">
+                <img id="createImagePreview" src="" alt="Preview" style="max-width: 200px; max-height: 200px;">
+                <div class="mt-1">
+                    <a href="#" id="removeCreateImagePreview" class="text-decoration-underline">Delete</a>
+                </div>
+            </div>
+          </div>
+
           <div class="form-group">
             <label>Name *</label>
             <input type="text" class="form-control" name="name" placeholder="John Doe">
@@ -121,6 +140,30 @@
         @csrf
         @method('PUT')
         <div class="modal-body">
+          <div class="form-group">
+            <label>Profile Image</label>
+            <input type="file" 
+                   class="form-control" 
+                   name="profile_image" 
+                   id="editProfileImage"
+                   accept="image/jpeg,image/png,image/jpg,image/gif,image/webp">
+            <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP. Max: 2MB. Leave empty to keep current profile image.</small>
+            <div class="invalid-feedback"></div>
+            
+            <div id="editCurrentImageContainer" class="mt-2" style="display: none;">
+                <div class="text-muted">Current Image:</div>
+                <img id="editCurrentImage" src="" alt="Current Profile" style="max-width: 100px; max-height: 100px;">
+            </div>
+            
+            <div id="editImagePreviewContainer" class="mt-2" style="display: none;">
+                <div class="text-muted">New Image Preview:</div>
+                <img id="editImagePreview" src="" alt="Preview" style="max-width: 200px; max-height: 200px;">
+                <div class="mt-1">
+                    <a href="#" id="removeEditImagePreview" class="text-decoration-underline">Delete</a>
+                </div>
+            </div>
+          </div>
+
           <div class="form-group">
             <label>Name *</label>
             <input type="text" class="form-control" name="name" placeholder="John Doe">
@@ -196,6 +239,7 @@
                     return meta.row + 1;
                   }
                 },
+                { data: 'profile', name: 'profile', className: 'align-middle text-center', orderable: false, searchable: false },
                 { data: 'name', name: 'name', className: 'align-middle' },
                 { data: 'email', name: 'email', className: 'align-middle' },
                 { data: 'phone_number', name: 'phone_number', className: 'align-middle' },
@@ -216,6 +260,44 @@
         icon.classList.toggle('bi-eye');
         icon.classList.toggle('bi-eye-slash');
       });
+    });
+
+    $('#createProfileImage').on('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                $('#createImagePreview').attr('src', e.target.result);
+                $('#createImagePreviewContainer').show();
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+
+    $('#removeCreateImagePreview').on('click', function(e) {
+        e.preventDefault();
+        $('#createProfileImage').val('');
+        $('#createImagePreviewContainer').hide();
+        $('#createImagePreview').attr('src', '');
+    });
+
+    $('#editProfileImage').on('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                $('#editImagePreview').attr('src', e.target.result);
+                $('#editImagePreviewContainer').show();
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+
+    $('#removeEditImagePreview').on('click', function(e) {
+        e.preventDefault();
+        $('#editProfileImage').val('');
+        $('#editImagePreviewContainer').hide();
+        $('#editImagePreview').attr('src', '');
     });
 
     $('#createForm').on('submit', function (e) {
@@ -243,6 +325,7 @@
                   $('#createModal').modal('hide');
                   $('#dataTable').DataTable().ajax.reload();
                   $('#createForm')[0].reset();
+                  $('#createImagePreviewContainer').hide();
               }
 
               $.LoadingOverlay("hide");
@@ -296,6 +379,16 @@
           
           $('#editForm [name="password"]').val('');
           $('#editForm [name="password_confirmation"]').val('');
+
+          if (data.profile_image) {
+            $('#editCurrentImage').attr('src', '{{ asset("storage") }}/' + data.profile_image);
+            $('#editCurrentImageContainer').show();
+          } else {
+            $('#editCurrentImageContainer').hide();
+          }
+
+          $('#editImagePreviewContainer').hide();
+          $('#editProfileImage').val('');
 
           $('#editForm').attr('data-bs-id', id);
           $('#editModal').modal('show');
@@ -497,6 +590,7 @@
             el.textContent = ''
             el.style.display = 'none'
         })
+        $('#createImagePreviewContainer').hide();
     })
 
     document.getElementById('editModal').addEventListener('hidden.bs.modal', function () {
@@ -506,6 +600,8 @@
             el.textContent = ''
             el.style.display = 'none'
         })
+        $('#editCurrentImageContainer').hide();
+        $('#editImagePreviewContainer').hide();
     })
   </script>
 @endpush
