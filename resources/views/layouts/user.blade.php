@@ -43,13 +43,13 @@
         </ul>
     </li>
 @endforeach
-<li class="sidebar-item {{ Route::is('digital-products') || Route::is('digital-product.detail') ? 'active' : '' }}">
+<li class="sidebar-item {{ Route::is('digital-products') || Route::is('digital-product-detail') || Route::is('digital-product-checkout') ? 'active' : '' }}">
     <a href="{{ route('digital-products') }}" class="sidebar-link" title="Digital Products">
         <i class="bi bi-grid-fill"></i>
         <span>Digital Products</span>
     </a>
 </li>
-<li class="sidebar-item {{ Route::is('games') || Route::is('game-detail') ? 'active' : '' }}">
+<li class="sidebar-item {{ Route::is('games') || Route::is('game-detail') || Route::is('game-checkout') ? 'active' : '' }}">
     <a href="{{ route('games') }}" class="sidebar-link" title="Games">
         <i class="bi bi-grid-fill"></i>
         <span>Games</span>
