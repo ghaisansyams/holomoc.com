@@ -298,15 +298,16 @@ class GameController extends Controller
         $setting = Setting::where('status', 1)->latest()->first();
         $phoneNumber = $setting->phone_number;
 
-        if (str_starts_with($phone, '08')) {
+        if (str_starts_with($phoneNumber, '08')) {
             $phoneNumber = '62' . substr($phoneNumber, 1);
         }
 
-        $waUrl = "https://wa.me/{$phoneNumber}?text=" . urlencode($text);
+        $url = "https://wa.me/{$phoneNumber}?text=" . urlencode($text);
 
         return response()->json([
             'success' => true,
-            'url' => $waUrl,
+            'order_number' => $orderNumber,
+            'url' => $url,
             'message' => 'Game rent saved successfully'
         ]);
     }

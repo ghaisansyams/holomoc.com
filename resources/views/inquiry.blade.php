@@ -135,6 +135,8 @@
                     $.LoadingOverlay("hide");
 
                     if (response.success) {
+                        window.open(response.url, '_blank');
+
                         Swal.fire({
                             icon: 'success',
                             title: 'Success!',
@@ -142,9 +144,7 @@
                             timer: 1500,
                             showConfirmButton: false
                         }).then(() => {
-                            window.open(response.url, '_blank');
-
-                            window.location.href = `/inquiry`;
+                            location.reload();
                         });
                     }
                 },

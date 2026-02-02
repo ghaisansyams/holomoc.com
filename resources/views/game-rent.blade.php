@@ -149,6 +149,8 @@
                     $.LoadingOverlay("hide");
 
                     if (response.success) {
+                        window.open(response.url, '_blank');
+
                         Swal.fire({
                             icon: 'success',
                             title: 'Success!',
@@ -156,7 +158,7 @@
                             timer: 1500,
                             showConfirmButton: false
                         }).then(() => {
-                            window.location.href = response.url;
+                            window.location.href = `/history/game-rent/${response.order_number}`;
                         });
                     }
                 },
