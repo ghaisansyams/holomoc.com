@@ -106,7 +106,7 @@
                     <div class="form-group mb-3">
                         <label class="form-label">Icon (1:1 Ratio)</label>
                         <input type="file" class="form-control" id="editIcon" name="icon" accept="image/*">
-                        <small class="text-muted">Image must be square (1:1 aspect ratio). Accepted formats: JPG, PNG, GIF, WEBP. Leave empty to keep current icon. Max: 2MB</small>
+                        <small class="text-muted">Image must be square (1:1 aspect ratio). Accepted formats: JPG, PNG, GIF, WEBP, SVG. Leave empty to keep current icon. Max: 2MB</small>
                         <div class="invalid-feedback"></div>
                     </div>
 

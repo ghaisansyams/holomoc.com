@@ -47,18 +47,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
 });
 
 Route::middleware(['auth', 'disableBack', 'user'])->group(function () {
+    Route::get('profile', ['App\Http\Controllers\ProfileController', 'profile'])->name('profile');
+    Route::post('profile-post', ['App\Http\Controllers\ProfileController', 'profilePost'])->name('profile-post');
     Route::get('logout', ['App\Http\Controllers\AuthController', 'logout'])->name('logout');
 
-    Route::get('/digital-products', ['App\Http\Controllers\DigitalProductController', 'digitalProducts'])->name('digital-products');
-    Route::get('/digital-product/{slug}', ['App\Http\Controllers\DigitalProductController', 'digitalProductDetail'])->name('digital-product-detail');
     Route::get('/digital-product-checkout', ['App\Http\Controllers\DigitalProductController', 'digitalProductCheckout'])->name('digital-product-checkout');
     Route::post('/digital-product-checkout-post', ['App\Http\Controllers\DigitalProductController', 'digitalProductCheckoutPost'])->name('digital-product-checkout-post');
     Route::get('/history/digital-product-order', ['App\Http\Controllers\DigitalProductController', 'digitalProductOrderHistory'])->name('digital-product-order-history');
     Route::get('/history/digital-product-order/{orderNumber}', ['App\Http\Controllers\DigitalProductController', 'digitalProductOrderDetail'])->name('digital-product-order-detail')->where('orderNumber', 'DP-[0-9]+-[A-Z0-9]+');;
     Route::delete('/history/digital-product-order/{id}', ['App\Http\Controllers\DigitalProductController', 'digitalProductOrderDestroy'])->name('digital-product-order-destroy');
 
-    Route::get('/games', ['App\Http\Controllers\GameController', 'games'])->name('games');
-    Route::get('/game/{slug}', ['App\Http\Controllers\GameController', 'gameDetail'])->name('game-detail');
     Route::get('/game-checkout', ['App\Http\Controllers\GameController', 'gameCheckout'])->name('game-checkout');
     Route::post('/game-checkout-post', ['App\Http\Controllers\GameController', 'gameCheckoutPost'])->name('game-checkout-post');
     Route::get('/history/game-order', ['App\Http\Controllers\GameController', 'gameOrderHistory'])->name('game-order-history');
@@ -71,6 +69,11 @@ Route::middleware(['auth', 'disableBack', 'user'])->group(function () {
     Route::get('/history/game-rent/{orderNumber}', ['App\Http\Controllers\GameController', 'gameRentDetail'])->name('game-rent-detail')->where('orderNumber', 'G-[0-9]+-[A-Z0-9]+');;
     Route::delete('/history/game-rent/{id}', ['App\Http\Controllers\GameController', 'gameRentDestroy'])->name('game-rent-destroy');
 });
+Route::get('/digital-products', ['App\Http\Controllers\DigitalProductController', 'digitalProducts'])->name('digital-products');
+Route::get('/digital-product/{slug}', ['App\Http\Controllers\DigitalProductController', 'digitalProductDetail'])->name('digital-product-detail');
+
+Route::get('/games', ['App\Http\Controllers\GameController', 'games'])->name('games');
+Route::get('/game/{slug}', ['App\Http\Controllers\GameController', 'gameDetail'])->name('game-detail');
 
 Route::get('inquiry', ['App\Http\Controllers\IndexController', 'inquiry'])->name('inquiry');
 Route::post('/inquiry/submit', ['App\Http\Controllers\IndexController', 'submit'])->name('inquiry-submit');

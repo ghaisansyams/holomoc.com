@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('price');
             $table->unsignedBigInteger('format_id');
             $table->text('download_url');
-            $table->text('embed_url');
+            $table->text('embed_url')->nullable();
             $table->integer('status')->default(1);
             $table->timestamps();
         });

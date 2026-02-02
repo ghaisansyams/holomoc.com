@@ -64,7 +64,7 @@ class GameController extends Controller
                 'summary' => 'required|string|max:255',
                 'price' => 'required|numeric|min:0',
                 'images' => 'required|array|min:1',
-                'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+                'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
                 'download_url' => 'required|string',
             ]);
 
@@ -128,7 +128,7 @@ class GameController extends Controller
                 'summary' => 'required|string|max:255',
                 'price' => 'required|numeric|min:0',
                 'images' => 'nullable|array',
-                'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+                'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
                 'deleted_images' => 'nullable|array',
                 'deleted_images.*' => 'integer|exists:product_images,id',
                 'download_url' => 'required|string',

@@ -68,7 +68,7 @@ class ProductController extends Controller
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
                 'images' => 'required|array|min:1',
-                'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048'
+                'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048'
             ]);
 
             if ($validator->fails()) {
@@ -130,7 +130,7 @@ class ProductController extends Controller
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
                 'images' => 'nullable|array',
-                'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+                'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
                 'deleted_images' => 'nullable|array',
                 'deleted_images.*' => 'integer|exists:product_images,id'
             ]);

@@ -71,12 +71,15 @@
     </a>
 </li>
 @else
-<li class="sidebar-item has-sub {{ Route::is('digital-product-order-history') || Route::is('digital-product-order-detail') || Route::is('game-order-history') || Route::is('game-order-detail') || Route::is('game-rent-history') || Route::is('game-rent-detail') ? 'active' : '' }}">
+<li class="sidebar-item has-sub {{ Route::is('profile') || Route::is('digital-product-order-history') || Route::is('digital-product-order-detail') || Route::is('game-order-history') || Route::is('game-order-detail') || Route::is('game-rent-history') || Route::is('game-rent-detail') ? 'active' : '' }}">
     <a href="" class="sidebar-link" title="Profile">
         <i class="bi bi-person-circle"></i>
         <span>{{ auth()->user()->name }}</span>
     </a>
     <ul class="submenu">
+        <li class="submenu-item {{ Route::is('profile') ? 'active' : '' }}">
+            <a href="{{ route('profile') }}" class="submenu-link px-0">Profile</a>
+        </li>
         <li class="submenu-item {{ Route::is('digital-product-order-history') || Route::is('digital-product-order-detail') ? 'active' : '' }}">
             <a href="{{ route('digital-product-order-history') }}" class="submenu-link px-0">Digital Product Order History</a>
         </li>

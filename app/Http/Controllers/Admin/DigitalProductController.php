@@ -68,9 +68,9 @@ class DigitalProductController extends Controller
                 'price' => 'required|numeric|min:0',
                 'format_id' => 'required|exists:formats,id',
                 'images' => 'required|array|min:1',
-                'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+                'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
                 'download_url' => 'required|string',
-                'embed_url' => 'required|string',
+                'embed_url' => 'nullable|string',
             ]);
 
             if ($validator->fails()) {
@@ -139,11 +139,11 @@ class DigitalProductController extends Controller
                 'price' => 'required|numeric|min:0',
                 'format_id' => 'required|exists:formats,id',
                 'images' => 'nullable|array',
-                'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+                'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
                 'deleted_images' => 'nullable|array',
                 'deleted_images.*' => 'integer|exists:digital_product_images,id',
                 'download_url' => 'required|string',
-                'embed_url' => 'required|string',
+                'embed_url' => 'nullable|string',
             ]);
 
             if ($validator->fails()) {
@@ -170,7 +170,7 @@ class DigitalProductController extends Controller
                 'price' => $request->price,
                 'format_id' => $request->format_id,
                 'download_url' => $request->download_url,
-                'embed_url' => $request->embed_url ?? '',
+                'embed_url' => $request->embed_url,
             ]);
 
             if ($request->has('deleted_images') && !empty($request->deleted_images)) {

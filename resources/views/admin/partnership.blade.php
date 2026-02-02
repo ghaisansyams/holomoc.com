@@ -60,7 +60,7 @@
           <div class="form-group">
             <label>Logo *</label>
             <input type="file" class="form-control" name="logo" id="createLogo" accept="image/*">
-            <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP (Max: 2MB)</small>
+            <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP, SVG (Max: 2MB)</small>
             <div id="createLogoPreview" class="mt-2" style="display: none;">
               <img src="" alt="" style="max-width: 200px; max-height: 150px; object-fit: contain; padding: 5px; border-radius: 5px;">
             </div>
@@ -99,7 +99,7 @@
           <div class="form-group">
             <label>Logo</label>
             <input type="file" class="form-control" name="logo" id="editLogo" accept="image/*">
-            <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP (Max: 2MB). Leave empty to keep current icon.</small>
+            <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP, SVG (Max: 2MB). Leave empty to keep current icon.</small>
             <div id="editLogoPreview" class="mt-2">
               <img src="" alt="" style="max-width: 200px; max-height: 150px; object-fit: contain; padding: 5px; border-radius: 5px;">
             </div>

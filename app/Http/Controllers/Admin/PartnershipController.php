@@ -40,7 +40,7 @@ class PartnershipController extends Controller
         try {
             $request->validate([
                 'name' => 'required',
-                'logo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+                'logo' => 'required|image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
             ]);
 
             $data = [
@@ -86,7 +86,7 @@ class PartnershipController extends Controller
 
             $request->validate([
                 'name' => 'required',
-                'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+                'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
             ]);
 
             $data = [

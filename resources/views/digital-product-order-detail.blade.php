@@ -39,7 +39,7 @@
 
         $waText .= "\nI'm ready to complete the payment.";
 
-        $phoneNumber = preg_replace('/^08/', '628', $setting->phone);
+        $phoneNumber = preg_replace('/^08/', '628', $setting->phone_number);
     @endphp
 
     <section class="section">

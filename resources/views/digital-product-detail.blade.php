@@ -55,6 +55,8 @@
                                     @endif
 
                                     <h3 class="card-title mb-4">{{ $digitalProduct->name }}</h3>
+                                    <p class="mb-4">{{ $digitalProduct->summary }}</p>
+                                    <h4 class="mb-4">Rp {{ number_format((int) $digitalProduct->price, 0, ',', '.') }}</h4>
                                     @auth
                                         @if ($hasPurchased)
                                             <a href="{{ $digitalProduct->download_url }}"

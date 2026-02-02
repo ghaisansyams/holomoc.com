@@ -51,7 +51,7 @@ class WidgetController extends Controller
     //     try {
     //         $validator = Validator::make($request->all(), [
     //             'name' => 'required|string|max:255',
-    //             'icon' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+    //             'icon' => 'required|image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
     //         ]);
 
     //         if ($validator->fails()) {
@@ -109,7 +109,7 @@ class WidgetController extends Controller
 
             $validator = Validator::make($request->all(), [
                 'name' => 'required|string|max:255',
-                'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+                'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
             ]);
 
             if ($validator->fails()) {

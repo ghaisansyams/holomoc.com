@@ -143,7 +143,7 @@
           <div class="form-group">
             <label>Image</label>
             <div id="editDropzone" class="dropzone"></div>
-            <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP (Max: 2MB)</small>
+            <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP, SVG (Max: 2MB)</small>
             <div class="invalid-feedback"></div>
           </div>
 
