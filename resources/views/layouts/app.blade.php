@@ -2,8 +2,15 @@
 <html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
+    <script>
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#1e1e2d">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <script src="assets/static/js/initTheme.js"></script>
     <title>@yield('title') | {{ config('app.name') }}</title>
     <link rel="shortcut icon" href="{{ asset('h.ico') }}" type="image/x-icon">
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/compiled/css/table-datatable-jquery.css') }}">
@@ -542,7 +549,6 @@
 </head>
 <body class="theme-dark">
     @yield('button')
-    <script src="assets/static/js/initTheme.js"></script>
     <div id="app">
         <div id="sidebar">
             <div class="sidebar-wrapper active">
