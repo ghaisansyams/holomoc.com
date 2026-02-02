@@ -108,16 +108,14 @@ class DigitalProductController extends Controller
             $setting = Setting::where('status', 1)->latest()->first();
             $phoneNumber = $setting->phone_number;
 
-            if (str_starts_with($phoneNumber, '08')) {
-                $phoneNumber = '62' . substr($phoneNumber, 1);
-            }
+            $phone = preg_replace('/[^0-9]/', '', $phoneNumber);
 
-            $waUrl = "https://wa.me/{$phoneNumber}?text=" . urlencode($text);
+            $url = "https://api.whatsapp.com/send?phone={$phone}&text=" . urlencode($text);
 
             return response()->json([
                 'success' => true,
                 'order_number' => $orderNumber,
-                'url' => $waUrl,
+                'url' => $url,
                 'message' => 'Order created successfully'
             ]);
 
