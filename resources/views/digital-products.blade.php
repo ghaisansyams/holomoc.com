@@ -84,8 +84,8 @@ $(document).ready(function() {
             html = '<div class="col-12 text-center"><p class="text-muted">No digital products available.</p></div>';
         } else {
             digitalProducts.forEach(function(digitalProduct) {
-                const imageUrl = digitalProduct.digital_product_images && digitalProduct.digital_product_images.length > 0 
-                    ? `{{ asset("storage") }}/${digitalProduct.digital_product_images[0].image}`
+                const imageUrl = digitalProduct.images && digitalProduct.images.length > 0 
+                    ? `{{ asset("storage") }}/${digitalProduct.images[0].image}`
                     : `{{ asset("img/question.png") }}`;
                 
                 const digitalProductUrl = `{{ url("/") }}/digital-product/${digitalProduct.slug}`;
