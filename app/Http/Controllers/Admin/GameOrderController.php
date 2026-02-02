@@ -25,7 +25,9 @@ class GameOrderController extends Controller
                     return $row->user ? $row->user->name : '-';
                 })
                 ->addColumn('price', function ($row) {
-                    return 'Rp ' . number_format($row->price, 0, ',', '.');
+                    return '<span class="badge bg-success">Rp ' .
+                        number_format((float) $row->price, 0, ',', '.') .
+                    '</span>';
                 })
                 ->addColumn('order_status', function ($row) {
                     if ($row->order_status == 0) {
