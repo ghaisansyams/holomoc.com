@@ -115,7 +115,7 @@
                                             {{ $order->digitalProduct->name }}
                                         </td>
                                         <td class="align-middle">
-                                            Rp {{ number_format($order->digitalProduct->price, 0, ',', '.') }}
+                                            Rp {{ number_format((int) $order->digitalProduct->price, 0, ',', '.') }}
                                         </td>
                                         <td class="text-center align-middle">
                                             <a href="{{ route('digital-product.detail', ['slug' => $order->digitalProduct->slug]) }}" 

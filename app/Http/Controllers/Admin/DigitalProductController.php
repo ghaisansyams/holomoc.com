@@ -39,7 +39,7 @@ class DigitalProductController extends Controller
                     return Str::limit(strip_tags($row->summary), 50, '...');
                 })
                 ->addColumn('price', function ($row) {
-                    return '<span class="badge bg-success">Rp ' . number_format($row->price, 0, ',', '.') . '</span>';
+                    return '<span class="badge bg-success">Rp ' . number_format((int) $row->price, 0, ',', '.') . '</span>';
                 })
                 ->addColumn('action', function ($row) {
                     $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px; !important">';

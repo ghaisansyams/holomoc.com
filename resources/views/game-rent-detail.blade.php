@@ -28,7 +28,7 @@
         $waText .= "I would like to purchase the following game:\n\n";
         $waText .= "Order Number: {$order->order_number}\n";
         $waText .= "Product Name: {$order->game->name}\n";
-        $waText .= "Price: Rp " . number_format($order->game->price, 0, ',', '.') . "\n";
+        $waText .= "Price: Rp " . number_format((int) $order->game->price, 0, ',', '.') . "\n";
 
         $productLink = route('game-detail', ['slug' => $order->game->slug]);
         $waText .= "Product Link: {$productLink}\n\n";

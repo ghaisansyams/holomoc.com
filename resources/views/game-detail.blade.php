@@ -49,7 +49,7 @@
                                 <div class="col-md-6">
                                     <h4 class="card-title mb-4">{{ $game->name }}</h4>
                                     <p class="mb-4">{{ $game->summary }}</p>
-                                    <h4 class="mb-4">Rp {{ number_format($game->price, 0, ',', '.') }}</h4>
+                                    <h4 class="mb-4">Rp {{ number_format((int) $game->price, 0, ',', '.') }}</h4>
                                     <div class="">
                                       @auth
                                           @if ($hasPurchased)

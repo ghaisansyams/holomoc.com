@@ -93,7 +93,7 @@ class DigitalProductController extends Controller
             $text .= "I would like to purchase the following digital product:\n\n";
             $text .= "Order Number: {$orderNumber}\n";
             $text .= "Product Name: {$digitalProduct->name}\n";
-            $text .= "Price: Rp " . number_format($digitalProduct->price, 0, ',', '.') . "\n";
+            $text .= "Price: Rp " . number_format((int) $digitalProduct->price, 0, ',', '.') . "\n";
             
             $productLink = route('digital-product-detail', ['slug' => $digitalProduct->slug]);
             $text .= "Product Link: {$productLink}\n\n";
@@ -146,7 +146,7 @@ class DigitalProductController extends Controller
                     return $row->digitalProduct ? $row->digitalProduct->name : '-';
                 })
                 ->addColumn('price', function ($row) {
-                    return 'Rp ' . number_format($row->price, 0, ',', '.');
+                    return 'Rp ' . number_format((int) $row->price, 0, ',', '.');
                 })
                 ->addColumn('order_status', function ($row) {
                     if ($row->order_status == 0) {

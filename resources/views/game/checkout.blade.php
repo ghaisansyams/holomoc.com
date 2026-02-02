@@ -62,7 +62,7 @@
                                                 <div>{{ $game->name }}</div>
                                             </td>
                                             <td class="align-middle">
-                                                <div>Rp {{ number_format($game->price, 0, ',', '.') }}</div>
+                                                <div>Rp {{ number_format((int) $game->price, 0, ',', '.') }}</div>
                                             </td>
                                         </tr>
                                     </tbody>

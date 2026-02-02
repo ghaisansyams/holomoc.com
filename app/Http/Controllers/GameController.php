@@ -101,7 +101,7 @@ class GameController extends Controller
             $text .= "I would like to purchase the following product:\n\n";
             $text .= "Order Number: {$orderNumber}\n";
             $text .= "Product Name: {$game->name}\n";
-            $text .= "Product Price: Rp " . number_format($game->price, 0, ',', '.') . "\n";
+            $text .= "Product Price: Rp " . number_format((int) $game->price, 0, ',', '.') . "\n";
             
             $productLink = route('game-detail', ['slug' => $game->slug]);
             $text .= "Product Link: {$productLink}\n\n";
@@ -152,7 +152,7 @@ class GameController extends Controller
                     return $row->game ? $row->game->name : '-';
                 })
                 ->addColumn('price', function ($row) {
-                    return 'Rp ' . number_format($row->price, 0, ',', '.');
+                    return 'Rp ' . number_format((int) $row->price, 0, ',', '.');
                 })
                 ->addColumn('order_status', function ($row) {
                     if ($row->order_status == 0) {

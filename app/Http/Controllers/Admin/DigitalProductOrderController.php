@@ -25,7 +25,7 @@ class DigitalProductOrderController extends Controller
                     return $row->user ? $row->user->name : '-';
                 })
                 ->addColumn('price', function ($row) {
-                    return 'Rp ' . number_format($row->price, 0, ',', '.');
+                    return 'Rp ' . number_format((int) $row->price, 0, ',', '.');
                 })
                 ->addColumn('order_status', function ($row) {
                     if ($row->order_status == 0) {

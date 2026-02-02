@@ -54,7 +54,7 @@
                                     </tr>
                                     <tr>
                                         <td><strong>Price</strong></td>
-                                        <td>Rp {{ number_format($game->price, 0, ',', '.') }}</td>
+                                        <td>Rp {{ number_format((int) $game->price, 0, ',', '.') }}</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Link</strong></td>
@@ -91,7 +91,7 @@
                         </div>
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <span class="fw-bold">Total</span>
-                            <span class="fw-bold fs-5">Rp {{ number_format($game->price, 0, ',', '.') }}</span>
+                            <span class="fw-bold fs-5">Rp {{ number_format((int) $game->price, 0, ',', '.') }}</span>
                         </div>
                         <form id="form" method="POST">
                           @csrf

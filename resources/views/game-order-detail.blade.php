@@ -28,7 +28,7 @@
         $waText .= "I would like to purchase the following game:\n\n";
         $waText .= "Order Number: {$order->order_number}\n";
         $waText .= "Product Name: {$order->game->name}\n";
-        $waText .= "Price: Rp " . number_format($order->game->price, 0, ',', '.') . "\n";
+        $waText .= "Price: Rp " . number_format((int) $order->game->price, 0, ',', '.') . "\n";
 
         $productLink = route('game-detail', ['slug' => $order->game->slug]);
         $waText .= "Product Link: {$productLink}\n\n";
@@ -92,7 +92,7 @@
                                     </tr>
                                     <tr>
                                         <td><strong>Price</strong></td>
-                                        <td>Rp {{ number_format($order->game->price, 0, ',', '.') }}</td>
+                                        <td>Rp {{ number_format((int) $order->game->price, 0, ',', '.') }}</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Link</strong></td>
@@ -135,7 +135,7 @@
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <span class="fw-bold">Total</span>
                             <span class="fw-bold fs-5">
-                                Rp {{ number_format($order->game->price, 0, ',', '.') }}
+                                Rp {{ number_format((int) $order->game->price, 0, ',', '.') }}
                             </span>
                         </div>
 

@@ -70,7 +70,7 @@
                                                 <div>{{ \Illuminate\Support\Str::limit($game->summary, 50, '...') }}</div>
                                             </td>
                                             <td class="align-middle" style="white-space:nowrap;">
-                                                <div>Rp {{ number_format($game->price, 0, ',', '.') }}</div>
+                                                <div>Rp {{ number_format((int) $game->price, 0, ',', '.') }}</div>
                                             </td>
                                         </tr>
                                     </tbody>

@@ -95,7 +95,7 @@
           </tr>
           <tr>
             <td><strong>Total</strong></td>
-            <td>{{ 'Rp ' . number_format($transaction->package->price ?? 0, 0, ',', '.') }}</td>
+            <td>{{ 'Rp ' . number_format((int) $transaction->package->price ?? 0, 0, ',', '.') }}</td>
           </tr>
           <tr>
             <td><strong>Expired At</strong></td>
