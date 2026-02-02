@@ -143,7 +143,7 @@
         <ul class="list-unstyled">
             @foreach ($footerSections as $footerSection)
                 <li class="mb-2">
-                    <a href=""
+                    <a href="{{ route('section', $footerSection->slug) }}"
                       class="text-decoration-none text-muted fw-light small">
                         {{ $footerSection->name }}
                     </a>
