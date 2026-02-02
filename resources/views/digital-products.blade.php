@@ -98,7 +98,7 @@ $(document).ready(function() {
 
                 html += `
                     <div class="col-xl-3 col-md-4 col-sm-12 d-flex">
-                        <div class="card mb-0" title="${digitalProduct.summary || ''}">
+                        <div class="card w-100 mb-0" title="${digitalProduct.summary || ''}">
                             <div class="card-content d-flex flex-column h-100">
                                 <div class="image-1x1">
                                     <img src="${imageUrl}" 
