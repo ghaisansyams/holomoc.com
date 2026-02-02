@@ -24,4 +24,9 @@ class GameOrder extends Model
     {
         return $query->where('status', 1);
     }
+
+    public function license()
+    {
+        return $this->hasOne(License::class, 'game_order_id');
+    }
 }

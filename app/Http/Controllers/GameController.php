@@ -180,7 +180,7 @@ class GameController extends Controller
 
     public function gameOrderDetail($orderNumber)
     {
-        $order = GameOrder::with(['game.images', 'user'])
+        $order = GameOrder::with(['game.images', 'user', 'license'])
             ->where('order_number', $orderNumber)
             ->where('status', 1)
             ->firstOrFail();

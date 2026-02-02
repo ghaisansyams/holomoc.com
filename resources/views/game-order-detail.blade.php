@@ -59,6 +59,10 @@
                                         <td>{{ $order->order_number }}</td>
                                     </tr>
                                     <tr>
+                                        <td><strong>License Key</strong></td>
+                                        <td>{{ $order->license->license_key ?? '-' }}</td>
+                                    </tr>
+                                    <tr>
                                         <td><strong>Order Date</strong></td>
                                         <td>{{ $order->created_at->format('d M Y, H:i') }}</td>
                                     </tr>

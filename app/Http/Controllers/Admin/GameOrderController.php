@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\GameOrder;
+use App\Models\License;
 use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Str;
 
 class GameOrderController extends Controller
 {
@@ -56,7 +58,7 @@ class GameOrderController extends Controller
 
     public function show($id)
     {
-        $gameOrder = GameOrder::with(['game', 'game.images', 'user'])->find($id);
+        $gameOrder = GameOrder::with(['game', 'game.images', 'user', 'license'])->find($id);
 
         if (!$gameOrder) {
             return response()->json(['error' => 'Game Order not found.'], 404);
@@ -92,6 +94,27 @@ class GameOrderController extends Controller
 
         $gameOrder->update(['order_status' => 1]);
 
-        return response()->json(['success' => true, 'message' => 'Game Order approved successfully.']);
+        $licenseKey = $this->generateLicenseKey();
+
+        License::create([
+            'game_order_id' => $gameOrder->id,
+            'license_key' => $licenseKey,
+            'status' => 1
+        ]);
+
+        return response()->json([
+            'success' => true, 
+            'message' => 'Game Order approved successfully and license key generated.',
+            'license_key' => $licenseKey
+        ]);
+    }
+
+    private function generateLicenseKey()
+    {
+        do {
+            $key = strtoupper(Str::random(4) . '-' . Str::random(4) . '-' . Str::random(4) . '-' . Str::random(4));
+        } while (License::where('license_key', $key)->exists());
+
+        return $key;
     }
 }

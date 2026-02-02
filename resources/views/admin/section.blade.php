@@ -330,6 +330,13 @@
         $.LoadingOverlay("show");
         
         const id = $(this).data('id');
+        
+        // Reset form dan image preview terlebih dahulu
+        $('#editForm')[0].reset();
+        $('#editForm').find('.invalid-feedback').text('').hide();
+        $('#editForm').find('.is-invalid').removeClass('is-invalid');
+        $('#editIconImage').attr('src', ''); // Reset image preview
+        
         $.ajax({
             url: "{{ route('admin.section.show', ':id') }}".replace(':id', id),
             method: 'GET',
@@ -490,6 +497,7 @@
             el.classList.remove('is-invalid');
         });
         document.getElementById('createIconPreview').style.display = 'none';
+        document.getElementById('createIconImage').src = '';
     });
 
     document.getElementById('editModal').addEventListener('hidden.bs.modal', function () {
@@ -502,6 +510,7 @@
         form.querySelectorAll('.is-invalid').forEach(el => {
             el.classList.remove('is-invalid');
         });
+        document.getElementById('editIconImage').src = '';
     });
 </script>
 @endpush

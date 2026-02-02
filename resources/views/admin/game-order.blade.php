@@ -58,6 +58,10 @@
                     <div class="col-md-8"><span id="detail-order-number">-</span></div>
                 </div>
                 <div class="row mb-3">
+                    <div class="col-md-4"><strong>License Key:</strong></div>
+                    <div class="col-md-8"><span id="detail-license-key">-</span></div>
+                </div>
+                <div class="row mb-3">
                     <div class="col-md-4"><strong>Game:</strong></div>
                     <div class="col-md-8"><span id="detail-game">-</span></div>
                 </div>
@@ -178,6 +182,7 @@
               $('#detail-email').text(response.user ? response.user.email : '-');
               $('#detail-phone-number').text(response.user ? response.user.phone_number : '-');
               $('#detail-price').text(formatRupiah(response.price));
+              $('#detail-license-key').text(response.license ? response.license.license_key : '-');
               
               const statusMap = {
                   0: '<span class="badge bg-danger text-white">Pending</span>',
