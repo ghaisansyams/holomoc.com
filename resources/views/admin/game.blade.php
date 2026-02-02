@@ -87,7 +87,6 @@
           <div class="form-group">
             <label>Download URL *</label>
             <input type="text" class="form-control" name="download_url">
-            <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP (Max: 2MB)</small>
             <div class="invalid-feedback"></div>
           </div>
 
