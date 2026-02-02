@@ -19,6 +19,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('phone_number')->nullable();
+            $table->string('profile_image')->nullable();
             $table->integer('role')->default(1);
             $table->integer('status')->default(1);
             $table->rememberToken();

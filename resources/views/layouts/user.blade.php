@@ -63,38 +63,45 @@
 </li>
 
 @auth
-@if(auth()->user()->role == 0)
-<li class="sidebar-item">
-    <a href="{{ route('admin.logout') }}" class="sidebar-link logout" title="Logout">
-        <i class="bi bi-box-arrow-right"></i>
-        <span>Logout</span>
-    </a>
-</li>
-@else
-<li class="sidebar-item has-sub {{ Route::is('profile') || Route::is('digital-product-order-history') || Route::is('digital-product-order-detail') || Route::is('game-order-history') || Route::is('game-order-detail') || Route::is('game-rent-history') || Route::is('game-rent-detail') ? 'active' : '' }}">
-    <a href="" class="sidebar-link" title="Profile">
-        <i class="bi bi-person-circle"></i>
-        <span>{{ auth()->user()->name }}</span>
-    </a>
-    <ul class="submenu">
-        <li class="submenu-item {{ Route::is('profile') ? 'active' : '' }}">
-            <a href="{{ route('profile') }}" class="submenu-link px-0">Profile</a>
-        </li>
-        <li class="submenu-item {{ Route::is('digital-product-order-history') || Route::is('digital-product-order-detail') ? 'active' : '' }}">
-            <a href="{{ route('digital-product-order-history') }}" class="submenu-link px-0">Digital Product Order History</a>
-        </li>
-        <li class="submenu-item {{ Route::is('game-order-history') || Route::is('game-order-detail') ? 'active' : '' }}">
-            <a href="{{ route('game-order-history') }}" class="submenu-link px-0">Game Order History</a>
-        </li>
-        <li class="submenu-item {{ Route::is('game-rent-history') || Route::is('game-rent-detail') ? 'active' : '' }}">
-            <a href="{{ route('game-rent-history') }}" class="submenu-link px-0">Game Rent History</a>
-        </li>
-        <li class="submenu-item">
-            <a href="{{ route('logout') }}" class="submenu-link px-0 logout">Logout</a>
-        </li>
-    </ul>
-</li>
-@endif
+  @if(auth()->user()->role == 0)
+  <li class="sidebar-item">
+      <a href="{{ route('admin.logout') }}" class="sidebar-link logout" title="Logout">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Logout</span>
+      </a>
+  </li>
+  @else
+  <li class="sidebar-item has-sub {{ Route::is('profile') || Route::is('digital-product-order-history') || Route::is('digital-product-order-detail') || Route::is('game-order-history') || Route::is('game-order-detail') || Route::is('game-rent-history') || Route::is('game-rent-detail') ? 'active' : '' }}">
+      <a href="" class="sidebar-link" title="Profile">
+          @if(auth()->user()->profile_image)
+              <img src="{{ asset('storage/' . auth()->user()->profile_image) }}" 
+                  alt="Profile" 
+                  class="rounded-circle" 
+                  style="width: 24px; height: 24px; object-fit: cover;">
+          @else
+              <i class="bi bi-person-circle"></i>
+          @endif
+          <span>{{ auth()->user()->name }}</span>
+      </a>
+      <ul class="submenu">
+          <li class="submenu-item {{ Route::is('profile') ? 'active' : '' }}">
+              <a href="{{ route('profile') }}" class="submenu-link px-0">Profile</a>
+          </li>
+          <li class="submenu-item {{ Route::is('digital-product-order-history') || Route::is('digital-product-order-detail') ? 'active' : '' }}">
+              <a href="{{ route('digital-product-order-history') }}" class="submenu-link px-0">Digital Product Order History</a>
+          </li>
+          <li class="submenu-item {{ Route::is('game-order-history') || Route::is('game-order-detail') ? 'active' : '' }}">
+              <a href="{{ route('game-order-history') }}" class="submenu-link px-0">Game Order History</a>
+          </li>
+          <li class="submenu-item {{ Route::is('game-rent-history') || Route::is('game-rent-detail') ? 'active' : '' }}">
+              <a href="{{ route('game-rent-history') }}" class="submenu-link px-0">Game Rent History</a>
+          </li>
+          <li class="submenu-item">
+              <a href="{{ route('logout') }}" class="submenu-link px-0 logout">Logout</a>
+          </li>
+      </ul>
+  </li>
+  @endif
 @endauth
 @guest
 <li class="sidebar-item">

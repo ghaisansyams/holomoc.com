@@ -24,10 +24,19 @@
                 <div class="card mb-0">
                     <div class="card-body">
                         <div class="d-flex flex-column align-items-center text-center">
-                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mb-3" 
-                                 style="width: 120px; height: 120px; font-size: 48px;" id="userAvatar">
-                                {{ strtoupper(substr($user->name, 0, 1)) }}
-                            </div>
+                            @if($user->profile_image)
+                                <img src="{{ asset('storage/' . $user->profile_image) }}" 
+                                     alt="Profile Image" 
+                                     class="rounded-circle mb-3" 
+                                     style="width: 120px; height: 120px; object-fit: cover;"
+                                     id="profileImagePreview">
+                            @else
+                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mb-3" 
+                                     style="width: 120px; height: 120px; font-size: 48px;" 
+                                     id="userAvatar">
+                                    {{ strtoupper(substr($user->name, 0, 1)) }}
+                                </div>
+                            @endif
                             <h4 class="mb-1" id="userName">{{ $user->name }}</h4>
                             <p class="text-muted mb-2" id="userEmail">{{ $user->email }}</p>
                             <p class="text-muted mb-3">
@@ -43,7 +52,7 @@
                         <hr class="my-3">
                         <div class="row">
                             <div class="col-12 mb-2">
-                                <small class="text-muted">Email Verification Status::</small>
+                                <small class="text-muted">Email Verification Status:</small>
                                 <p class="mb-0">
                                     @if($user->email_verified_at)
                                         <span class="badge bg-success">Verified</span>
@@ -69,9 +78,27 @@
                 <div class="card mb-0">
                     <div class="card-body">
                         <h5 class="card-title mb-4">Edit Profile</h5>
-                        <form id="profileForm" autocomplete="off">
+                        <form id="profileForm" autocomplete="off" enctype="multipart/form-data">
                             @csrf
                             
+                            <div class="form-group">
+                                <label>Profile Image</label>
+                                <input type="file" 
+                                       class="form-control" 
+                                       name="profile_image" 
+                                       id="profileImageInput"
+                                       accept="image/jpeg,image/png,image/jpg,image/gif,image/webp">
+                                <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP. Max: 2MB. Leave empty to keep current profile image.</small>
+                                <div class="invalid-feedback"></div>
+                                
+                                <div id="imagePreviewContainer" class="mt-2" style="display: none;">
+                                    <img id="imagePreview" src="" alt="Preview" style="max-width: 200px; max-height: 200px;">
+                                    <div class="mt-1">
+                                        <a href="#" id="removeImagePreview" class="text-decoration-underline">Delete</a>
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="form-group">
                                 <label>Name <span class="text-danger">*</span></label>
                                 <input type="text" 
@@ -104,7 +131,7 @@
 
                             <hr class="my-4">
                             <h6 class="mb-3">Change Password</h6>
-                            <p class="text-muted small mb-3">Leave blank if you don’t want to change your password. Enter a new password only if you wish to update it.</p>
+                            <p class="text-muted small mb-3">Leave blank if you don't want to change your password. Enter a new password only if you wish to update it.</p>
 
                             <div class="form-group">
                                 <label>New Password</label>
@@ -113,8 +140,7 @@
                                            class="form-control password-input" 
                                            name="new_password" 
                                            placeholder="Include uppercase, number, and symbol"
-                                           autocomplete="new-password"
-                                           >
+                                           autocomplete="new-password">
                                     <button type="button" class="toggle-password" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: none; cursor: pointer;">
                                         <i class="bi bi-eye-slash"></i>
                                     </button>
@@ -130,8 +156,7 @@
                                            class="form-control password-input" 
                                            name="new_password_confirmation" 
                                            placeholder="Please enter the same password again"
-                                           autocomplete="new-password"
-                                           >
+                                           autocomplete="new-password">
                                     <button type="button" class="toggle-password" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: none; cursor: pointer;">
                                         <i class="bi bi-eye-slash"></i>
                                     </button>
@@ -173,10 +198,30 @@
             this.value = this.value.replace(/[^0-9]/g, '');
         });
 
+        $('#profileImageInput').on('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#imagePreview').attr('src', e.target.result);
+                    $('#imagePreviewContainer').show();
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        $('#removeImagePreview').on('click', function(e) {
+            e.preventDefault();
+            $('#profileImageInput').val('');
+            $('#imagePreviewContainer').hide();
+            $('#imagePreview').attr('src', '');
+        });
+
         $('#profileForm').on('submit', function(e) {
             e.preventDefault();
             $.LoadingOverlay("show");
 
+            $('.form-control').removeClass('is-invalid');
             $('.invalid-feedback').text('').hide();
 
             let formData = new FormData(this);
@@ -197,7 +242,7 @@
                             title: 'Success!',
                             text: response.message,
                             showConfirmButton: false,
-                            timer: 1500
+                            timer: 1000
                         }).then(function() {
                             location.reload();
                         });
@@ -212,6 +257,7 @@
                         
                         $.each(errors, function(key, value) {
                             let input = $('[name="' + key + '"]');
+                            input.addClass('is-invalid');
                             
                             let passwordWrapper = input.closest('.password-wrapper');
                             if (passwordWrapper.length > 0) {
