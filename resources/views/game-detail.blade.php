@@ -48,11 +48,37 @@
 
                                 <div class="col-md-6">
                                     <h4 class="card-title mb-4">{{ $game->name }}</h4>
-                                    <a href="{{ route('game-checkout', [
-                                        'game' => $game->slug
-                                    ]) }}" class="btn btn-primary rounded-pill px-4">
-                                        Download
-                                    </a>
+                                    <p class="mb-4">{{ $game->summary }}</p>
+                                    <h4 class="mb-4">Rp {{ number_format($game->price, 0, ',', '.') }}</h4>
+                                    <div class="">
+                                      @auth
+                                          @if ($hasPurchased)
+                                              <a href="{{ $game->download_url }}"
+                                                class="btn btn-success rounded-pill px-4" target="_blank">
+                                                  Download
+                                              </a>
+                                          @else
+                                              <a href="{{ route('game-checkout', ['game' => $game->slug]) }}"
+                                                class="btn btn-primary rounded-pill px-4">
+                                                  Get
+                                              </a>
+                                          @endif
+                                          <a href="{{ route('game-rent', [
+                                              'game' => $game->slug
+                                          ]) }}" class="btn btn-success rounded-pill px-4">
+                                              Rent
+                                          </a>
+                                      @else
+                                          <a href="{{ route('login') }}"
+                                            class="btn btn-primary rounded-pill px-4">
+                                              Get
+                                          </a>
+                                          <a href="{{ route('login') }}"
+                                            class="btn btn-success rounded-pill px-4">
+                                              Rent
+                                          </a>
+                                      @endauth
+                                    </div>
                                 </div>
                             </div>
                             <div class="row">

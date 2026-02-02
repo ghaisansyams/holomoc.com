@@ -9,7 +9,9 @@
         <div class="col-12 col-md-6 order-md-2 order-first">
             <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item" aria-current="page">Dashboard</li>
+                  <li class="breadcrumb-item"></li>
+                  <li class="breadcrumb-item">admin</li>
+                  <li class="breadcrumb-item">dashboard</li>
                 </ol>
             </nav>
         </div>

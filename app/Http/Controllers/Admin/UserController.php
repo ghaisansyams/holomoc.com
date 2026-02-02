@@ -72,7 +72,6 @@ class UserController extends Controller
                 'email_verified_at' => Carbon::now(),
                 'password' => bcrypt($request['password']),
                 'role' => 1,
-                'status' => 1,
             ]);
 
             return response()->json(['success' => true]);

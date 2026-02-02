@@ -5,7 +5,6 @@
     <div class="row mb-3">
         <div class="col-12 col-md-6 order-md-1 order-last">
             <h3>Setting</h3>
-            <p class="text-subtitle text-muted"></p>
         </div>
         <div class="col-12 col-md-6 order-md-2 order-first">
             <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
@@ -20,7 +19,9 @@
 </div>
 <section class="section">
     <div class="card">
-        <div class="card-content">
+      <div class="card-content">
+            <div class="card-header">
+            </div>
             <div class="card-body">
                 <div class="table-responsive">
                     <table id="dataTable" class="table table-lg">
@@ -28,7 +29,7 @@
                             <tr>
                                 <th>No.</th>
                                 <th>Email</th>
-                                <th>Phone</th>
+                                <th>Phone Number</th>
                                 <th>Address</th>
                                 <th>Action</th>
                             </tr>
@@ -62,8 +63,8 @@
             <input type="email" class="form-control" name="email">
           </div>
           <div class="form-group">
-            <label>Phone *</label>
-            <input type="text" class="form-control" name="phone">
+            <label>Phone Number *</label>
+            <input type="text" class="form-control number" name="phone_number">
           </div>
           <div class="form-group">
             <label>Address *</label>
@@ -99,6 +100,18 @@
           <div class="form-group">
             <label>Description Summary *</label>
             <textarea class="form-control" name="description_summary" rows="5"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Bank *</label>
+            <input type="text" class="form-control" name="bank">
+          </div>
+          <div class="form-group">
+            <label>Account Name *</label>
+            <input type="text" class="form-control number" name="account_name">
+          </div>
+          <div class="form-group">
+            <label>Account Number *</label>
+            <input type="text" class="form-control number" name="account_number">
           </div>
         </div>
         <div class="modal-footer">
@@ -136,7 +149,7 @@
                   }
                 },
                 { data: 'email', name: 'email', className: 'align-middle', },
-                { data: 'phone', name: 'phone', className: 'align-middle', },
+                { data: 'phone_number', name: 'phone_number', className: 'align-middle', },
                 { data: 'address', name: 'address', className: 'align-middle', },
                 { data: 'action', name: 'action', className: 'align-middle', orderable: false, searchable: false }
             ]
@@ -193,7 +206,6 @@
       }, 10000);
     });
 
-    // Preview image saat file dipilih
     $('#editForm input[name="background_image"]').on('change', function(e) {
       const file = e.target.files[0];
       if (file) {
@@ -232,12 +244,15 @@
         method: 'GET',
         success: function (data) {
           $('#editForm [name="email"]').val(data.email);
-          $('#editForm [name="phone"]').val(data.phone);
+          $('#editForm [name="phone_number"]').val(data.phone_number);
           $('#editForm [name="address"]').val(data.address);
           $('#editForm [name="title"]').val(data.title);
           $('#editForm [name="subtitle"]').val(data.subtitle);
           $('#editForm [name="description"]').val(data.description);
           $('#editForm [name="description_summary"]').val(data.description_summary);
+          $('#editForm [name="back"]').val(data.back);
+          $('#editForm [name="account_name"]').val(data.account_name);
+          $('#editForm [name="account_number"]').val(data.account_number);
 
           if (data.background_image) {
             $('#backgroundImagePreview').html('<img src="/storage/' + data.background_image + '" style="max-width: 100%; max-height: 300px; margin-top: 10px;">');

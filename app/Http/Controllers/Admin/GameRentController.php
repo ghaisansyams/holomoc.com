@@ -9,7 +9,8 @@ use Yajra\DataTables\Facades\DataTables;
 
 class GameRentController extends Controller
 {
-    public function index(Request $request) {
+    public function index(Request $request)
+    {
         if ($request->ajax()) {
             $data = GameRent::with(['game', 'user'])
                 ->where('status', 1)
@@ -31,12 +32,12 @@ class GameRentController extends Controller
                     }
                 })
                 ->addColumn('action', function ($row) {
-                    $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px; !important">';
+                    $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px;">';
                     $html .= '<button type="button" class="btn btn-info detail" data-id="' . $row->id . '">Detail</button>';
                     if ($row->order_status == 0) {
-                        $html .= '<button type="button" class="btn btn-warning approve" data-id="' . $row->id . '">Approve</button>';
+                        $html .= '<button type="button" class="btn btn-warning approve" data-id="' . $row->id . '" data-name="' . $row->order_number . '">Approve</button>';
                     }
-                    $html .= '<button type="button" class="btn btn-danger delete" data-id="' . $row->id . '">Delete</button>';
+                    $html .= '<button type="button" class="btn btn-danger delete" data-id="' . $row->id . '" data-name="' . $row->game->name . '">Delete</button>';
                     $html .= '</div>';
 
                     return $html;
@@ -48,13 +49,9 @@ class GameRentController extends Controller
         return view('admin.game-rent');
     }
 
-    public function create() {}
-
-    public function store(Request $request) {}
-
-    public function show($id) {
-        $gameRent = GameRent::with(['game', 'user'])
-            ->find($id);
+    public function show($id)
+    {
+        $gameRent = GameRent::with(['game', 'game.images', 'user'])->find($id);
 
         if (!$gameRent) {
             return response()->json(['error' => 'Game Rent not found.'], 404);
@@ -63,54 +60,40 @@ class GameRentController extends Controller
         return response()->json($gameRent);
     }
 
-    public function edit($id) {}
+    public function destroy($id)
+    {
+        $gameRent = GameRent::find($id);
 
-    public function update(Request $request, $id) {}
-
-    public function destroy($id) {
-        try {
-            $gameRent = GameRent::find($id);
-
-            if (!$gameRent) {
-                return response()->json(['success' => false, 'message' => 'Game Rent not found.'], 404);
-            }
-
-            $gameRent->update([
-                'status' => 0,
-            ]);
-
-            return response()->json(['success' => true, 'message' => 'Game Rent deleted successfully.']);
-        } catch (\Illuminate\Validation\ValidationException $e) {
-            return response()->json(['errors' => $e->errors()], 422);
+        if (!$gameRent) {
+            return response()->json(['success' => false, 'message' => 'Game Rent not found.'], 404);
         }
+
+        $gameRent->update(['status' => 0]);
+
+        return response()->json(['success' => true, 'message' => 'Game Rent deleted successfully.']);
     }
 
-    public function approve($id) {
-        try {
-            $gameRent = GameRent::find($id);
+    public function approve($id)
+    {
+        $gameRent = GameRent::find($id);
 
-            if (!$gameRent) {
-                return response()->json(['success' => false, 'message' => 'Game Rent not found.'], 404);
-            }
-
-            if ($gameRent->order_status == 1) {
-                return response()->json(['success' => false, 'message' => 'Game Rent already approved.'], 400);
-            }
-
-            $gameRent->update([
-                'order_status' => 1,
-            ]);
-
-            // Send email notification (uncomment if needed)
-            // if ($gameRent->user && $gameRent->user->email) {
-            //     Mail::to($gameRent->user->email)->send(
-            //         new VerificationSuccessMail($gameRent)
-            //     );
-            // }
-
-            return response()->json(['success' => true, 'message' => 'Game Rent approved successfully.']);
-        } catch (\Exception $e) {
-            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        if (!$gameRent) {
+            return response()->json(['success' => false, 'message' => 'Game Rent not found.'], 404);
         }
+
+        if ($gameRent->order_status == 1) {
+            return response()->json(['success' => false, 'message' => 'Game Rent already approved.'], 400);
+        }
+
+        $gameRent->update(['order_status' => 1]);
+
+        // Send email notification (uncomment if needed)
+        // if ($gameRent->user && $gameRent->user->email) {
+        //     Mail::to($gameRent->user->email)->send(
+        //         new OrderApprovedMail($gameRent)
+        //     );
+        // }
+
+        return response()->json(['success' => true, 'message' => 'Game Rent approved successfully.']);
     }
 }

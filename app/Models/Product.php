@@ -15,9 +15,16 @@ class Product extends Model
         return $this->belongsTo(Category::class, 'category_id');
     }
 
-    public function productImages()
+    public function section()
     {
-        return $this->hasMany(ProductImage::class);
+        return $this->hasOneThrough(
+            Section::class,
+            Category::class,
+            'id',
+            'id',
+            'category_id',
+            'section_id',
+        );
     }
 
     public function images()

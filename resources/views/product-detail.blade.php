@@ -17,9 +17,10 @@
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item">{{ $category->section->name }}</li>
-                        <li class="breadcrumb-item">{{ $category->name }}</li>
-                        <li class="breadcrumb-item"></li>
+                      <li class="breadcrumb-item"></li>
+                      <li class="breadcrumb-item">{{ $category->section->slug }}</li>
+                      <li class="breadcrumb-item">{{ $category->slug }}</li>
+                      <li class="breadcrumb-item"></li>
                     </ol>
                 </nav>
             </div>
@@ -51,7 +52,8 @@
                                 </div>
 
                                 <div class="col-md-6">
-                                    <h4 class="card-title mb-4">{{ $product->name }}</h4>
+                                    <h4 class="card-title mb-3">{{ $product->name }}</h4>
+                                    <p class="mb-4">{{ $product->summary }}</p>
                                     <a href="{{ route('inquiry', [
                                         'product' => $product->slug
                                     ]) }}" class="btn btn-primary rounded-pill px-4">
@@ -61,6 +63,7 @@
                             </div>
                             <div class="row">
                                 <div class="card-text">
+                                    <h4 class="mb-3">Description:</h4>
                                     <div class="tinymce-content">
                                         {!! request()->isSecure()
                                             ? preg_replace('/(src|href)=["\']?(http:\/\/|\/\/)/i', '$1="https://', $product->description)

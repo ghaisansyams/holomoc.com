@@ -6,7 +6,7 @@
         <div class="row mb-3">
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>
-                    <a href="{{ route('digital-product.detail', [
+                    <a href="{{ route('digital-product-detail', [
                         'slug' => $digitalProduct->slug,
                     ]) }}">
                         <i class="bi bi-arrow-left"></i>
@@ -17,76 +17,97 @@
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"></li>
-                        <li class="breadcrumb-item">digital-product-checkout</li>
+                        <li class="breadcrumb-item active">digital-product-checkout</li>
                     </ol>
                 </nav>
             </div>
         </div>
     </div>
+
     <section class="section">
-        <div class="row">
-            <div class="col-12">
+        <div class="row g-3">
+            <div class="col-12 col-md-8">
                 <div class="card mb-0">
-                  <div class="card-body">
-                      <form id="form" method="POST">
-                      @csrf
-                        <h4>Checkout</h4>
-                        <div class="mb-4">Please review your order details below and proceed with payment.</div>
-                        @if($digitalProduct)
-                          <div id="productInquiry">
-                              <div class="table-responsive mb-4">
-                                  <table class="table table-bordered mb-0">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center align-middle" style="white-space:nowrap; width:140px;">
-                                                Image
-                                            </th>
-                                            <th class="align-middle" style="white-space:nowrap;">
-                                                Name
-                                            </th>
-                                            <th class="align-middle" style="white-space:nowrap;">
-                                                Price
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="text-center align-middle">
-                                                @if($digitalProduct->digitalProductImages->count())
-                                                    <img src="{{ asset('storage/' . $digitalProduct->digitalProductImages->first()->image) }}"
-                                                        class="img-fluid"
-                                                        style="max-width:100px; max-height:100px; object-fit:contain;">
-                                                @endif
-                                            </td>
-                                            <td class="align-middle">
-                                                <div>{{ $digitalProduct->name }}</div>
-                                            </td>
-                                            <td class="align-middle">
-                                                <div>Rp {{ number_format($digitalProduct->price, 0, ',', '.') }}</div>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                              </div>
-                          </div>
-                        @endif
+                    <div class="card-body">
+
+                        <h2 class="mb-4">Digital Product Information</h2>
+                        <div class="table-responsive">
+                            <table class="table table-bordered mb-0">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Image</strong></td>
+                                        <td>
+                                            @if($digitalProduct->images->count())
+                                                <img src="{{ asset('storage/' . $digitalProduct->images->first()->image) }}"
+                                                    style="width: 100px; height: 70px; object-fit: cover;"
+                                                    class="img-fluid">
+                                            @endif
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Name</strong></td>
+                                        <td>{{ $digitalProduct->name }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Summary</strong></td>
+                                        <td>{{ $digitalProduct->summary }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Format</strong></td>
+                                        <td>
+                                            <span class="badge bg-warning text-dark">{{ $digitalProduct->format->extension }}</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Price</strong></td>
+                                        <td>Rp {{ number_format($digitalProduct->price, 0, ',', '.') }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Link</strong></td>
+                                        <td>
+                                          <a href="{{ route('digital-product-detail', ['slug' => $digitalProduct->slug]) }}" target="_blank" class="">View Digital Product</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card mb-0">
+                    <div class="card-body">
+                        <h2 class="mb-4">Checkout</h2>
                         
-                        <div class="card bg-light mb-4">
-                            <div class="card-body">
-                                <h5 class="card-title">Payment Information</h5>
-                                <div><strong>Bank:</strong> {{ $setting->bank }}</div>
-                                <div><strong>Account Name:</strong> {{ $setting->account_name }}</div>
-                                <div><strong>Account Number:</strong> {{ $setting->account_number }}</div>
+                        <div class="border rounded p-3 mb-3">
+                            <h6 class="fw-semibold mb-3">Payment Information</h6>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="text-muted">Bank</span>
+                                <span class="fw-semibold">{{ $setting->bank }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="text-muted">Account Name</span>
+                                <span class="fw-semibold">{{ $setting->account_name }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted">Account Number</span>
+                                <span class="fw-semibold">{{ $setting->account_number }}</span>
                             </div>
                         </div>
-
-                        <input type="hidden" name="product_id" value="{{ $digitalProduct->id }}">
-                        
-                        <div class="mt-4">
-                          <button type="submit" class="btn btn-primary">Place Order</button>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold">Total</span>
+                            <span class="fw-bold fs-5">Rp {{ number_format($digitalProduct->price, 0, ',', '.') }}</span>
                         </div>
-                      </form>
-                  </div>
+                        <form id="form" method="POST">
+                          @csrf
+                          <input type="hidden" name="digital_product_id" value="{{ $digitalProduct->id }}">
+                          <button type="submit" class="btn btn-primary w-100 mb-3">Order</button>
+                        </form>
+                        <div class="text-muted d-block text-center small">
+                            Please complete payment and contact us for confirmation.
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -102,7 +123,7 @@
             let formData = new FormData(this);
 
             $.ajax({
-                url: "{{ route('digital-product-order') }}",
+                url: "{{ route('digital-product-checkout-post') }}",
                 method: "POST",
                 data: formData,
                 contentType: false,
@@ -119,7 +140,9 @@
                             timer: 3000,
                             showConfirmButton: false
                         }).then(() => {
-                            window.location.href = response.url;
+                            window.open(response.url, '_blank');
+
+                            window.location.href = `/history/digital-product-order/${response.order_number}`;
                         });
                     }
                 },
@@ -130,7 +153,6 @@
                     if (xhr.status === 422) {
                         let response = xhr.responseJSON;
                         
-                        // Check if user already owns the product
                         if (response.redirect) {
                             Swal.fire({
                                 icon: 'info',
@@ -145,7 +167,6 @@
                                 }
                             });
                         } else {
-                            // Standard validation errors
                             let errors = response.errors;
                             let errorMessage = '';
 

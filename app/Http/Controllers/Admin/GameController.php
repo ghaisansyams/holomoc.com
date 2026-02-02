@@ -31,6 +31,9 @@ class GameController extends Controller
 
                     return '-';
                 })
+                ->addColumn('summary', function ($row) {
+                    return Str::limit(strip_tags($row->summary), 50, '...');
+                })
                 ->addColumn('price', function ($row) {
                     return '<span class="badge bg-success">Rp ' . number_format($row->price, 0, ',', '.') . '</span>';
                 })
@@ -42,7 +45,7 @@ class GameController extends Controller
 
                     return $html;
                 })
-                ->rawColumns(['thumbnail', 'price', 'action'])
+                ->rawColumns(['thumbnail', 'price', 'summary', 'action'])
                 ->make(true);
         }
 
@@ -59,7 +62,7 @@ class GameController extends Controller
                 'summary' => 'required|string|max:255',
                 'price' => 'required|numeric|min:0',
                 'images' => 'required|array|min:1',
-                'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+                'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:2048',
                 'download_url' => 'required|string',
             ]);
 
@@ -123,7 +126,7 @@ class GameController extends Controller
                 'summary' => 'required|string|max:255',
                 'price' => 'required|numeric|min:0',
                 'images' => 'nullable|array',
-                'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+                'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:2048',
                 'deleted_images' => 'nullable|array',
                 'deleted_images.*' => 'integer|exists:product_images,id',
                 'download_url' => 'required|string',

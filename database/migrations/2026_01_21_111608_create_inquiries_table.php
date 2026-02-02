@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('email');
             $table->string('phone');
             $table->text('message');
-            $table->integer('is_read')->default(0);
+            $table->integer('mark')->default(0);
             $table->integer('status')->default(1);
             $table->timestamps();
         });

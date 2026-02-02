@@ -38,7 +38,7 @@
               <div class="card mb-0">
                   <div class="card-body d-flex flex-column justify-content-center align-items-center text-center" style="height: 130px;">
                       <div>
-                          <img src="{{ $widget->icon ? Storage::url($widget->icon) : asset('star.png') }}" style="width: 50px; height: 50px; object-fit: cover;" class="mb-1">
+                          <img src="{{ $widget->icon ? Storage::url($widget->icon) : asset('star.png') }}" style="width: 50px; height: 50px; object-fit: cover;" class="mb-2">
                           <div>{{ $widget->name }}</div>
                       </div>
                   </div>
@@ -66,7 +66,7 @@
                       </div>
                       <div class="card-body">
                           <div class="fs-5 fw-bold text-success mb-2">{{ $product->name }}</div>
-                          <div class="text-muted fw-light mb-4 small">{{ \Illuminate\Support\Str::limit($product->product_summary, 100, '...') }}</div>
+                          <div class="text-muted fw-light mb-4 small">{{ \Illuminate\Support\Str::limit($product->summary, 100, '...') }}</div>
                           <div class="text-end">
                               <a href="{{ route('product-detail', [
                                   'section' => $product->category->section->slug,
@@ -87,7 +87,7 @@
                   <div class="card rounded-3 h-100 mb-0">
                       <div class="card-body">
                           <div class="fw-bold text-success mb-3">{{ $service->title }}</div>
-                          <div class="text-muted fw-light small">{{ \Illuminate\Support\Str::limit($service->description, 70, '...') }}</div>
+                          <div class="text-muted fw-light small">{{ $service->description }}</div>
                       </div>
                   </div>
               </div>

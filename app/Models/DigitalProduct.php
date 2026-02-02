@@ -20,9 +20,14 @@ class DigitalProduct extends Model
         return $this->hasMany(DigitalProductImage::class, 'digital_product_id');
     }
 
+    public function images()
+    {
+        return $this->hasMany(DigitalProductImage::class, 'digital_product_id');
+    }
+
     public function orders()
     {
-        return $this->hasMany(DigitalProductOrder::class, 'product_id');
+        return $this->hasMany(DigitalProductOrder::class, 'digital_product_id');
     }
 
     public function scopeActive($query)

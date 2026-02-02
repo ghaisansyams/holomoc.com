@@ -55,7 +55,7 @@ class SettingController extends Controller
 
             $request->validate([
                 'email' => 'required|email',
-                'phone' => 'required',
+                'phone_number' => 'required',
                 'address' => 'required',
                 'title' => 'required',
                 'subtitle' => 'required',
@@ -64,16 +64,21 @@ class SettingController extends Controller
                 'description_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
                 'description_summary' => 'required',
                 'brochure' => 'nullable|mimes:pdf|max:10240',
+                'bank' => 'required',
+                'account_name' => 'required',
+                'account_number' => 'required',
             ]);
 
             $data = [
                 'email' => $request->email,
-                'phone' => $request->phone,
+                'phone_number' => $request->phone_number,
                 'address' => $request->address,
                 'title' => $request->title,
                 'subtitle' => $request->subtitle,
                 'description' => $request->description,
-                'description_summary' => $request->description_summary,
+                'bank' => $request->bank,
+                'account_name' => $request->account_name,
+                'account_number' => $request->account_number,
             ];
 
             if ($request->hasFile('background_image')) {

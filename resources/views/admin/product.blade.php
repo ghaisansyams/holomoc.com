@@ -9,8 +9,9 @@
         <div class="col-12 col-md-6 order-md-2 order-first">
             <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                    <li class="breadcrumb-item" aria-current="page">Product</li>
+                    <li class="breadcrumb-item"></li>
+                    <li class="breadcrumb-item">admin</li>
+                    <li class="breadcrumb-item">product</li>
                 </ol>
             </nav>
         </div>
@@ -32,6 +33,7 @@
                                 <th>Category</th>
                                 <th>Thumbnail</th>
                                 <th>Name</th>
+                                <th>Summary</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -63,7 +65,7 @@
             <select class="form-control select2" name="category_id">
               <option value="" selected disabled>Select</option>
               @foreach ($categories as $category)
-                <option value="{{ $category->id }}">{{ $category->section->name }} > {{ $category->name }}</option>
+                <option value="{{ $category->id }}">{{ $category->section->name }} - {{ $category->name }}</option>
               @endforeach
             </select>
             <div class="invalid-feedback"></div>
@@ -82,14 +84,15 @@
           </div>
 
           <div class="form-group">
-            <label>Product Summary *</label>
-            <textarea class="form-control" name="product_summary" rows="5" placeholder="Short summary of this product"></textarea>
+            <label>Summary *</label>
+            <textarea class="form-control" name="summary" rows="5" placeholder="Summary of this product"></textarea>
             <div class="invalid-feedback"></div>
           </div>
 
           <div class="form-group">
             <label>Image *</label>
             <div id="createDropzone" class="dropzone"></div>
+            <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP (Max: 2MB)</small>
             <div class="invalid-feedback"></div>
           </div>
         </div>
@@ -120,7 +123,7 @@
             <select class="form-control select2" name="category_id">
               <option value="" selected disabled>Select</option>
               @foreach ($categories as $category)
-                <option value="{{ $category->id }}">{{ $category->section->name }} > {{ $category->name }}</option>
+                <option value="{{ $category->id }}">{{ $category->section->name }} - {{ $category->name }}</option>
               @endforeach
             </select>
             <div class="invalid-feedback"></div>
@@ -139,14 +142,15 @@
           </div>
 
           <div class="form-group">
-            <label>Product Summary *</label>
-            <textarea class="form-control" name="product_summary" rows="5" placeholder="Short summary of this product"></textarea>
+            <label>Summary *</label>
+            <textarea class="form-control" name="summary" rows="5" placeholder="Summary of this product"></textarea>
             <div class="invalid-feedback"></div>
           </div>
 
           <div class="form-group">
             <label>Image</label>
             <div id="editDropzone" class="dropzone"></div>
+            <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP (Max: 2MB). Leave empty to keep current icon.</small>
             <div class="invalid-feedback"></div>
           </div>
         </div>
@@ -195,6 +199,7 @@
                 { data: 'category', name: 'category', className: 'align-middle' },
                 { data: 'thumbnail', name: 'thumbnail', className: 'align-middle' },
                 { data: 'name', name: 'name', className: 'align-middle' },
+                { data: 'summary', name: 'summary', className: 'align-middle' },
                 { data: 'action', name: 'action', className: 'align-middle', orderable: false, searchable: false }
             ]
         });
@@ -236,7 +241,6 @@
         e.preventDefault();
         $.LoadingOverlay("show");
 
-        // Clear previous errors
         $(this).find('.invalid-feedback').text('');
 
         var files = createDropzone.getAcceptedFiles();
@@ -328,7 +332,7 @@
             success: function (data) {
                 $('#editForm [name="category_id"]').val(data.category_id).trigger('change');
                 $('#editForm [name="name"]').val(data.name);
-                $('#editForm [name="product_summary"]').val(data.product_summary);
+                $('#editForm [name="summary"]').val(data.summary);
                 
                 TinyMCEConfig.setContent('editDescription', data.description);
 
@@ -546,6 +550,10 @@
         })
         TinyMCEConfig.reset('createDescription');
         createDropzone.removeAllFiles();
+
+        $('#createForm [name="category_id"]').val('').trigger('change')
+        $('#createModal .select2').select2('destroy')
+        $('#createModal .select2').select2()
     })
 
     document.getElementById('editModal').addEventListener('hidden.bs.modal', function () {
@@ -557,6 +565,10 @@
         })
         TinyMCEConfig.reset('editDescription');
         editDropzone.removeAllFiles();
+
+        $('#editForm [name="category_id"]').val('').trigger('change')
+        $('#editModal .select2').select2('destroy')
+        $('#editModal .select2').select2()
     })
 </script>
 @endpush

@@ -100,7 +100,7 @@
 </li>
 @endsection
 @section('main')
-<div id="main">
+<div id="main" class="p-3 p-md-4 p-lg-5">
   <div class="py-3 d-block d-xl-none">
     <a href="#" class="burger-btn d-block d-xl-none">
         <i class="bi bi-justify fs-3"></i>

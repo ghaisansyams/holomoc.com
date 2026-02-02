@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('slug')->unique();
             $table->longText('description');
-            $table->text('product_summary');
+            $table->text('summary');
             $table->integer('status')->default(1);
             $table->timestamps();
         });

@@ -1,5 +1,5 @@
 @extends('layouts.user')
-@section('title', 'Product')
+@section('title', 'Inquiry')
 @section('content')
 <div class="p-3 p-md-4 p-lg-5">
     <div class="page-title">
@@ -12,10 +12,6 @@
                             'category' => $product->category->slug,
                             'slug' => $product->slug,
                         ]) }}">
-                            <i class="bi bi-arrow-left"></i>
-                        </a>
-                    @else
-                        <a href="{{ route('index') }}">
                             <i class="bi bi-arrow-left"></i>
                         </a>
                     @endif
@@ -32,26 +28,29 @@
         </div>
     </div>
     <section class="section">
-        <div class="row">
+        <div class="row g-3">
             <div class="col-12 col-md-8">
                 <div class="card mb-0">
                   <div class="card-body">
                       <form id="inquiryForm" method="POST">
                       @csrf
-                        <h4>Product Inquiry</h4>
+                        <h2 class="mb-4">Inquiry</h2>
                         <div class="mb-4">If you have any enquiry about quotation or cooperation, please feel free to email us or use the following enquiry form. Our sales representative will contact you within 24 hours. Thank you for your interest in our products.</div>
                         @if($product)
                           <div id="productInquiry">
-                              <h4>Product Inquiry</h4>
+                              <h4 class="mb-4">Product:</h4>
                               <div class="table-responsive mb-4">
-                                  <table class="table table-bordered mb-0">
+                                <table class="table table-bordered border-white mb-0">
                                     <thead>
                                         <tr>
-                                            <th class="text-center align-middle" style="white-space:nowrap; width:140px;">
-                                                Product Picture
+                                            <th class="text-center align-middle" style="white-space:nowrap;">
+                                                Picture
                                             </th>
                                             <th class="align-middle" style="white-space:nowrap;">
-                                                Product Name
+                                                Name
+                                            </th>
+                                            <th class="align-middle" style="white-space:nowrap; width: 50%;">
+                                                Summary
                                             </th>
                                         </tr>
                                     </thead>
@@ -60,13 +59,16 @@
                                             <td class="text-center align-middle">
                                                 @if($product->images->count())
                                                     <img src="{{ asset('storage/' . $product->images->first()->image) }}"
-                                                        class="img-fluid"
-                                                        style="max-width:100px; max-height:100px; object-fit:contain;">
+                                                      style="width: 100px; height: 70px; object-fit:cover;"
+                                                      class="img-fluid">
                                                 @endif
                                             </td>
                                             <td class="align-middle">
                                                 <strong>{{ $product->name }}</strong>
                                                 <input type="hidden" name="product" value="{{ $product->slug }}">
+                                            </td>
+                                            <td class="align-middle">
+                                                <div>{{ \Illuminate\Support\Str::limit($product->summary, 100, '...') }}</div>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -83,12 +85,12 @@
                           <input type="email" class="form-control" name="email" placeholder="Example: johndoe@example.com">
                         </div>
                         <div class="form-group">
-                          <label>Phone *</label>
-                          <input type="text" class="form-control number" name="phone" placeholder="Example: 081234567890">
+                          <label>Phone Number *</label>
+                          <input type="text" class="form-control number" name="phone_number" placeholder="Example: 081234567890">
                         </div>
                         <div class="form-group">
                           <label>Message *</label>
-                          <textarea class="form-control" name="message" rows="5" placeholder="Example: I would like to inquire about your services..."></textarea>
+                          <textarea class="form-control" name="message" rows="3" placeholder="Example: I would like to inquire about your services..."></textarea>
                         </div>
                         <div class="mt-4">
                           <button type="submit" class="btn btn-primary">Submit</button>
@@ -100,11 +102,11 @@
             <div class="col-12 col-md-4">
                 <div class="card mb-0">
                     <div class="card-body">
-                        <h4 class="mb-4">Contact</h4>
+                        <h2 class="mb-4">Contact</h2>
                         <h6 class="mb-2">Email</h6>
                         <div class="mb-4">{{ $setting->email }}</div>
-                        <h6 class="mb-2">Phone</h6>
-                        <div class="mb-4">{{ '+' . $setting->phone }}</div>
+                        <h6 class="mb-2">Phone Number</h6>
+                        <div class="mb-4">{{ '+' . $setting->phone_number }}</div>
                         <h6 class="mb-2">Address</h6>
                         <div class="mb-4">{{ $setting->address }}</div>
                     </div>
@@ -123,7 +125,7 @@
             let formData = new FormData(this);
 
             $.ajax({
-                url: "{{ route('inquiry.submit') }}",
+                url: "{{ route('inquiry-submit') }}",
                 method: "POST",
                 data: formData,
                 contentType: false,
@@ -140,7 +142,9 @@
                             timer: 1500,
                             showConfirmButton: false
                         }).then(() => {
-                            window.location.href = response.url;
+                            window.open(response.url, '_blank');
+
+                            window.location.href = `/inquiry`;
                         });
                     }
                 },

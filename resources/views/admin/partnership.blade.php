@@ -5,7 +5,6 @@
     <div class="row mb-3">
         <div class="col-12 col-md-6 order-md-1 order-last">
             <h3>Partnership</h3>
-            <p class="text-subtitle text-muted"></p>
         </div>
         <div class="col-12 col-md-6 order-md-2 order-first">
             <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
@@ -61,6 +60,7 @@
           <div class="form-group">
             <label>Logo *</label>
             <input type="file" class="form-control" name="logo" id="createLogo" accept="image/*">
+            <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP (Max: 2MB)</small>
             <div id="createLogoPreview" class="mt-2" style="display: none;">
               <img src="" alt="" style="max-width: 200px; max-height: 150px; object-fit: contain; padding: 5px; border-radius: 5px;">
             </div>
@@ -99,7 +99,7 @@
           <div class="form-group">
             <label>Logo</label>
             <input type="file" class="form-control" name="logo" id="editLogo" accept="image/*">
-            <small class="text-muted">Leave empty if you don't want to change the logo</small>
+            <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP (Max: 2MB). Leave empty to keep current icon.</small>
             <div id="editLogoPreview" class="mt-2">
               <img src="" alt="" style="max-width: 200px; max-height: 150px; object-fit: contain; padding: 5px; border-radius: 5px;">
             </div>

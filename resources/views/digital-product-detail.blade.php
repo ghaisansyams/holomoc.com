@@ -14,8 +14,9 @@
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item">digital-products</li>
                         <li class="breadcrumb-item"></li>
+                        <li class="breadcrumb-item active">history</li>
+                        <li class="breadcrumb-item">digital-products</li>
                     </ol>
                 </nav>
             </div>
@@ -39,8 +40,8 @@
                                         data-loop="true"
                                         data-autoplay="true"
                                         >
-                                        @foreach ($digitalProduct->digitalProductImages as $digitalProductImage)
-                                            <img src="{{ asset('storage/' . $digitalProductImage->image) }}"
+                                        @foreach ($digitalProduct->images as $image)
+                                            <img src="{{ asset('storage/' . $image->image) }}"
                                                 alt="{{ $digitalProduct->name }}">
                                         @endforeach
                                     </div>
@@ -54,11 +55,24 @@
                                     @endif
 
                                     <h3 class="card-title mb-4">{{ $digitalProduct->name }}</h3>
-                                    <a href="{{ route('digital-product-checkout', [
-                                        'digital-product' => $digitalProduct->slug
-                                    ]) }}" class="btn btn-primary rounded-pill px-4">
-                                        Download
-                                    </a>
+                                    @auth
+                                        @if ($hasPurchased)
+                                            <a href="{{ $digitalProduct->download_url }}"
+                                              class="btn btn-success rounded-pill px-4" target="_blank">
+                                                Download
+                                            </a>
+                                        @else
+                                            <a href="{{ route('digital-product-checkout', ['digital-product' => $digitalProduct->slug]) }}"
+                                              class="btn btn-primary rounded-pill px-4">
+                                                Get
+                                            </a>
+                                        @endif
+                                    @else
+                                        <a href="{{ route('login') }}"
+                                          class="btn btn-primary rounded-pill px-4">
+                                            Get
+                                        </a>
+                                    @endauth
                                 </div>
                             </div>
                             <div class="row">

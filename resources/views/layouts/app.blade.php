@@ -228,6 +228,10 @@
             opacity: 0.40;
         }
 
+        .bg-success {
+            background-color: #2dd4bf !important;
+        }
+
         .btn-success {
             background-color: #2dd4bf !important;
             border-color: #2dd4bf !important;

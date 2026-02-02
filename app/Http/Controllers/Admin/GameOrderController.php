@@ -2,16 +2,15 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Models\GameOrder;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Mail;
-use App\Mail\VerificationSuccessMail;
+use App\Models\GameOrder;
 use Yajra\DataTables\Facades\DataTables;
 
 class GameOrderController extends Controller
 {
-    public function index(Request $request) {
+    public function index(Request $request)
+    {
         if ($request->ajax()) {
             $data = GameOrder::with(['game', 'user'])
                 ->where('status', 1)
@@ -36,30 +35,26 @@ class GameOrderController extends Controller
                     }
                 })
                 ->addColumn('action', function ($row) {
-                    $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px; !important">';
+                    $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px;">';
                     $html .= '<button type="button" class="btn btn-info detail" data-id="' . $row->id . '">Detail</button>';
                     if ($row->order_status == 0) {
-                        $html .= '<button type="button" class="btn btn-warning approve" data-id="' . $row->id . '">Approve</button>';
+                        $html .= '<button type="button" class="btn btn-warning approve" data-id="' . $row->id . '" data-name="' . $row->order_number . '">Approve</button>';
                     }
-                    $html .= '<button type="button" class="btn btn-danger delete" data-id="' . $row->id . '">Delete</button>';
+                    $html .= '<button type="button" class="btn btn-danger delete" data-id="' . $row->id . '" data-name="' . $row->game->name . '">Delete</button>';
                     $html .= '</div>';
 
                     return $html;
                 })
-                ->rawColumns(['order_status', 'action'])
+                ->rawColumns(['order_status', 'price', 'action'])
                 ->make(true);
         }
 
         return view('admin.game-order');
     }
 
-    public function create() {}
-
-    public function store(Request $request) {}
-
-    public function show($id) {
-        $gameOrder = GameOrder::with(['game', 'user'])
-            ->find($id);
+    public function show($id)
+    {
+        $gameOrder = GameOrder::with(['game', 'game.images', 'user'])->find($id);
 
         if (!$gameOrder) {
             return response()->json(['error' => 'Game Order not found.'], 404);
@@ -68,54 +63,33 @@ class GameOrderController extends Controller
         return response()->json($gameOrder);
     }
 
-    public function edit($id) {}
+    public function destroy($id)
+    {
+        $gameOrder = GameOrder::find($id);
 
-    public function update(Request $request, $id) {}
-
-    public function destroy($id) {
-        try {
-            $gameOrder = GameOrder::find($id);
-
-            if (!$gameOrder) {
-                return response()->json(['success' => false, 'message' => 'Game Order not found.'], 404);
-            }
-
-            $gameOrder->update([
-                'status' => 0,
-            ]);
-
-            return response()->json(['success' => true, 'message' => 'Game Order deleted successfully.']);
-        } catch (\Illuminate\Validation\ValidationException $e) {
-            return response()->json(['errors' => $e->errors()], 422);
+        if (!$gameOrder) {
+            return response()->json(['success' => false, 'message' => 'Game Order not found.'], 404);
         }
+
+        $gameOrder->update(['status' => 0]);
+
+        return response()->json(['success' => true, 'message' => 'Game Order deleted successfully.']);
     }
 
-    public function approve($id) {
-        try {
-            $gameOrder = GameOrder::find($id);
+    public function approve($id)
+    {
+        $gameOrder = GameOrder::find($id);
 
-            if (!$gameOrder) {
-                return response()->json(['success' => false, 'message' => 'Game Order not found.'], 404);
-            }
-
-            if ($gameOrder->order_status == 1) {
-                return response()->json(['success' => false, 'message' => 'Game Order already approved.'], 400);
-            }
-
-            $gameOrder->update([
-                'order_status' => 1,
-            ]);
-
-            // Send email notification (uncomment if needed)
-            // if ($gameOrder->user && $gameOrder->user->email) {
-            //     Mail::to($gameOrder->user->email)->send(
-            //         new VerificationSuccessMail($gameOrder)
-            //     );
-            // }
-
-            return response()->json(['success' => true, 'message' => 'Game Order approved successfully.']);
-        } catch (\Exception $e) {
-            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        if (!$gameOrder) {
+            return response()->json(['success' => false, 'message' => 'Game Order not found.'], 404);
         }
+
+        if ($gameOrder->order_status == 1) {
+            return response()->json(['success' => false, 'message' => 'Game Order already approved.'], 400);
+        }
+
+        $gameOrder->update(['order_status' => 1]);
+
+        return response()->json(['success' => true, 'message' => 'Game Order approved successfully.']);
     }
 }

@@ -10,7 +10,8 @@
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item active">{{ $section->name }}</li>
+                        <li class="breadcrumb-item"></li>
+                        <li class="breadcrumb-item">{{ $section->slug }}</li>
                     </ol>
                 </nav>
             </div>
@@ -24,7 +25,7 @@
             </div>
         </div>
 
-        <div class="row mb-5" id="products-container"></div>
+        <div class="row mb-5" id="sections-container"></div>
 
         <div class="row">
             <div class="col-12">
@@ -44,7 +45,7 @@ $(document).ready(function () {
 
     function loadProducts(page = 1) {
         $('#loading').show();
-        $('#products-container').hide();
+        $('#sections-container').hide();
 
         $.ajax({
             url: '{{ route("section", $section->slug) }}',
@@ -53,7 +54,7 @@ $(document).ready(function () {
             dataType: 'json',
             success: function (response) {
                 $('#loading').hide();
-                $('#products-container').show();
+                $('#sections-container').show();
 
                 renderProducts(response.products);
                 renderPagination(response.pagination);
@@ -61,12 +62,12 @@ $(document).ready(function () {
                 currentPage = page;
 
                 $('html, body').animate({
-                    scrollTop: $('#products-container').offset().top - 100
+                    scrollTop: $('#sections-container').offset().top - 100
                 }, 500);
             },
             error: function () {
                 $('#loading').hide();
-                $('#products-container').html(`
+                $('#sections-container').html(`
                     <div class="col-12 text-center">
                         <p class="text-danger">Failed to load products.</p>
                     </div>
@@ -92,15 +93,15 @@ $(document).ready(function () {
 
                 const productUrl = `{{ url('/') }}/${product.category.section.slug}/${product.category.slug}/${product.slug}`;
 
-                const summary = product.product_summary
-                    ? (product.product_summary.length > 70
-                        ? product.product_summary.substring(0, 70) + '...'
-                        : product.product_summary)
+                const summary = product.summary
+                    ? (product.summary.length > 70
+                        ? product.summary.substring(0, 70) + '...'
+                        : product.summary)
                     : '';
 
                 html += `
                     <div class="col-xl-3 col-md-4 col-sm-12 d-flex">
-                        <div class="card mb-0 w-100" title="${product.product_summary || ''}">
+                        <div class="card mb-0 w-100" title="${product.summary || ''}">
                             <div class="card-content d-flex flex-column h-100">
                                 <div class="image-1x1">
                                     <img src="${imageUrl}" alt="${product.name}" class="img card-img-top">
@@ -117,7 +118,7 @@ $(document).ready(function () {
             });
         }
 
-        $('#products-container').html(html);
+        $('#sections-container').html(html);
     }
 
     function renderPagination(pagination) {

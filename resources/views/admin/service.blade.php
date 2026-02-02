@@ -5,7 +5,6 @@
     <div class="row mb-3">
         <div class="col-12 col-md-6 order-md-1 order-last">
             <h3>Service</h3>
-            <p class="text-subtitle text-muted"></p>
         </div>
         <div class="col-12 col-md-6 order-md-2 order-first">
             <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
@@ -31,6 +30,7 @@
                             <tr>
                                 <th>No.</th>
                                 <th>Title</th>
+                                <th>Description</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -132,6 +132,7 @@
                   }
                 },
                 { data: 'title', name: 'title', className: 'align-middle', },
+                { data: 'description', name: 'description', className: 'align-middle', },
                 { data: 'action', name: 'action', className: 'align-middle', orderable: false, searchable: false }
             ]
         });

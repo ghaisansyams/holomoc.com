@@ -70,7 +70,7 @@
                     <div class="form-group mb-3">
                         <label class="form-label">Icon (1:1 Ratio) *</label>
                         <input type="file" class="form-control" id="createIcon" name="icon" accept="image/*">
-                        <small class="text-muted">Image must be square (1:1 aspect ratio). Max: 2MB</small>
+                        <small class="text-muted">Image must be square (1:1 aspect ratio). Accepted formats: JPG, PNG, GIF, WEBP. Max: 2MB</small>
                         <div class="invalid-feedback"></div>
                     </div>
 
@@ -109,7 +109,7 @@
                     <div class="form-group mb-3">
                         <label class="form-label">Icon (1:1 Ratio)</label>
                         <input type="file" class="form-control" id="editIcon" name="icon" accept="image/*">
-                        <small class="text-muted">Image must be square (1:1 aspect ratio). Leave empty to keep current icon. Max: 2MB</small>
+                        <small class="text-muted">Image must be square (1:1 aspect ratio). Accepted formats: JPG, PNG, GIF, WEBP. Leave empty to keep current icon. Max: 2MB</small>
                         <div class="invalid-feedback"></div>
                     </div>
 
@@ -431,12 +431,10 @@
 
         Swal.fire({
             title: 'Are you sure?',
-            html: 'Are you sure you want to delete <strong>"' + name + '"</strong>?<br>This action cannot be undone.',
+            text: 'Are you sure you want to delete "' + name + '"? This action cannot be undone.',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#d33',
-            cancelButtonColor: '#3085d6',
-            confirmButtonText: '<i class="fas fa-trash"></i> Delete',
+            confirmButtonText: 'Delete!',
             cancelButtonText: 'Cancel'
         }).then((result) => {
             if (result.isConfirmed) {

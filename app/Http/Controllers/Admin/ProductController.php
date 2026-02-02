@@ -38,6 +38,9 @@ class ProductController extends Controller
 
                     return '-';
                 })
+                ->addColumn('summary', function ($row) {
+                    return Str::limit(strip_tags($row->summary), 50, '...');
+                })
                 ->addColumn('action', function ($row) {
                     $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px; !important">';
                     $html .= '<button type="button" class="btn btn-primary edit" data-id="' . $row->id . '">Edit</button>';
@@ -46,7 +49,7 @@ class ProductController extends Controller
 
                     return $html;
                 })
-                ->rawColumns(['thumbnail', 'action'])
+                ->rawColumns(['thumbnail', 'summary', 'action'])
                 ->make(true);
         }
 
@@ -63,7 +66,7 @@ class ProductController extends Controller
                 'category_id' => 'required|exists:categories,id',
                 'name' => 'required|string|max:255',
                 'description' => 'required|string',
-                'product_summary' => 'required|string|max:255',
+                'summary' => 'required|string|max:255',
                 'images' => 'required|array|min:1',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048'
             ]);
@@ -77,7 +80,7 @@ class ProductController extends Controller
                 'name' => $request['name'],
                 'slug' => $this->generateUniqueSlug(Product::class, $request->name),
                 'description' => $request['description'],
-                'product_summary' => $request['product_summary'],
+                'summary' => $request['summary'],
             ]);
 
             if ($request->hasFile('images')) {
@@ -125,7 +128,7 @@ class ProductController extends Controller
                 'category_id' => 'required|exists:categories,id',
                 'name' => 'required|string|max:255',
                 'description' => 'required|string',
-                'product_summary' => 'required|string|max:255',
+                'summary' => 'required|string|max:255',
                 'images' => 'nullable|array',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
                 'deleted_images' => 'nullable|array',
@@ -153,7 +156,7 @@ class ProductController extends Controller
                 'name' => $request['name'],
                 'slug' => $this->generateUniqueSlug(Product::class, $request->name, $product->id),
                 'description' => $request['description'],
-                'product_summary' => $request['product_summary'],
+                'summary' => $request['summary'],
             ]);
 
             if ($request->has('deleted_images') && !empty($request->deleted_images)) {
@@ -219,14 +222,14 @@ class ProductController extends Controller
 
     private function deleteProductImages($imageIds)
     {
-        $images = ProductImage::whereIn('id', $imageIds)->get();
+        $productImages = ProductImage::whereIn('id', $imageIds)->get();
 
-        foreach ($images as $image) {
-            if (Storage::disk('public')->exists($image->image)) {
-                Storage::disk('public')->delete($image->image);
+        foreach ($productImages as $productImage) {
+            if (Storage::disk('public')->exists($productImage->image)) {
+                Storage::disk('public')->delete($productImage->image);
             }
 
-            $image->delete();
+            $productImage->delete();
         }
     }
 

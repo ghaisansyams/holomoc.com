@@ -16,12 +16,12 @@ return new class extends Migration
             $table->string('order_number')->unique();
             $table->unsignedBigInteger('game_id');
             $table->unsignedBigInteger('user_id')->nullable();
-            $table->string('vanue');
+            $table->string('venue');
             $table->date('start_date');
             $table->date('end_date');
             $table->string('name');
             $table->string('email');
-            $table->string('phone');
+            $table->string('phone_number');
             $table->string('message');
             $table->integer('order_status')->default(0);
             $table->integer('status')->default(1);

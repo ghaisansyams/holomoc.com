@@ -12,7 +12,7 @@ class DigitalProductOrder extends Model
 
     public function digitalProduct()
     {
-        return $this->belongsTo(DigitalProduct::class, 'product_id');
+        return $this->belongsTo(DigitalProduct::class, 'digital_product_id');
     }
 
     public function user()

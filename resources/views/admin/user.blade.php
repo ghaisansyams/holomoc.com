@@ -140,7 +140,7 @@
           </div>
 
           <div class="form-group">
-            <label>Password</small></label>
+            <label>Password</label>
             <div class="password-wrapper" style="position: relative;">
               <input type="password" class="form-control password-input" name="password" placeholder="Include uppercase, number, and symbol.">
               <button type="button" class="toggle-password" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: none; cursor: pointer;">
@@ -436,7 +436,7 @@
         var verifyUrl = "{{ route('admin.user.verify', ':id') }}".replace(':id', id);
 
         Swal.fire({
-            title: 'Verify User?',
+            title: 'Verify?',
             text: "Are you sure you want to verify \"" + name + "\"?",
             icon: 'question',
             showCancelButton: true,
@@ -460,7 +460,7 @@
                             Swal.fire({
                                 icon: 'success',
                                 title: 'Success!',
-                                text: response.message || 'User verified successfully.'
+                                text: response.message || 'Verified successfully.'
                             });
                             $('#dataTable').DataTable().ajax.reload();
                         } else {

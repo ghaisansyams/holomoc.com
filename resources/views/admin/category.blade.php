@@ -59,7 +59,7 @@
         <div class="modal-body">
           <div class="form-group">
             <label>Section *</label>
-            <select class="form-select select2Option" name="section_id">
+            <select class="form-select select2" name="section_id">
               <option value="" selected disabled>Select</option>
               @foreach ($sections as $section)
                 <option value="{{ $section->id }}">{{ $section->name }}</option>
@@ -95,7 +95,7 @@
         <div class="modal-body">
           <div class="form-group">
             <label>Section *</label>
-            <select class="form-select select2Option" name="section_id">
+            <select class="form-select select2" name="section_id">
               <option value="" selected disabled>Select</option>
               @foreach ($sections as $section)
                 <option value="{{ $section->id }}">{{ $section->name }}</option>
@@ -319,12 +319,20 @@
         const form = document.getElementById('createForm')
         form.reset()
         form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'))
+
+        $('#createForm [name="section_id"]').val('').trigger('change')
+        $('#createModal .select2').select2('destroy')
+        $('#createModal .select2').select2()
     })
 
     document.getElementById('editModal').addEventListener('hidden.bs.modal', function () {
         const form = document.getElementById('editForm')
         form.reset()
         form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'))
+
+        $('#editForm [name="section_id"]').val('').trigger('change')
+        $('#editModal .select2').select2('destroy')
+        $('#editModal .select2').select2()
     })
   </script>
 @endpush

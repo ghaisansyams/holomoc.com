@@ -84,8 +84,8 @@ $(document).ready(function() {
             html = '<div class="col-12 text-center"><p class="text-muted">No games available.</p></div>';
         } else {
             games.forEach(function(game) {
-                const imageUrl = game.game_images && game.game_images.length > 0 
-                    ? `{{ asset("storage") }}/${game.game_images[0].image}`
+                const imageUrl = game.images && game.images.length > 0 
+                    ? `{{ asset("storage") }}/${game.images[0].image}`
                     : `{{ asset("img/question.png") }}`;
                 
                 const gameUrl = `{{ url("/") }}/game/${game.slug}`;

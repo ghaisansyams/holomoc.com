@@ -5,13 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Inquiry</title>
     <style>
-        /* Reset styles */
         body, table, td, p, h1 {
             margin: 0;
             padding: 0;
         }
         
-        /* Responsive styles */
         @media only screen and (max-width: 620px) {
             .container {
                 width: 100% !important;
@@ -88,7 +86,7 @@
                                     <span style="color: #9ca3af; font-size: 14px;">Email :</span> {{ $customerEmail }}
                                 </div>
                                 <div style="margin-bottom: 5px; color: #ffffff; font-size: 14px;">
-                                    <span style="color: #9ca3af; font-size: 14px;">Phone :</span> {{ $customerPhone }}
+                                    <span style="color: #9ca3af; font-size: 14px;">Phone Number :</span> {{ $customerPhoneNumber }}
                                 </div>
                                 <div style="margin-bottom: 5px; color: #ffffff; font-size: 14px;">
                                     <span style="color: #9ca3af; font-size: 14px;">Message :</span> {{ $customerMessage }}

@@ -49,13 +49,13 @@
         <span>Digital Products</span>
     </a>
 </li>
-<li class="sidebar-item {{ Route::is('games') || Route::is('game.detail') ? 'active' : '' }}">
+<li class="sidebar-item {{ Route::is('games') || Route::is('game-detail') ? 'active' : '' }}">
     <a href="{{ route('games') }}" class="sidebar-link" title="Games">
         <i class="bi bi-grid-fill"></i>
         <span>Games</span>
     </a>
 </li>
-<li class="sidebar-item">
+<li class="sidebar-item {{ Route::is('inquiry') ? 'active' : '' }}">
     <a href="{{ route('inquiry') }}" class="sidebar-link" title="Get In Touch">
         <i class="bi bi-grid-fill"></i>
         <span>Get In Touch</span>
@@ -71,20 +71,23 @@
     </a>
 </li>
 @else
-<li class="sidebar-item has-sub">
+<li class="sidebar-item has-sub {{ Route::is('digital-product-order-history') || Route::is('digital-product-order-detail') || Route::is('game-order-history') || Route::is('game-order-detail') || Route::is('game-rent-history') || Route::is('game-rent-detail') ? 'active' : '' }}">
     <a href="" class="sidebar-link" title="Profile">
         <i class="bi bi-person-circle"></i>
         <span>{{ auth()->user()->name }}</span>
     </a>
     <ul class="submenu">
-        <li class="submenu-item">
-            <a href="{{ route('digital-product-order.history') }}" class="submenu-link">My Order</a>
+        <li class="submenu-item {{ Route::is('digital-product-order-history') || Route::is('digital-product-order-detail') ? 'active' : '' }}">
+            <a href="{{ route('digital-product-order-history') }}" class="submenu-link px-0">Digital Product Order History</a>
+        </li>
+        <li class="submenu-item {{ Route::is('game-order-history') || Route::is('game-order-detail') ? 'active' : '' }}">
+            <a href="{{ route('game-order-history') }}" class="submenu-link px-0">Game Order History</a>
+        </li>
+        <li class="submenu-item {{ Route::is('game-rent-history') || Route::is('game-rent-detail') ? 'active' : '' }}">
+            <a href="{{ route('game-rent-history') }}" class="submenu-link px-0">Game Rent History</a>
         </li>
         <li class="submenu-item">
-            <a href="{{ route('game-order-history') }}" class="submenu-link">Game Order History</a>
-        </li>
-        <li class="submenu-item">
-            <a href="{{ route('logout') }}" class="submenu-link logout">Logout</a>
+            <a href="{{ route('logout') }}" class="submenu-link px-0 logout">Logout</a>
         </li>
     </ul>
 </li>
@@ -111,7 +114,7 @@
 <div id="main" class="p-0">
   <div class="text-end p-3 d-block d-xl-none">
     <a href="#" class="burger-btn d-block d-xl-none">
-        <i class="bi bi-justify fs-3"></i>
+      <i class="bi bi-justify fs-3"></i>
     </a>
   </div>
   
@@ -152,12 +155,13 @@
           </li>
           <li class="mb-2 text-muted fw-light small d-flex align-items-center gap-2">
             <i class="bi bi-whatsapp"></i>
-            <span>{{ '+' . $setting->phone }}</span>
+            <span>{{ '+' . $setting->phone_number }}</span>
           </li>
         </ul>
       </div>
     </div>
-    <hr class="mb-0">
+    <hr class="mb-4">
+    <div class="text-center small">Copyright {{ date('Y') }} {{ config('app.name') }}. All Rights Reversed.</div>
   </div>
 </div>
 @endsection

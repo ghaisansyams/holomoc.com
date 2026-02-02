@@ -6,6 +6,7 @@ use App\Models\Service;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Str;
 
 class ServiceController extends Controller
 {
@@ -14,6 +15,9 @@ class ServiceController extends Controller
             $data = Service::where('status', 1)->orderBy('created_at', 'DESC');
             return DataTables::of($data)
                 ->addIndexColumn()
+                ->addColumn('description', function ($row) {
+                    return Str::limit(strip_tags($row->description), 50, '...');
+                })
                 ->addColumn('action', function ($row) {
                     $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px; !important">';
                     $html .= '<button type="button" class="btn btn-primary edit" data-id="' . $row->id . '">Edit</button>';
@@ -22,7 +26,7 @@ class ServiceController extends Controller
 
                     return $html;
                 })
-                ->rawColumns(['action'])
+                ->rawColumns(['description', 'action'])
                 ->make(true);
         }
 
@@ -35,7 +39,7 @@ class ServiceController extends Controller
         try {
             $request->validate([
                 'title' => 'required',
-                'description' => 'required',
+                'description' => 'required|string|max:255',
             ]);
 
             $data = [
@@ -73,7 +77,7 @@ class ServiceController extends Controller
 
             $request->validate([
                 'title' => 'required',
-                'description' => 'required',
+                'description' => 'required|string|max:255',
             ]);
 
             $data = [

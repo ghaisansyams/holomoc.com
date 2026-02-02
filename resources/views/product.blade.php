@@ -10,9 +10,9 @@
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item" id="section-name">{{ $section->name }}</li>
-                        <li class="breadcrumb-item" id="section-name">{{ $category->name }}</li>
-                        <li class="breadcrumb-item"></li>
+                      <li class="breadcrumb-item"></li>
+                        <li class="breadcrumb-item">{{ $section->slug }}</li>
+                        <li class="breadcrumb-item">{{ $category->slug }}</li>
                     </ol>
                 </nav>
             </div>
@@ -93,15 +93,15 @@ $(document).ready(function() {
                 
                 const productUrl = `{{ url("/") }}/${product.category.section.slug}/${product.category.slug}/${product.slug}`;
                 
-                const summary = product.product_summary 
-                    ? (product.product_summary.length > 70 
-                        ? product.product_summary.substring(0, 70) + '...' 
-                        : product.product_summary)
+                const summary = product.summary 
+                    ? (product.summary.length > 70 
+                        ? product.summary.substring(0, 70) + '...' 
+                        : product.summary)
                     : '';
 
                 html += `
                     <div class="col-xl-3 col-md-4 col-sm-12 d-flex">
-                        <div class="card mb-0" title="${product.product_summary || ''}">
+                        <div class="card mb-0" title="${product.summary || ''}">
                             <div class="card-content d-flex flex-column h-100">
                                 <div class="image-1x1">
                                     <img src="${imageUrl}" 

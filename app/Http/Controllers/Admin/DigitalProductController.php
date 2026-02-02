@@ -27,15 +27,16 @@ class DigitalProductController extends Controller
                                 alt="' . $row->name . '" 
                                 width="100" 
                                 height="70"
-                                style="object-fit: cover; border-radius: 4px;">';
+                                style="object-fit: cover;">';
                     }
 
-                    return '<div style="width: 100px; height: 70px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
-                                <i class="fas fa-image text-muted"></i>
-                            </div>';
+                    return '-';
                 })
                 ->addColumn('format', function ($row) {
                     return $row->format ? '<span class="badge bg-info">' . $row->format->extension . '</span>' : '-';
+                })
+                ->addColumn('summary', function ($row) {
+                    return Str::limit(strip_tags($row->summary), 50, '...');
                 })
                 ->addColumn('price', function ($row) {
                     return '<span class="badge bg-success">Rp ' . number_format($row->price, 0, ',', '.') . '</span>';
@@ -48,7 +49,7 @@ class DigitalProductController extends Controller
 
                     return $html;
                 })
-                ->rawColumns(['thumbnail', 'format', 'price', 'action'])
+                ->rawColumns(['thumbnail', 'format', 'summary', 'price', 'action'])
                 ->make(true);
         }
 
