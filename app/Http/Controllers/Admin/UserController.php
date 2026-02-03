@@ -4,15 +4,16 @@ namespace App\Http\Controllers\Admin;
 
 use Carbon\Carbon;
 use App\Models\User;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use App\Http\Controllers\Controller;
-use Yajra\DataTables\Facades\DataTables;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Mail;
+use Intervention\Image\ImageManager;
 use App\Mail\VerificationSuccessMail;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
-use Intervention\Image\ImageManager;
+use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Validator;
 use Intervention\Image\Drivers\Gd\Driver;
 
 class UserController extends Controller
@@ -59,7 +60,13 @@ class UserController extends Controller
         try {
             $validator = Validator::make($request->all(), [
                 'name' => 'required|string|max:255',
-                'email' => 'required|email|unique:users,email',
+                'email' => [
+                    'required',
+                    'email',
+                    Rule::unique('users', 'email')->where(function ($query) {
+                        return $query->where('status', 1);
+                    }),
+                ],
                 'phone_number' => 'required|string|min:10|max:15',
                 'profile_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
                 'password' => [
@@ -123,7 +130,13 @@ class UserController extends Controller
 
             $validator = Validator::make($request->all(), [
                 'name' => 'required|string|max:255',
-                'email' => 'required|email|unique:users,email,' . $id,
+                'email' => [
+                    'required',
+                    'email',
+                    Rule::unique('users', 'email')
+                        ->where(fn ($q) => $q->where('status', 1))
+                        ->ignore($id),
+                ],
                 'phone_number' => 'required|string|min:10|max:15',
                 'profile_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
                 'password' => [

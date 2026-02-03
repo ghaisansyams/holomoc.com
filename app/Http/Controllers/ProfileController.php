@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\ImageManager;
 use Illuminate\Support\Facades\Storage;
@@ -26,7 +27,13 @@ class ProfileController extends Controller
 
             $validator = Validator::make($request->all(), [
                 'name' => 'required|string|max:255',
-                'email' => 'required|email|unique:users,email,' . $user->id,
+                'email' => [
+                    'required',
+                    'email',
+                    Rule::unique('users', 'email')
+                        ->where(fn ($q) => $q->where('status', 1))
+                        ->ignore($user->id),
+                ],
                 'phone_number' => 'required|string|min:10|max:15',
                 'profile_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
                 'new_password' => [

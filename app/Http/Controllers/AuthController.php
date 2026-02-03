@@ -8,8 +8,10 @@ use App\Mail\RegisterMail;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Mail\ResetPasswordMail;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\VerificationSuccessMail;
 
@@ -25,7 +27,12 @@ class AuthController extends Controller
         try {
             $request->validate([
                 'name' => 'required|string|max:255',
-                'email' => 'required|email|unique:users,email',
+                'email' => [
+                    'required',
+                    'email',
+                    Rule::unique('users', 'email')
+                        ->where(fn ($q) => $q->where('status', 1)),
+                ],
                 'phone_number' => 'required|string|min:10|max:15',
                 'password' => [
                     'required',
@@ -99,7 +106,7 @@ class AuthController extends Controller
     {
         try {
             $request->validate([
-                'email' => 'required|email|exists:users,email',
+                'email' => 'required|email',
                 'password' => [
                     'required',
                     'min:8',
@@ -109,34 +116,27 @@ class AuthController extends Controller
                 'password.regex' => 'Password must contain at least 1 uppercase letter, 1 number, and 1 symbol.',
             ]);
 
-            if (!Auth::guard('web')->attempt($request->only('email', 'password'))) {
-                return redirect()->route('login')
-                    ->with('error', 'Invalid email or password.');
+            $user = User::where('email', $request->email)
+                ->where('status', 1)
+                ->first();
+
+            if (!$user) {
+                return back()->with('error', 'Invalid email or password.');
             }
 
-            $user = Auth::user();
+            if (!Hash::check($request->password, $user->password)) {
+                return back()->with('error', 'Invalid email or password.');
+            }
 
             if (!$user->email_verified_at) {
-                Auth::logout();
-
-                return redirect()->route('login')
-                    ->with('error', 'Please verify your email before logging in.');
-            }
-
-            if ($user->status != 1) {
-                Auth::logout();
-
-                return redirect()->route('login')
-                    ->with('error', 'Your account is currently inactive.');
+                return back()->with('error', 'Please verify your email before logging in.');
             }
 
             if ($user->role != 1) {
-                Auth::logout();
-
-                return redirect()->route('login')
-                    ->with('error', 'Access denied.');
+                return back()->with('error', 'Access denied.');
             }
 
+            Auth::login($user);
             $request->session()->regenerate();
 
             return redirect()->route('index')
