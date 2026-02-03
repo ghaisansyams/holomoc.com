@@ -555,7 +555,7 @@
                 <div class="sidebar-header position-relative">
                     <div class="d-flex justify-content-between align-items-center">
                         <div class="logo">
-                            <a href=""><img src="{{ asset('holomoc.png') }}" alt="" srcset=""></a>
+                            <a href="{{ route('index') }}"><img src="{{ asset('holomoc.png') }}" alt="" srcset=""></a>
                         </div>
                         <div>
                             <a href="#" class="burger-btn d-block">

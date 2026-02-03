@@ -22,8 +22,9 @@
             @endif
             <a
                 href="{{ route('section', $section->slug) }}"
-                class="section-title"
+                class="section-title text-uppercase"
                 data-url="{{ route('section', $section->slug) }}"
+                style="font-size: 1rem !important;"
             >
                 {{ $section->name }}
             </a>
@@ -35,7 +36,7 @@
                     <a href="{{ route('product', [
                         'section' => $section->slug,
                         'category' => $category->slug
-                    ]) }}" class="submenu-link px-3">
+                    ]) }}" class="submenu-link px-3" style="font-size: 1rem !important;">
                         {{ $category->name }}
                     </a>
                 </li>
@@ -130,7 +131,7 @@
   
   @yield('content')
 
-  <div class="container-fluid p-3 p-md-4 p-lg-5" style="background-color:#1C1C36;">
+  <div style="padding: 30px !important;" class="container-fluid" style="background-color:#1C1C36;">
     <div class="row g-3 justify-content-between text-light">
 
       <div class="col-12 col-md-5">

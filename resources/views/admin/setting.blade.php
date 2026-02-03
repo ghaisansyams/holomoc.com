@@ -107,7 +107,7 @@
           </div>
           <div class="form-group">
             <label>Account Name *</label>
-            <input type="text" class="form-control number" name="account_name">
+            <input type="text" class="form-control" name="account_name">
           </div>
           <div class="form-group">
             <label>Account Number *</label>

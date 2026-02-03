@@ -31,7 +31,7 @@
     </div>
 </div>
 <div class="p-3">
-  <div id="more" class="col-md-10 mx-auto">
+  <div id="more" class="col-md-10 mx-auto px-3">
       <div class="row g-3">
           @foreach ($widgets as $widget)
           <div class="col-6 col-md-3">
@@ -48,23 +48,23 @@
       </div>
   </div>
   <div class="col-md-10 mx-auto">
-      <div class="text-muted fw-light small" style="margin-bottom: 50px;">{!! nl2br($setting->description) !!}</div>
-      <div style="margin-bottom: 70px;">
+      <div class="text-muted fw-light small px-3" style="margin-bottom: 50px;">{!! nl2br($setting->description) !!}</div>
+      <div class="px-3" style="margin-bottom: 70px;">
           <img src="{{ $setting->description_image ? Storage::url($setting->description_image) : asset('about.png') }}" class="w-100 img-fluid" alt="">
       </div>
-      <div class="mb-4 mb-md-5 fs-4">PRODUCT</div>
+      <div class="mb-4 mb-md-5 fs-4 px-3">Products</div>
       <div class="row g-3" style="margin-bottom: 70px;">
           @foreach ($products as $product)
               <div class="col-12 col-md-6 d-flex">
                   <div class="card rounded-3 h-100 mb-0 w-100">
-                      <div class="image-1x1 rounded-top-3" style="height:300px; overflow:hidden;">
-                          @if($product->images->isNotEmpty())
-                              <img src="{{ Storage::url($product->images->first()->image) }}" class="" style="width:100%; height:100%; object-fit:cover;">
-                          @else
-                              <img src="{{ asset('bg.png') }}" class="" style="width:100%; height:100%; object-fit:cover;">
-                          @endif
-                      </div>
-                      <div class="card-body">
+                    <div class="card-body p-3">
+                          <div class="image-1x1 rounded mb-3" style="height:300px; overflow:hidden;">
+                              @if($product->images->isNotEmpty())
+                                  <img src="{{ Storage::url($product->images->first()->image) }}" class="" style="width:100%; height:100%; object-fit:cover;">
+                              @else
+                                  <img src="{{ asset('bg.png') }}" class="" style="width:100%; height:100%; object-fit:cover;">
+                              @endif
+                          </div>
                           <div class="fs-5 fw-bold text-success mb-2">{{ $product->name }}</div>
                           <div class="text-muted fw-light mb-4 small">{{ \Illuminate\Support\Str::limit($product->summary, 100, '...') }}</div>
                           <div class="text-end">
@@ -80,12 +80,12 @@
           @endforeach
       </div>
 
-      <div class="mb-4 mb-md-5 fs-4">SERVICES</div>
+      <div class="mb-4 mb-md-5 fs-4 px-3">Services</div>
       <div class="row g-3" style="margin-bottom: 70px;">
           @foreach ($services as $service)
               <div class="col-12 col-md-3 d-flex">
                   <div class="card rounded-3 h-100 mb-0">
-                      <div class="card-body">
+                      <div class="card-body p-3">
                           <div class="fw-bold text-success mb-3">{{ $service->title }}</div>
                           <div class="text-muted fw-light small">{{ $service->description }}</div>
                       </div>
@@ -94,7 +94,7 @@
           @endforeach
       </div>
 
-      <div class="mb-4 mb-md-5 fs-4 text-center">PARTNERSHIP</div>
+      <div class="mb-4 mb-md-5 fs-4 text-center">Partnerships</div>
       <div class="partnership-slider" style="margin-bottom: 50px;">
           @foreach ($partnerships as $partnership)
               <div>
