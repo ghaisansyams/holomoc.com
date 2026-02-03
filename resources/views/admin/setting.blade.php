@@ -250,7 +250,7 @@
           $('#editForm [name="subtitle"]').val(data.subtitle);
           $('#editForm [name="description"]').val(data.description);
           $('#editForm [name="description_summary"]').val(data.description_summary);
-          $('#editForm [name="back"]').val(data.back);
+          $('#editForm [name="bank"]').val(data.bank);
           $('#editForm [name="account_name"]').val(data.account_name);
           $('#editForm [name="account_number"]').val(data.account_number);
 

@@ -180,7 +180,11 @@
 
         @media (max-width: 1199px) {
             #sidebar .sidebar-wrapper {
-                width: 260px;
+                width: 100%;
+            }
+            
+            html[data-bs-theme=dark] #sidebar .sidebar-wrapper {
+                left: -100%;
             }
         }
 
