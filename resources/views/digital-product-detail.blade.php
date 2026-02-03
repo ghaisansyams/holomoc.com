@@ -60,7 +60,7 @@
                                     @auth
                                         @if ($hasPurchased)
                                             <a href="{{ $digitalProduct->download_url }}"
-                                              class="btn btn-success rounded-pill px-4" target="_blank">
+                                              class="btn btn-primary rounded-pill px-4" target="_blank">
                                                 Download
                                             </a>
                                         @else
