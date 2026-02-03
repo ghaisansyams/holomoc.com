@@ -22,7 +22,7 @@
             @endif
             <a
                 href="{{ route('section', $section->slug) }}"
-                class="section-title text-uppercase"
+                class="section-title"
                 data-url="{{ route('section', $section->slug) }}"
                 style="font-size: 1rem !important;"
             >

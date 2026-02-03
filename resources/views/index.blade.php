@@ -49,7 +49,7 @@
   </div>
   <div class="col-md-10 mx-auto">
       <div class="text-muted fw-light small px-3" style="margin-bottom: 50px;">{!! nl2br($setting->description) !!}</div>
-      <div class="px-3" style="margin-bottom: 70px;">
+      <div class="px-3 rounded" style="margin-bottom: 70px;">
           <img src="{{ $setting->description_image ? Storage::url($setting->description_image) : asset('about.png') }}" class="w-100 img-fluid" alt="">
       </div>
       <div class="mb-4 mb-md-5 fs-4 px-3">Products</div>
