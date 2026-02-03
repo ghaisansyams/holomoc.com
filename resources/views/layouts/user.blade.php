@@ -2,7 +2,7 @@
 @section('sidebar')
 <li class="sidebar-item {{ Route::is('index') ? 'active' : '' }}">
     <a href="{{ route('index') }}" class="sidebar-link" title="Home">
-        <i class="bi bi-grid-fill"></i>
+        <i class="bi bi-house"></i>
         <span>Home</span>
     </a>
 </li>
@@ -46,19 +46,19 @@
 @endforeach
 <li class="sidebar-item {{ Route::is('digital-products') || Route::is('digital-product-detail') || Route::is('digital-product-checkout') ? 'active' : '' }}">
     <a href="{{ route('digital-products') }}" class="sidebar-link" title="Digital Products">
-        <i class="bi bi-grid-fill"></i>
+        <i class="bi bi-box"></i>
         <span>Digital Products</span>
     </a>
 </li>
 <li class="sidebar-item {{ Route::is('games') || Route::is('game-detail') || Route::is('game-checkout') ? 'active' : '' }}">
     <a href="{{ route('games') }}" class="sidebar-link" title="Games">
-        <i class="bi bi-grid-fill"></i>
+        <i class="bi bi-controller"></i>
         <span>Games</span>
     </a>
 </li>
 <li class="sidebar-item {{ Route::is('inquiry') ? 'active' : '' }}">
     <a href="{{ route('inquiry') }}" class="sidebar-link" title="Get In Touch">
-        <i class="bi bi-grid-fill"></i>
+        <i class="bi bi-envelope"></i>
         <span>Get In Touch</span>
     </a>
 </li>
@@ -86,19 +86,19 @@
       </a>
       <ul class="submenu">
           <li class="submenu-item {{ Route::is('profile') ? 'active' : '' }}">
-              <a href="{{ route('profile') }}" class="submenu-link px-0">Profile</a>
+              <a href="{{ route('profile') }}" class="submenu-link px-3">Profile</a>
           </li>
           <li class="submenu-item {{ Route::is('digital-product-order-history') || Route::is('digital-product-order-detail') ? 'active' : '' }}">
-              <a href="{{ route('digital-product-order-history') }}" class="submenu-link px-0">Digital Product Order History</a>
+              <a href="{{ route('digital-product-order-history') }}" class="submenu-link px-3">Digital Product Order History</a>
           </li>
           <li class="submenu-item {{ Route::is('game-order-history') || Route::is('game-order-detail') ? 'active' : '' }}">
-              <a href="{{ route('game-order-history') }}" class="submenu-link px-0">Game Order History</a>
+              <a href="{{ route('game-order-history') }}" class="submenu-link px-3">Game Order History</a>
           </li>
           <li class="submenu-item {{ Route::is('game-rent-history') || Route::is('game-rent-detail') ? 'active' : '' }}">
-              <a href="{{ route('game-rent-history') }}" class="submenu-link px-0">Game Rent History</a>
+              <a href="{{ route('game-rent-history') }}" class="submenu-link px-3">Game Rent History</a>
           </li>
           <li class="submenu-item">
-              <a href="{{ route('logout') }}" class="submenu-link px-0 logout">Logout</a>
+              <a href="{{ route('logout') }}" class="submenu-link px-3 logout">Logout</a>
           </li>
       </ul>
   </li>
