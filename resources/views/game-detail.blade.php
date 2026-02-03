@@ -65,7 +65,7 @@
                                           @endif
                                           <a href="{{ route('game-rent', [
                                               'game' => $game->slug
-                                          ]) }}" class="btn btn-success rounded-pill px-4">
+                                          ]) }}" class="btn btn-warning rounded-pill px-4">
                                               Rent
                                           </a>
                                       @else
@@ -74,7 +74,7 @@
                                               Get
                                           </a>
                                           <a href="{{ route('login') }}"
-                                            class="btn btn-success rounded-pill px-4">
+                                            class="btn btn-warning rounded-pill px-4">
                                               Rent
                                           </a>
                                       @endauth
