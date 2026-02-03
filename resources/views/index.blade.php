@@ -80,7 +80,7 @@
           @endforeach
       </div>
 
-      <div class="mb-4 mb-md-5 fs-4 px-3">Services</div>
+      <div class="mb-4 mb-md-5 fs-4 px-3">What We Do?</div>
       <div class="row g-3" style="margin-bottom: 70px;">
           @foreach ($services as $service)
               <div class="col-12 col-md-3 d-flex">

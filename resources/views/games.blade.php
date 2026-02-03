@@ -24,7 +24,7 @@
             </div>
         </div>
 
-        <div class="row mb-5" id="games-container">
+        <div class="row g-3 mb-5" id="games-container">
         </div>
 
         <div class="row">
