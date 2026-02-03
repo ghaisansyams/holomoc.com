@@ -64,14 +64,7 @@
 </li>
 
 @auth
-  @if(auth()->user()->role == 0)
-  <li class="sidebar-item">
-      <a href="{{ route('admin.logout') }}" class="sidebar-link logout" title="Logout">
-          <i class="bi bi-box-arrow-right"></i>
-          <span>Logout</span>
-      </a>
-  </li>
-  @else
+  @if(auth()->user()->role == 1)
   <li class="sidebar-item has-sub {{ Route::is('profile') || Route::is('digital-product-order-history') || Route::is('digital-product-order-detail') || Route::is('game-order-history') || Route::is('game-order-detail') || Route::is('game-rent-history') || Route::is('game-rent-detail') ? 'active' : '' }}">
       <a href="" class="sidebar-link" title="Profile">
           @if(auth()->user()->profile_image)
