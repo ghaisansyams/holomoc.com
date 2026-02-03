@@ -2,7 +2,7 @@
 @section('sidebar')
 <li class="sidebar-item {{ Route::is('index') ? 'active' : '' }}">
     <a href="{{ route('index') }}" class="sidebar-link" title="Home">
-        <i class="bi bi-house"></i>
+        <i class="bi bi-house text-white"></i>
         <span>Home</span>
     </a>
 </li>
@@ -46,19 +46,19 @@
 @endforeach
 <li class="sidebar-item {{ Route::is('digital-products') || Route::is('digital-product-detail') || Route::is('digital-product-checkout') ? 'active' : '' }}">
     <a href="{{ route('digital-products') }}" class="sidebar-link" title="Digital Products">
-        <i class="bi bi-box"></i>
+        <i class="bi bi-box text-white"></i>
         <span>Digital Products</span>
     </a>
 </li>
 <li class="sidebar-item {{ Route::is('games') || Route::is('game-detail') || Route::is('game-checkout') ? 'active' : '' }}">
     <a href="{{ route('games') }}" class="sidebar-link" title="Games">
-        <i class="bi bi-controller"></i>
+        <i class="bi bi-controller text-white"></i>
         <span>Games</span>
     </a>
 </li>
 <li class="sidebar-item {{ Route::is('inquiry') ? 'active' : '' }}">
     <a href="{{ route('inquiry') }}" class="sidebar-link" title="Get In Touch">
-        <i class="bi bi-envelope"></i>
+        <i class="bi bi-envelope text-white"></i>
         <span>Get In Touch</span>
     </a>
 </li>
@@ -73,7 +73,7 @@
                   class="rounded-circle" 
                   style="width: 24px; height: 24px; object-fit: cover;">
           @else
-              <i class="bi bi-person-circle"></i>
+              <i class="bi bi-person-circle text-white"></i>
           @endif
           <span>{{ auth()->user()->name }}</span>
       </a>
@@ -100,7 +100,7 @@
 @guest
 <li class="sidebar-item">
     <a href="{{ route('login') }}" class="sidebar-link" title="Login">
-        <i class="bi bi-box-arrow-in-right"></i>
+        <i class="bi bi-box-arrow-in-right text-white"></i>
         <span>Login</span>
     </a>
 </li>
@@ -109,7 +109,7 @@
 @section('button')
 <a href="{{ route('inquiry') }}" class="floating-action-btn">
   <div class="icon-box">
-    <i class="bi bi-envelope-fill"></i>
+    <i class="bi bi-envelope-fill text-white"></i>
   </div>
   <div class="text">GET IN TOUCH</div>
 </a>
@@ -118,7 +118,7 @@
 <div id="main" class="p-0">
   <div class="text-end p-3 d-block d-xl-none">
     <a href="#" class="burger-btn d-block d-xl-none">
-      <i class="bi bi-justify fs-3"></i>
+      <i class="bi bi-justify fs-3 text-white"></i>
     </a>
   </div>
   
@@ -150,15 +150,15 @@
         <h6 class="mb-3">Contact</h6>
         <ul class="list-unstyled">
           <li class="mb-2 text-muted fw-light small d-flex align-items-start gap-2">
-            <i class="bi bi-geo-alt-fill mt-1"></i>
+            <i class="bi bi-geo-alt-fill mt-1 text-white"></i>
             <span>{{ $setting->address }}</span>
           </li>
           <li class="mb-2 text-muted fw-light small d-flex align-items-center gap-2">
-            <i class="bi bi-envelope-fill"></i>
+            <i class="bi bi-envelope-fill text-white"></i>
             <span>{{ $setting->email }}</span>
           </li>
           <li class="mb-2 text-muted fw-light small d-flex align-items-center gap-2">
-            <i class="bi bi-whatsapp"></i>
+            <i class="bi bi-whatsapp text-white"></i>
             <span>{{ '+' . $setting->phone_number }}</span>
           </li>
         </ul>
