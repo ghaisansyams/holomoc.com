@@ -1,5 +1,5 @@
 @extends('layouts.user')
-@section('title', 'Home')
+@section('title', 'Immersive Media Intergrator')
 @section('content')
 <div 
     class="text-center mb-5 d-flex align-items-center"

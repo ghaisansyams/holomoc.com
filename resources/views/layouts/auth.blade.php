@@ -2,36 +2,75 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script>
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('theme', 'dark');
+  </script>
+
+  <!-- Basic -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="theme-color" content="#1e1e2d">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
   <title>@yield('title') | {{ config('app.name') }}</title>
 
-  <meta name="description" content="{{ Str::limit($setting->subtitle, 155) }}">
-  <meta name="robots" content="noindex, nofollow">
+  <!-- SEO -->
+  <meta name="description" content="{{ Str::limit($setting->description_summary, 155) }}">
+  <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="{{ url()->current() }}">
 
+  <!-- ========================= -->
+  <!-- OPEN GRAPH -->
+  <!-- ========================= -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="@yield('title') | {{ config('app.name') }}">
-  <meta property="og:description" content="{{ Str::limit($setting->subtitle, 155) }}">
-  <meta property="og:image" content="{{ asset('bg.png') }}">
+  <meta property="og:description" content="{{ Str::limit($setting->description_summary, 155) }}">
+  <meta property="og:image" content="{{ asset('img/holomoc-og.png') }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:url" content="{{ url()->current() }}">
   <meta property="og:site_name" content="{{ config('app.name') }}">
 
+  <!-- ========================= -->
+  <!-- TWITTER -->
+  <!-- ========================= -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="@yield('title') | {{ config('app.name') }}">
-  <meta name="twitter:description" content="{{ Str::limit($setting->subtitle, 155) }}">
-  <meta name="twitter:image" content="{{ asset('bg.png') }}">
+  <meta name="twitter:description" content="{{ Str::limit($setting->description_summary, 155) }}">
+  <meta name="twitter:image" content="{{ asset('img/holomoc-og.png') }}">
 
-  <link rel="shortcut icon" href="{{ asset('h.ico') }}" type="image/x-icon">
+  <!-- ========================= -->
+  <!-- FAVICON & ICON -->
+  <!-- ========================= -->
 
+  <!-- Browser TAB (TRANSPARENT) -->
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('img/favicon-16x16.png') }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('img/favicon-32x32.png') }}">
+
+  <!-- Google Search (SOLID / HITAM) -->
+  <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('img/favicon-48x48.png') }}">
+
+  <!-- Fallback -->
+  <link rel="icon" href="{{ asset('img/favicon.ico') }}" type="image/x-icon">
+
+  <!-- Apple iOS -->
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('img/apple-touch-icon.png') }}">
+
+  <!-- ========================= -->
+  <!-- STYLES -->
+  <!-- ========================= -->
   <link rel="stylesheet" crossorigin href="{{ asset('vendor/mazer/dist/assets/compiled/css/app.css') }}">
   <link rel="stylesheet" crossorigin href="{{ asset('vendor/mazer/dist/assets/compiled/css/app-dark.css') }}">
   <link rel="stylesheet" crossorigin href="{{ asset('vendor/mazer/dist/assets/compiled/css/auth.css') }}">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
   @stack('style')
   <style>
     * {

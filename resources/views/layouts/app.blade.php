@@ -2,17 +2,66 @@
 <html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
+
+    <!-- Force dark theme -->
     <script>
         document.documentElement.setAttribute('data-theme', 'dark');
         localStorage.setItem('theme', 'dark');
     </script>
+
+    <!-- Basic -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#1e1e2d">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
     <script src="assets/static/js/initTheme.js"></script>
+
     <title>@yield('title') | {{ config('app.name') }}</title>
-    <link rel="shortcut icon" href="{{ asset('h.ico') }}" type="image/x-icon">
+    <meta name="description" content="{{ Str::limit($setting->description_summary, 155) }}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ url()->current() }}">
+
+    <!-- ========================= -->
+    <!-- OPEN GRAPH -->
+    <!-- ========================= -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="@yield('title') | {{ config('app.name') }}">
+    <meta property="og:description" content="{{ Str::limit($setting->description_summary, 155) }}">
+    <meta property="og:image" content="{{ asset('img/holomoc-og.png') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:site_name" content="{{ config('app.name') }}">
+
+    <!-- ========================= -->
+    <!-- TWITTER -->
+    <!-- ========================= -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title') | {{ config('app.name') }}">
+    <meta name="twitter:description" content="{{ Str::limit($setting->description_summary, 155) }}">
+    <meta name="twitter:image" content="{{ asset('img/holomoc-og.png') }}">
+
+    <!-- ========================= -->
+    <!-- FAVICON & ICON -->
+    <!-- ========================= -->
+
+    <!-- Browser TAB (TRANSPARENT) -->
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('img/favicon-16x16.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('img/favicon-32x32.png') }}">
+
+    <!-- Google Search (SOLID / HITAM) -->
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('img/favicon-48x48.png') }}">
+
+    <!-- Fallback -->
+    <link rel="icon" href="{{ asset('img/favicon.ico') }}" type="image/x-icon">
+
+    <!-- Apple iOS -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('img/apple-touch-icon.png') }}">
+
+    <!-- ========================= -->
+    <!-- STYLES -->
+    <!-- ========================= -->
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/compiled/css/table-datatable-jquery.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/extensions/sweetalert2/sweetalert2.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/compiled/css/app.css') }}">
@@ -24,9 +73,12 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css">
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
     @stack('style')
     <style>
         * {
