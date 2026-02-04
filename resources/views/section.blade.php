@@ -25,7 +25,7 @@
             </div>
         </div>
 
-        <div class="row mb-5" id="sections-container"></div>
+        <div class="row g-3 mb-5" id="sections-container"></div>
 
         <div class="row">
             <div class="col-12">
