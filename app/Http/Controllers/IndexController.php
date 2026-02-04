@@ -88,7 +88,7 @@ class IndexController extends Controller
                 ->where('category_id', $category->id)
                 ->with(['images', 'category.section'])
                 ->orderBy('created_at', 'DESC')
-                ->paginate(12);
+                ->paginate(16);
 
             return response()->json([
                 'products' => $products->items(),

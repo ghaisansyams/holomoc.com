@@ -19,7 +19,7 @@ class GameController extends Controller
             $games = Game::where('status', 1)
                 ->with(['images'])
                 ->orderBy('created_at', 'DESC')
-                ->paginate(12);
+                ->paginate(16);
 
             return response()->json([
                 'games' => $games->items(),

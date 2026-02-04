@@ -18,7 +18,7 @@ class DigitalProductController extends Controller
             $digitalProducts = DigitalProduct::where('status', 1)
                 ->with(['images'])
                 ->orderBy('created_at', 'DESC')
-                ->paginate(2);
+                ->paginate(16);
 
             return response()->json([
                 'digitalProducts' => $digitalProducts->items(),
