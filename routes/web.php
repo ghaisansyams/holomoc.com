@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['guest', 'disableBack', 'disableRedirect'])->group(function () {
+    Route::get('/google/redirect', ['App\Http\Controllers\AuthController', 'redirectToGoogle'])->name('google.redirect');
+    Route::get('/google/callback', ['App\Http\Controllers\AuthController', 'handleGoogleCallback'])->name('google.callback');
     Route::get('login', ['App\Http\Controllers\AuthController', 'login'])->name('login');
     Route::post('login', ['App\Http\Controllers\AuthController', 'postLogin'])->name('post-login');
     Route::get('register', ['App\Http\Controllers\AuthController', 'register'])->name('register');
@@ -69,6 +71,7 @@ Route::middleware(['auth', 'disableBack', 'user'])->group(function () {
     Route::get('/history/game-rent/{orderNumber}', ['App\Http\Controllers\GameController', 'gameRentDetail'])->name('game-rent-detail')->where('orderNumber', 'G-[0-9]+-[A-Z0-9]+');;
     Route::delete('/history/game-rent/{id}', ['App\Http\Controllers\GameController', 'gameRentDestroy'])->name('game-rent-destroy');
 });
+
 Route::get('/digital-products', ['App\Http\Controllers\DigitalProductController', 'digitalProducts'])->name('digital-products');
 Route::get('/digital-product/{slug}', ['App\Http\Controllers\DigitalProductController', 'digitalProductDetail'])->name('digital-product-detail');
 

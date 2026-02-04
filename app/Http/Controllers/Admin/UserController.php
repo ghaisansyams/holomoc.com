@@ -8,6 +8,7 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Intervention\Image\ImageManager;
 use App\Mail\VerificationSuccessMail;
@@ -91,7 +92,7 @@ class UserController extends Controller
                 'email' => $request['email'],
                 'phone_number' => $request['phone_number'],
                 'email_verified_at' => Carbon::now(),
-                'password' => bcrypt($request['password']),
+                'password' => Hash::make($request->password),
                 'role' => 1,
             ];
 
@@ -163,7 +164,7 @@ class UserController extends Controller
             ];
 
             if ($request->filled('password')) {
-                $data['password'] = bcrypt($request['password']);
+                $data['password'] = Hash::make($request->password);
             }
 
             if ($request->hasFile('profile_image')) {

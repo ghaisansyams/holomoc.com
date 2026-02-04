@@ -7,6 +7,7 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Intervention\Image\ImageManager;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
@@ -77,7 +78,7 @@ class ProfileController extends Controller
             ];
 
             if ($request->filled('new_password')) {
-                $data['password'] = bcrypt($request->new_password);
+                $data['password'] = Hash::make($request->new_password);
             }
 
             if ($request->hasFile('profile_image')) {

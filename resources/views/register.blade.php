@@ -55,6 +55,11 @@
   </div>
 
   <button type="submit" class="btn btn-primary btn-block fs-5">Sign Up</button>
+  <div class="text-center my-2 small text-muted">OR</div>
+  <a href="{{ route('google.redirect') }}" class="btn btn-light btn-block d-flex align-items-center justify-content-center gap-2">
+    <img src="{{ asset('img/google.svg') }}" alt="Google" height="30">
+    <span class="fs-5">Login with Google</span>
+  </a>
 </form>
 
 <div class="text-center mt-5">

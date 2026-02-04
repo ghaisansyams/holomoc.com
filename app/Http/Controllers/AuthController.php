@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\VerificationSuccessMail;
+use Illuminate\Support\Facades\Storage;
+use Laravel\Socialite\Facades\Socialite;
 
 class AuthController extends Controller
 {
@@ -48,7 +50,7 @@ class AuthController extends Controller
                 'name' => $request['name'],
                 'email' => $request['email'],
                 'phone_number' => $request['phone_number'],
-                'password' => bcrypt($request['password']),
+                'password' => Hash::make($request->password),
                 'email_verification_token' => Str::random(64),
             ]);
 
@@ -95,6 +97,85 @@ class AuthController extends Controller
 
         return redirect()->route('login')
             ->with('success', 'Your email has been verified successfully. Please log in to continue.');
+    }
+
+    public function redirectToGoogle()
+    {
+        return Socialite::driver('google')->redirect();
+    }
+
+
+    public function handleGoogleCallback()
+    {
+        try {
+            $googleUser = Socialite::driver('google')->stateless()->user();
+
+            $user = User::where('email', $googleUser->email)->first();
+
+            $avatarUrl = $googleUser->avatar;
+
+            if ($user) {
+
+                if (!$user->google_id) {
+                    $user->google_id = $googleUser->id;
+                }
+
+                if (!$user->profile_image && $avatarUrl) {
+                    $user->profile_image = $this->storeGoogleAvatar($avatarUrl);
+                }
+
+                $user->save();
+
+            } else {
+
+                $user = User::create([
+                    'google_id' => $googleUser->id,
+                    'name' => $googleUser->name,
+                    'email' => $googleUser->email,
+                    'phone_number' => null,
+                    'profile_image' => $avatarUrl ? $this->storeGoogleAvatar($avatarUrl) : null,
+                    'password' => null,
+                    'status' => 1,
+                    'role' => 1,
+                    'email_verified_at' => now(),
+                    'email_verification_token' => null,
+                ]);
+            }
+
+            if ($user->status != 1) {
+                return redirect()->route('login')->with('error', 'Account inactive.');
+            }
+
+            if ($user->role != 1) {
+                return redirect()->route('login')->with('error', 'Access denied.');
+            }
+
+            Auth::login($user);
+            request()->session()->regenerate();
+
+            return redirect()->route('index')
+                ->with('success', 'Logged in with Google successfully.');
+
+        } catch (\Exception $e) {
+            return redirect()->route('login')
+                ->with('error', 'Google login failed.');
+        }
+    }
+
+    private function storeGoogleAvatar(string $avatarUrl): string
+    {
+        $folder = 'profile-images';
+
+        do {
+            $imageName = Str::random(16) . '.jpg';
+            $imagePath = $folder . '/' . $imageName;
+        } while (User::where('profile_image', $imagePath)->exists());
+
+        $imageContents = file_get_contents($avatarUrl);
+
+        Storage::disk('public')->put($imagePath, $imageContents);
+
+        return $imagePath;
     }
 
     public function login()
@@ -254,7 +335,7 @@ class AuthController extends Controller
             }
 
             $user->update([
-                'password' => bcrypt($request->password),
+                'password' => Hash::make($request->password),
             ]);
 
             DB::table('password_reset_tokens')

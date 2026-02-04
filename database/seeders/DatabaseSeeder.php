@@ -4,12 +4,13 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use App\Models\Format;
+use App\Models\Widget;
 use App\Models\Section;
 use App\Models\Setting;
 use App\Models\Category;
-use App\Models\Widget;
 use Illuminate\Support\Str;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -20,7 +21,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Admin',
                 'email' => 'admin@holomoc.com',
                 'email_verified_at' => '2026-01-31 00:00:00',
-                'password' => bcrypt('Admin123*'),
+                'password' => Hash::make('Admin123*'),
                 'phone_number' => '',
                 'role' => 0,
             ],
@@ -28,7 +29,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Angga Ferdani',
                 'email' => 'angga@ferdani.com',
                 'email_verified_at' => '2026-01-31 00:00:00',
-                'password' => bcrypt('Angga123*'),
+                'password' => Hash::make('Angga123*'),
                 'phone_number' => '081290573256',
                 'role' => 0,
             ],

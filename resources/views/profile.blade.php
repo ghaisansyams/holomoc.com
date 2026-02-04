@@ -52,6 +52,16 @@
                         <hr class="my-3">
                         <div class="row">
                             <div class="col-12 mb-2">
+                                <small class="text-muted">Google Login Integration:</small>
+                                <p class="mb-0">
+                                    @if($user->google_id)
+                                        <span class="badge bg-success">Connected</span>
+                                    @else
+                                        <span class="badge bg-secondary">Not Connected</span>
+                                    @endif
+                                </p>
+                            </div>
+                            <div class="col-12 mb-2">
                                 <small class="text-muted">Email Verification Status:</small>
                                 <p class="mb-0">
                                     @if($user->email_verified_at)
