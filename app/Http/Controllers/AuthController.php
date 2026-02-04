@@ -104,7 +104,6 @@ class AuthController extends Controller
         return Socialite::driver('google')->redirect();
     }
 
-
     public function handleGoogleCallback()
     {
         try {
@@ -158,7 +157,7 @@ class AuthController extends Controller
 
         } catch (\Exception $e) {
             return redirect()->route('login')
-                ->with('error', 'Google login failed.');
+                ->with('error', $e->getMessage());
         }
     }
 
