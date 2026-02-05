@@ -69,15 +69,15 @@
     <meta name="twitter:description" content="@yield('meta_description', Str::limit($setting->description_summary, 155))">
     <meta name="twitter:image" content="https://holomoc.com/img/holomoc-og.png">
 
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('img/favicon-16x16.png') }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('img/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://holomoc.com/img/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://holomoc.com/img/favicon-32x32.png">
 
-    <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('img/favicon-48x48.png') }}">
+    <link rel="icon" type="image/png" sizes="48x48" href="https://holomoc.com/img/favicon-48x48.png">
 
-    <link rel="icon" href="{{ asset('img/favicon.ico') }}" type="image/x-icon">
-    <link rel="shortcut icon" href="{{ asset('img/favicon.ico') }}" type="image/x-icon">
+    <link rel="icon" href="https://holomoc.com/img/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="https://holomoc.com/img/favicon.ico" type="image/x-icon">
 
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('img/apple-touch-icon.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://holomoc.com/img/apple-touch-icon.png">
 
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/compiled/css/table-datatable-jquery.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/extensions/sweetalert2/sweetalert2.min.css') }}">
