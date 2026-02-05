@@ -141,7 +141,7 @@
 @section('main')
 <div id="main" class="p-3 p-md-4 p-lg-5">
   <div class="d-flex justify-content-between py-3 d-block d-xl-none align-items-center">
-    <div><img src="{{ asset('holomoc.png') }}" width="150" alt=""></div>
+    <a href="{{ route('index') }}"><img src="{{ asset('holomoc.png') }}" width="150" alt=""></a>
     <a href="#" class="burger-btn d-block d-xl-none">
       <i class="bi bi-justify fs-3 text-white"></i>
     </a>
