@@ -85,6 +85,26 @@
             font-family: "Inter", sans-serif !important;
         }
 
+        @supports (height: 100dvh) {
+            #sidebar .sidebar-wrapper {
+                height: 100dvh;
+            }
+        }
+
+        #sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        #sidebar .sidebar-wrapper {
+            height: 100%;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
         @media (min-width: 1200px) {
             #sidebar {
                 transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -247,12 +267,21 @@
         }
 
         @media (max-width: 1199px) {
+            #sidebar {
+                pointer-events: none;
+            }
+
             #sidebar .sidebar-wrapper {
+                pointer-events: auto;
                 width: 100%;
             }
-            
+
             html[data-bs-theme=dark] #sidebar .sidebar-wrapper {
                 left: -100%;
+            }
+
+            body.sidebar-open {
+                overflow: hidden;
             }
         }
 
@@ -835,9 +864,10 @@
             function toggleSidebar() {
                 if (window.innerWidth >= 1200) {
                     if (sidebarWrapper) {
-                        const isExpanded = sidebarWrapper.classList.contains('active') && 
-                                        !sidebarWrapper.classList.contains('mini');
-                        
+                        const isExpanded =
+                            sidebarWrapper.classList.contains('active') &&
+                            !sidebarWrapper.classList.contains('mini');
+
                         if (isExpanded) {
                             sidebarWrapper.classList.remove('active');
                             sidebarWrapper.classList.add('mini');
@@ -849,12 +879,13 @@
                                 fixSubmenuHeight();
                             }, 50);
                         }
-                        
+
                         updateToggleButton();
                     }
                 } else {
                     if (sidebarWrapper) {
                         sidebarWrapper.classList.toggle('active');
+                        document.body.classList.toggle('sidebar-open'); // 👈 TAMBAH INI
                     }
                 }
             }
@@ -870,6 +901,8 @@
             window.addEventListener('resize', function() {
                 clearTimeout(resizeTimer);
                 resizeTimer = setTimeout(function() {
+                    document.body.classList.remove('sidebar-open');
+
                     if (window.innerWidth >= 1200) {
                         if (sidebarWrapper && sidebarWrapper.classList.contains('mini')) {
                         } else {
