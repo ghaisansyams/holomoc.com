@@ -2,8 +2,12 @@
 
 namespace App\Providers;
 
+use App\Models\Inquiry;
 use App\Models\Section;
 use App\Models\Setting;
+use App\Models\GameRent;
+use App\Models\GameOrder;
+use App\Models\DigitalProductOrder;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Routing\UrlGenerator;
 use Illuminate\Support\ServiceProvider;
@@ -36,12 +40,21 @@ class AppServiceProvider extends ServiceProvider
             $currentSection  = request()->route('section');
             $currentCategory = request()->route('category');
 
+            $gameOrderCount = GameOrder::where('order_status', 0)->where('status', 1)->count();
+            $gameRentCount = GameRent::where('order_status', 0)->where('status', 1)->count();
+            $digitalProductOrderCount = DigitalProductOrder::where('order_status', 0)->where('status', 1)->count();
+            $inquiryCount = Inquiry::where('verification_status', 0)->where('status', 1)->count();
+
             $view->with([
                 'sections' => $sections,
                 'footerSections' => $footerSections,
                 'setting' => $setting,
                 'currentSection' => $currentSection,
                 'currentCategory' => $currentCategory,
+                'gameOrderCount' => $gameOrderCount,
+                'gameRentCount' => $gameRentCount,
+                'digitalProductOrderCount' => $digitalProductOrderCount,
+                'inquiryCount' => $inquiryCount,
             ]);
         });
     }

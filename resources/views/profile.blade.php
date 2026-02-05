@@ -7,11 +7,11 @@
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>Profile</h3>
             </div>
-            <div class="col-12 col-md-6 order-md-2 order-first">
+            <div class="col-12 col-md-6 order-md-2 order-first d-none d-md-block">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item active"></li>
-                        <li class="breadcrumb-item active">Profile</li>
+                        <li class="breadcrumb-item active">profile</li>
                     </ol>
                 </nav>
             </div>

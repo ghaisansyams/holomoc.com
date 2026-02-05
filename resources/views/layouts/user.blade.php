@@ -2,7 +2,7 @@
 @section('sidebar')
 <li class="sidebar-item {{ Route::is('index') ? 'active' : '' }}">
     <a href="{{ route('index') }}" class="sidebar-link" title="Home">
-        <i class="bi bi-house text-white"></i>
+        <i class="bi bi-house-fill text-white"></i>
         <span>Home</span>
     </a>
 </li>
@@ -46,7 +46,7 @@
 @endforeach
 <li class="sidebar-item {{ Route::is('digital-products') || Route::is('digital-product-detail') || Route::is('digital-product-checkout') ? 'active' : '' }}">
     <a href="{{ route('digital-products') }}" class="sidebar-link" title="Digital Products">
-        <i class="bi bi-box text-white"></i>
+        <i class="bi bi-folder2 text-white"></i>
         <span>Digital Products</span>
     </a>
 </li>
@@ -109,14 +109,15 @@
 @section('button')
 <a href="{{ route('inquiry') }}" class="floating-action-btn">
   <div class="icon-box">
-    <i class="bi bi-envelope-fill text-white"></i>
+    <i class="bi bi-envelope text-white"></i>
   </div>
   <div class="text">GET IN TOUCH</div>
 </a>
 @endsection
 @section('main')
 <div id="main" class="p-0">
-  <div class="text-end p-3 d-block d-xl-none">
+  <div class="d-flex justify-content-between p-3 d-block d-xl-none align-items-center">
+    <div><img src="{{ asset('holomoc.png') }}" width="150" alt=""></div>
     <a href="#" class="burger-btn d-block d-xl-none">
       <i class="bi bi-justify fs-3 text-white"></i>
     </a>
@@ -149,16 +150,16 @@
       <div class="col-12 col-md-3">
         <h6 class="mb-3">Contact</h6>
         <ul class="list-unstyled">
-          <li class="mb-2 text-muted fw-light small d-flex align-items-start gap-2">
-            <i class="bi bi-geo-alt-fill mt-1 text-white"></i>
+          <li class="footer-item">
+            <i class="bi bi-geo-alt-fill"></i>
             <span>{{ $setting->address }}</span>
           </li>
-          <li class="mb-2 text-muted fw-light small d-flex align-items-center gap-2">
-            <i class="bi bi-envelope-fill text-white"></i>
+          <li class="footer-item">
+            <i class="bi bi-envelope"></i>
             <span>{{ $setting->email }}</span>
           </li>
-          <li class="mb-2 text-muted fw-light small d-flex align-items-center gap-2">
-            <i class="bi bi-whatsapp text-white"></i>
+          <li class="footer-item">
+            <i class="bi bi-whatsapp"></i>
             <span>{{ '+' . $setting->phone_number }}</span>
           </li>
         </ul>

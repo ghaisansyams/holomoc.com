@@ -137,11 +137,11 @@
                 padding: 0 1rem;
             }
             
-            #sidebar .sidebar-wrapper.mini .sidebar-link span {
+            #sidebar .sidebar-wrapper.mini .sidebar-link .sidebar-content span {
                 display: none;
             }
-
-            #sidebar .sidebar-wrapper.mini .sidebar-link span {
+            
+            #sidebar .sidebar-wrapper.mini .sidebar-link .badge {
                 display: none;
             }
 
@@ -228,6 +228,22 @@
             #sidebar .sidebar-wrapper.mini .sidebar-item.active .sidebar-link:hover {
                 background: #364a99;
             }
+
+            #sidebar .sidebar-wrapper.mini .sidebar-link span:not(.sidebar-content):not(.badge) {
+                display: none;
+            }
+
+            #sidebar .sidebar-wrapper.mini .sidebar-link > span:not(.sidebar-content):not(.badge) {
+                display: none;
+            }
+
+            #sidebar .sidebar-wrapper.mini .sidebar-content {
+                display: flex !important;
+            }
+
+            #sidebar .sidebar-wrapper.mini .sidebar-content > span {
+                display: none;
+            }
         }
 
         @media (max-width: 1199px) {
@@ -238,6 +254,45 @@
             html[data-bs-theme=dark] #sidebar .sidebar-wrapper {
                 left: -100%;
             }
+        }
+
+        .sidebar-link.has-badge {
+            justify-content: space-between;
+        }
+
+        .sidebar-link .badge {
+            margin-left: auto;
+        }
+
+        .sidebar-link .sidebar-content {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .sidebar-item.active .sidebar-link .badge.bg-danger {
+            background-color: #ffffff !important;
+            color: #435ebe !important;
+        }
+
+        .sidebar-item.active .sidebar-link .badge {
+            background-color: rgba(255, 255, 255, 0.2) !important;
+            color: #ffffff !important;
+        }
+
+        #sidebar .sidebar-wrapper.mini .sidebar-link.has-badge::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 10px;
+            height: 10px;
+            background-color: #dc3545;
+            border-radius: 50%;
+        }
+
+        #sidebar .sidebar-wrapper.mini .sidebar-item.active .sidebar-link.has-badge::after {
+            border-color: #435ebe;
         }
 
         .image-1x1 {
@@ -600,6 +655,26 @@
             left: 0;
             width: 100% !important;
             height: 100% !important;
+        }
+
+        .footer-item {
+          display: flex;
+          gap: 12px;
+          align-items: flex-start;
+
+          font-size: 0.875rem;
+          line-height: 1.6;
+          color: #adb5bd;
+        }
+
+        .footer-item i {
+          font-size: 1rem;
+          line-height: 1;
+        }
+
+        .footer-item i::before {
+          position: relative;
+          top: 2px;
         }
     </style>
 </head>
