@@ -21,37 +21,39 @@
     <link rel="canonical" href="{{ url()->current() }}">
     <meta name="keywords" content="{{ $metaKeywords }}">
 
+    @verbatim
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": "{{ url('/') }}#organization",
-        "name": "{{ config('app.name') }}",
-        "url": "{{ url('/') }}",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "{{ asset('img/logo.png') }}"
-        }
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "{{ url('/') }}#organization",
+      "name": "{{ config('app.name') }}",
+      "url": "{{ url('/') }}",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ asset('img/logo.png') }}"
       }
+    }
     </script>
 
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "{{ url('/') }}#website",
-        "url": "{{ url('/') }}",
-        "name": "{{ config('app.name') }}",
-        "publisher": {
-          "@id": "{{ url('/') }}#organization"
-        },
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "{{ url('/search') }}?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "{{ url('/') }}#website",
+      "url": "{{ url('/') }}",
+      "name": "{{ config('app.name') }}",
+      "publisher": {
+        "@id": "{{ url('/') }}#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "{{ url('/search') }}?q={search_term_string}",
+        "query-input": "required name=search_term_string"
       }
+    }
     </script>
+    @endverbatim
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="@yield('title', config('app.name')) | {{ config('app.name') }}">
