@@ -58,7 +58,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="@yield('title', config('app.name')) | {{ config('app.name') }}">
     <meta property="og:description" content="@yield('meta_description', Str::limit($setting->description_summary, 155))">
-    <meta property="og:image" content="{{ asset('img/holomoc-og.png') }}">
+    <meta property="og:image" content="https://holomoc.com/img/holomoc-og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:url" content="{{ url()->current() }}">
@@ -67,7 +67,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('title', config('app.name')) | {{ config('app.name') }}">
     <meta name="twitter:description" content="@yield('meta_description', Str::limit($setting->description_summary, 155))">
-    <meta name="twitter:image" content="{{ asset('img/holomoc-og.png') }}">
+    <meta name="twitter:image" content="https://holomoc.com/img/holomoc-og.png">
 
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('img/favicon-16x16.png') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('img/favicon-32x32.png') }}">

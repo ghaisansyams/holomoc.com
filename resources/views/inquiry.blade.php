@@ -41,21 +41,19 @@
                           <div id="productInquiry">
                               <h4 class="mb-4">Product:</h4>
                               <div class="table-responsive mb-4">
-                                <table class="table table-bordered border-white mb-0">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center align-middle" style="white-space:nowrap;">
-                                                Picture
-                                            </th>
-                                            <th class="align-middle" style="white-space:nowrap;">
-                                                Name
-                                            </th>
-                                            <th class="align-middle" style="white-space:nowrap; width: 50%;">
-                                                Summary
-                                            </th>
-                                        </tr>
-                                    </thead>
+                                <table class="table table-bordered mb-0">
                                     <tbody>
+                                      <tr>
+                                          <td class="text-center align-middle" style="white-space:nowrap;">
+                                              Picture
+                                          </td>
+                                          <td class="align-middle" style="white-space:nowrap;">
+                                              Name
+                                          </td>
+                                          <td class="align-middle" style="white-space:nowrap; width: 50%;">
+                                              Summary
+                                          </td>
+                                      </tr>
                                         <tr>
                                             <td class="text-center align-middle">
                                                 @if($product->images->count())
