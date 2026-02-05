@@ -17,7 +17,7 @@
 
     <title>@yield('title', 'Immersive Media Intergrator') | {{ config('app.name') }}</title>
     <meta name="description" content="@yield('meta_description', Str::limit($setting->description_summary, 155))">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, noai, noimageai">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta name="keywords" content="{{ $metaKeywords }}">
 
