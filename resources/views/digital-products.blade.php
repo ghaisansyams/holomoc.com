@@ -1,5 +1,6 @@
 @extends('layouts.user')
 @section('title', 'Digital Products')
+@section('meta_description', 'Explore digital products and interactive media solutions including immersive content, real-time visuals, and multimedia systems for experiential projects.')
 @section('content')
 <div class="p-3 p-md-4 p-lg-5">
     <div class="page-title">

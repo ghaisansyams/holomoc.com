@@ -1,5 +1,6 @@
 @extends('layouts.user')
 @section('title', 'Inquiry')
+@section('meta_description', 'Contact Holomoc to discuss immersive media projects, interactive experiences, and integrated technology solutions for events, exhibitions, and smart spaces.')
 @section('content')
 <div class="p-3 p-md-4 p-lg-5">
     <div class="page-title">

@@ -1,5 +1,6 @@
 @extends('layouts.user')
 @section('title', 'Immersive Media Intergrator')
+@section('meta_description', 'Holomoc is an immersive media integrator delivering interactive experiences through visual, audio, games, AR/VR, and spatial design for events and venues.')
 @section('content')
 <div 
     class="text-center mb-5 d-flex align-items-center"

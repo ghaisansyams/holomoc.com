@@ -1,5 +1,6 @@
 @extends('layouts.user')
 @section('title', 'Games')
+@section('meta_description', 'Discover interactive games and gamified experiences designed for large displays, motion sensors, and multi-user environments for events and exhibitions.')
 @section('content')
 <div class="p-3 p-md-4 p-lg-5">
     <div class="page-title">

@@ -1,5 +1,6 @@
 @extends('layouts.auth')
 @section('title', 'Register')
+@section('meta_description', 'Create a Holomoc account to access immersive media services, interactive technology solutions, and project collaboration tools.')
 @section('content')
 <div class="fs-3 fw-bold mb-3">Sign Up.</div>
 <p class="fs-5 text-muted mb-5">Get started by creating your account below.</p>

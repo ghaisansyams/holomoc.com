@@ -1,5 +1,6 @@
 @extends('layouts.auth')
 @section('title', 'Login')
+@section('meta_description', 'Log in to your Holomoc account to manage projects, access services, and monitor immersive media and interactive experience solutions.')
 @section('content')
 <div class="fs-3 fw-bold mb-3">Sign In.</div>
 <p class="fs-5 text-muted mb-5">Please sign in using your email and password to continue to the system.</p>

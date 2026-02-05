@@ -2,11 +2,16 @@
 
 namespace App\Providers;
 
+use App\Models\Game;
 use App\Models\Inquiry;
+use App\Models\Product;
 use App\Models\Section;
+use App\Models\Service;
 use App\Models\Setting;
+use App\Models\Category;
 use App\Models\GameRent;
 use App\Models\GameOrder;
+use App\Models\DigitalProduct;
 use App\Models\DigitalProductOrder;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Routing\UrlGenerator;
@@ -45,6 +50,18 @@ class AppServiceProvider extends ServiceProvider
             $digitalProductOrderCount = DigitalProductOrder::where('order_status', 0)->where('status', 1)->count();
             $inquiryCount = Inquiry::where('verification_status', 0)->where('status', 1)->count();
 
+            $keywords = collect()
+                ->merge(Section::where('status', 1)->pluck('name'))
+                ->merge(Category::where('status', 1)->pluck('name'))
+                ->merge(Product::where('status', 1)->pluck('name'))
+                ->merge(DigitalProduct::where('status', 1)->pluck('name'))
+                ->merge(Game::where('status', 1)->pluck('name'))
+                ->merge(Service::where('status', 1)->pluck('title'))
+                ->filter()
+                ->unique()
+                ->take(30)
+                ->implode(', ');
+
             $view->with([
                 'sections' => $sections,
                 'footerSections' => $footerSections,
@@ -55,6 +72,7 @@ class AppServiceProvider extends ServiceProvider
                 'gameRentCount' => $gameRentCount,
                 'digitalProductOrderCount' => $digitalProductOrderCount,
                 'inquiryCount' => $inquiryCount,
+                'metaKeywords' => $keywords,
             ]);
         });
     }
