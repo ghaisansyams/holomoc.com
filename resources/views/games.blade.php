@@ -101,6 +101,7 @@ $(document).ready(function() {
                     <div class="col-xl-3 col-md-4 col-sm-12 d-flex">
                         <div class="card w-100 mb-0" title="${game.summary || ''}">
                             <div class="card-content d-flex flex-column h-100">
+                              <a href="${gameUrl}" class="">
                                 <div class="image-1x1">
                                     <img src="${imageUrl}" 
                                          alt="${game.name}" 
@@ -110,7 +111,7 @@ $(document).ready(function() {
                                     <div class="card-title text-success mb-3 fw-bold">${game.name}</div>
                                     <div class="text-muted fw-light small">${summary}</div>
                                 </div>
-                                <a href="${gameUrl}" class="stretched-link"></a>
+                              </a>
                             </div>
                         </div>
                     </div>

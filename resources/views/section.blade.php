@@ -103,6 +103,7 @@ $(document).ready(function () {
                     <div class="col-xl-3 col-md-4 col-sm-12 d-flex">
                         <div class="card mb-0 w-100" title="${product.summary || ''}">
                             <div class="card-content d-flex flex-column h-100">
+                              <a href="${productUrl}" class="">
                                 <div class="image-1x1">
                                     <img src="${imageUrl}" alt="${product.name}" class="img card-img-top">
                                 </div>
@@ -110,7 +111,7 @@ $(document).ready(function () {
                                     <div class="card-title text-success mb-3 fw-bold">${product.name}</div>
                                     <div class="text-muted fw-light small">${summary}</div>
                                 </div>
-                                <a href="${productUrl}" class="stretched-link"></a>
+                              </a>
                             </div>
                         </div>
                     </div>
