@@ -3,10 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Game;
+use App\Models\GameImage;
+use App\Models\GameVideo;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\Models\GameImage;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Validator;
@@ -66,6 +67,8 @@ class GameController extends Controller
                 'images' => 'required|array|min:1',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
                 'download_url' => 'required|string',
+                'youtube_urls' => 'nullable|array',
+                'youtube_urls.*' => 'nullable|string|url',
             ]);
 
             if ($validator->fails()) {
@@ -85,6 +88,10 @@ class GameController extends Controller
                 $this->uploadImages($request->file('images'), $game->id);
             }
 
+            if ($request->has('youtube_urls')) {
+                $this->saveYoutubeVideos($request->youtube_urls, $game->id);
+            }
+
             return response()->json(['success' => true]);
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 500);
@@ -92,7 +99,7 @@ class GameController extends Controller
     }
 
     public function show($id) {
-        $game = Game::with('gameImages')->find($id);
+        $game = Game::with(['gameImages', 'gameVideos'])->find($id);
 
         if (!$game) {
             return response()->json(['error' => 'Game not found.'], 404);
@@ -106,6 +113,13 @@ class GameController extends Controller
                 'size' => Storage::exists('public/' . $image->image) 
                     ? Storage::size('public/' . $image->image) 
                     : 0
+            ];
+        });
+
+        $game->videos_data = $game->gameVideos->map(function($video) {
+            return [
+                'id' => $video->id,
+                'url' => $video->youtube_url,
             ];
         });
 
@@ -130,8 +144,12 @@ class GameController extends Controller
                 'images' => 'nullable|array',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
                 'deleted_images' => 'nullable|array',
-                'deleted_images.*' => 'integer|exists:product_images,id',
+                'deleted_images.*' => 'integer|exists:game_images,id',
                 'download_url' => 'required|string',
+                'youtube_urls' => 'nullable|array',
+                'youtube_urls.*' => 'nullable|string|url',
+                'deleted_videos' => 'nullable|array',
+                'deleted_videos.*' => 'integer|exists:game_videos,id',
             ]);
 
             if ($validator->fails()) {
@@ -165,6 +183,14 @@ class GameController extends Controller
 
             if ($request->hasFile('images')) {
                 $this->uploadImages($request->file('images'), $game->id);
+            }
+
+            if ($request->has('deleted_videos') && !empty($request->deleted_videos)) {
+                $this->deleteVideos($request->deleted_videos);
+            }
+
+            if ($request->has('youtube_urls')) {
+                $this->saveYoutubeVideos($request->youtube_urls, $game->id);
             }
 
             return response()->json(['success' => true]);
@@ -231,6 +257,23 @@ class GameController extends Controller
 
             $image->delete();
         }
+    }
+
+    private function saveYoutubeVideos($urls, $gameId)
+    {
+        foreach ($urls as $url) {
+            if (!empty($url)) {
+                GameVideo::create([
+                    'game_id' => $gameId,
+                    'youtube_url' => $url,
+                ]);
+            }
+        }
+    }
+
+    private function deleteVideos($videoIds)
+    {
+        GameVideo::whereIn('id', $videoIds)->delete();
     }
 
     private function generateUniqueSlug($model, $name, $id = null)

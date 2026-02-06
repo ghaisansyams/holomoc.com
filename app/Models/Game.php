@@ -15,6 +15,11 @@ class Game extends Model
         return $this->hasMany(GameImage::class);
     }
 
+    public function gameVideos()
+    {
+        return $this->hasMany(GameVideo::class);
+    }
+
     public function images()
     {
         return $this->hasMany(GameImage::class);

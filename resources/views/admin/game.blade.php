@@ -85,6 +85,20 @@
           </div>
 
           <div class="form-group">
+            <label>YouTube Video URLs (Optional)</label>
+            <div id="createVideoInputs">
+              <div class="mb-2 video-url-item d-flex gap-2">
+                <input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">
+                <button type="button" class="btn btn-danger btn-sm remove-video-input" style="min-width: 80px;">Delete</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm add-video-input">Add Video URL</button>
+            <br>
+            <small class="text-muted">You can add multiple YouTube video links</small>
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <div class="form-group">
             <label>Download URL *</label>
             <input type="text" class="form-control" name="download_url">
             <div class="invalid-feedback"></div>
@@ -144,6 +158,20 @@
             <label>Image</label>
             <div id="editDropzone" class="dropzone"></div>
             <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP, SVG (Max: 2MB)</small>
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <div class="form-group">
+            <label>YouTube Video URLs (Optional)</label>
+            <div id="editVideoInputs">
+              <div class="mb-2 video-url-item d-flex gap-2">
+                <input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">
+                <button type="button" class="btn btn-danger btn-sm remove-video-input-edit" style="min-width: 80px;">Delete</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm add-video-input-edit">Add Video URL</button>
+            <br>
+            <small class="text-muted">You can add multiple YouTube video links</small>
             <div class="invalid-feedback"></div>
           </div>
 
@@ -218,6 +246,19 @@
         clearPrice(priceDisplayId, priceHiddenId);
         TinyMCEConfig.reset(descriptionId);
         dropzone.removeAllFiles();
+        
+        // Reset video inputs
+        if (formId === 'createForm') {
+            $('#createVideoInputs').html('<div class="mb-2 video-url-item d-flex gap-2">' +
+                '<input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">' +
+                '<button type="button" class="btn btn-danger btn-sm remove-video-input" style="min-width: 80px;">Delete</button>' +
+                '</div>');
+        } else if (formId === 'editForm') {
+            $('#editVideoInputs').html('<div class="mb-2 video-url-item d-flex gap-2">' +
+                '<input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">' +
+                '<button type="button" class="btn btn-danger btn-sm remove-video-input-edit" style="min-width: 80px;">Delete</button>' +
+                '</div>');
+        }
     }
 
     function createDropzoneInstance(elementId, options = {}) {
@@ -240,6 +281,58 @@
 
         bindPrice('createPrice', 'createPriceValue');
         bindPrice('editPrice', 'editPriceValue');
+
+        // Handle add video input untuk create modal
+        $(document).on('click', '.add-video-input', function() {
+            var html = '<div class="mb-2 video-url-item d-flex gap-2">' +
+                        '<input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">' +
+                        '<button type="button" class="btn btn-danger btn-sm remove-video-input" style="min-width: 80px;">Delete</button>' +
+                        '</div>';
+            $('#createVideoInputs').append(html);
+        });
+
+        $(document).on('click', '.remove-video-input', function() {
+            var container = $('#createVideoInputs');
+            var items = container.find('.video-url-item');
+            
+            if (items.length === 1) {
+                // Kalau cuma 1, clear valuenya aja
+                $(this).siblings('input').val('');
+            } else {
+                // Kalau lebih dari 1, hapus itemnya
+                $(this).closest('.video-url-item').remove();
+            }
+        });
+
+        // Handle add video input untuk edit modal
+        $(document).on('click', '.add-video-input-edit', function() {
+            var html = '<div class="mb-2 video-url-item d-flex gap-2">' +
+                        '<input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">' +
+                        '<button type="button" class="btn btn-danger btn-sm remove-video-input-edit" style="min-width: 80px;">Delete</button>' +
+                        '</div>';
+            $('#editVideoInputs').append(html);
+        });
+
+        $(document).on('click', '.remove-video-input-edit', function() {
+            var videoId = $(this).data('video-id');
+            var container = $('#editVideoInputs');
+            var items = container.find('.video-url-item');
+            
+            if (videoId) {
+                window.deletedVideoIds = window.deletedVideoIds || [];
+                window.deletedVideoIds.push(videoId);
+            }
+            
+            if (items.length === 1) {
+                // Kalau cuma 1, clear valuenya aja
+                $(this).siblings('input').val('');
+                $(this).removeData('video-id');
+                $(this).attr('data-video-id', '');
+            } else {
+                // Kalau lebih dari 1, hapus itemnya
+                $(this).closest('.video-url-item').remove();
+            }
+        });
 
         $('#dataTable').DataTable({
             processing: true,
@@ -350,6 +443,7 @@
     $(document).on('click', '.edit', function () {
         $.LoadingOverlay('show');
         window.deletedImageIds = [];
+        window.deletedVideoIds = [];
 
         var id = $(this).data('id');
         $.ajax({
@@ -387,6 +481,23 @@
                     });
                 }
 
+                // Handle video URLs
+                $('#editVideoInputs').empty();
+                if (data.videos_data && data.videos_data.length) {
+                    data.videos_data.forEach(function(video, index) {
+                        var html = '<div class="mb-2 video-url-item d-flex gap-2">' +
+                                    '<input type="text" class="form-control" name="youtube_urls[]" value="' + video.url + '">' +
+                                    '<button type="button" class="btn btn-danger btn-sm remove-video-input-edit" data-video-id="' + video.id + '" style="min-width: 80px;">Delete</button>' +
+                                    '</div>';
+                        $('#editVideoInputs').append(html);
+                    });
+                } else {
+                    $('#editVideoInputs').html('<div class="mb-2 video-url-item d-flex gap-2">' +
+                        '<input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">' +
+                        '<button type="button" class="btn btn-danger btn-sm remove-video-input-edit" style="min-width: 80px;">Delete</button>' +
+                        '</div>');
+                }
+
                 $('#editForm').attr('data-bs-id', id);
                 $('#editModal').modal('show');
                 $.LoadingOverlay('hide');
@@ -420,6 +531,9 @@
 
         newFiles.forEach(function (file) { formData.append('images[]', file); });
         deletedIds.forEach(function (imageId) { formData.append('deleted_images[]', imageId); });
+        
+        var deletedVideoIds = window.deletedVideoIds || [];
+        deletedVideoIds.forEach(function (videoId) { formData.append('deleted_videos[]', videoId); });
 
         $.ajax({
             url: "{{ route('admin.game.update', ':id') }}".replace(':id', id),
@@ -434,6 +548,7 @@
                     $('#editModal').modal('hide');
                     $('#dataTable').DataTable().ajax.reload();
                     window.deletedImageIds = [];
+                    window.deletedVideoIds = [];
                 }
             },
             error: function (xhr) { handleAjaxError(xhr, '#editForm'); }
