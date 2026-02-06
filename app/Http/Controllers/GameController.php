@@ -39,7 +39,7 @@ class GameController extends Controller
     {
         $game = Game::where('slug', $slug)
             ->where('status', 1)
-            ->with(['images'])
+            ->with(['images', 'gameVideos'])
             ->firstOrFail();
 
         $hasPurchased = false;

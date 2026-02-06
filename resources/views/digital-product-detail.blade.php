@@ -1,5 +1,10 @@
 @extends('layouts.user')
 @section('title', $digitalProduct->name)
+
+@push('style')
+<link rel="stylesheet" href="{{ asset('css/img-gallery.css') }}">
+@endpush
+
 @section('content')
 <div class="p-3 p-md-4 p-lg-5">
     <div class="page-title">
@@ -14,9 +19,8 @@
             <div class="col-12 col-md-6 order-md-2 order-first d-none d-md-block">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"></li>
-                        <li class="breadcrumb-item active">history</li>
                         <li class="breadcrumb-item">digital-products</li>
+                        <li class="breadcrumb-item">{{ $digitalProduct->name }}</li>
                     </ol>
                 </nav>
             </div>
@@ -30,20 +34,44 @@
                         <div class="card-body">
                             <div class="row mb-4">
                                 <div class="col-md-6">
-                                    <div class="fotorama mb-4 mb-md-0"
-                                        data-nav="thumbs"
-                                        data-width="100%"
-                                        data-ratio="1/1"
-                                        data-fit="cover"
-                                        data-allowfullscreen="true"
-                                        data-transition="crossfade"
-                                        data-loop="true"
-                                        data-autoplay="true"
-                                        >
-                                        @foreach ($digitalProduct->images as $image)
-                                            <img src="{{ asset('storage/' . $image->image) }}"
-                                                alt="{{ $digitalProduct->name }}">
-                                        @endforeach
+                                    <div class="game-media-gallery mb-4 mb-md-0">
+                                        <div class="media-main-viewer" id="mainViewer">
+                                            @php
+                                                $allMedia = [];
+                                                
+                                                foreach ($digitalProduct->images as $image) {
+                                                    $allMedia[] = [
+                                                        'type' => 'image',
+                                                        'url' => asset('storage/' . $image->image)
+                                                    ];
+                                                }
+                                            @endphp
+
+                                            @if (count($allMedia) > 0)
+                                                <img src="{{ $allMedia[0]['url'] }}" alt="{{ $digitalProduct->name }}">
+                                            @endif
+
+                                            <button class="image-fullscreen-btn" id="imageFullscreenBtn">⛶</button>
+                                        </div>
+
+                                        @if(count($allMedia) > 1)
+                                        <div class="media-thumbnails-wrapper">
+                                            <button class="thumb-nav-arrow prev" id="thumbPrev">‹</button>
+                                            <button class="thumb-nav-arrow next" id="thumbNext">›</button>
+                                            
+                                            <div class="media-thumbnails" id="mediaThumbnails">
+                                                @foreach ($allMedia as $index => $media)
+                                                    <div class="media-thumbnail-item {{ $media['type'] }} {{ $index === 0 ? 'active' : '' }}" 
+                                                         data-index="{{ $index }}"
+                                                         data-type="{{ $media['type'] }}"
+                                                    >
+                                                        <img src="{{ $media['url'] }}" 
+                                                             alt="{{ $digitalProduct->name }}">
+                                                    </div>
+                                                @endforeach
+                                            </div>
+                                        </div>
+                                        @endif
                                     </div>
                                 </div>
 
@@ -95,3 +123,10 @@
     </section>
 </div>
 @endsection
+
+@push('script')
+<script>
+  window.productMediaData = @json($allMedia ?? []);
+</script>
+<script src="{{ asset('js/img-gallery.js') }}"></script>  
+@endpush
