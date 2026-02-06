@@ -2,14 +2,13 @@
 @section('title', $game->name)
 
 @push('style')
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 <style>
     .game-media-gallery {
         width: 100%;
         position: relative;
     }
 
-    /* Main viewer */
     .media-main-viewer {
         width: 100%;
         aspect-ratio: 16 / 9;
@@ -41,7 +40,6 @@
         object-fit: contain;
     }
 
-    /* Play button overlay */
     .media-main-viewer .play-button {
         position: absolute;
         top: 50%;
@@ -73,7 +71,6 @@
         transform: translate(-50%, -50%) scale(1.1);
     }
 
-    /* Navigation arrows */
     .media-nav-arrow {
         position: absolute;
         top: 50%;
@@ -104,7 +101,6 @@
         right: 0;
     }
 
-    /* Thumbnails slider */
     .media-thumbnails {
         position: relative;
         padding: 0;
@@ -143,7 +139,6 @@
         display: block;
     }
 
-    /* Video indicator on thumbnail */
     .media-thumbnails .swiper-slide.video::after {
         content: '';
         position: absolute;
@@ -151,12 +146,10 @@
         right: 4px;
         width: 20px;
         height: 20px;
-        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 48"><path fill="%23fff" d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z"/><path fill="%23f00" d="M 45,24 27,14 27,34"/></svg>') no-repeat;
         background-size: contain;
         z-index: 2;
     }
 
-    /* Thumbnail navigation arrows */
     .thumb-nav-arrow {
         position: absolute;
         top: 50%;
@@ -193,7 +186,6 @@
         cursor: not-allowed;
     }
 
-    /* Fullscreen button */
     .fullscreen-btn {
         position: absolute;
         top: 10px;
@@ -230,46 +222,41 @@
         }
     }
 
-    /* Hide main navigation arrows */
-.media-main-viewer .media-nav-arrow {
-    display: none !important;
-}
+    .media-main-viewer .media-nav-arrow {
+        display: none !important;
+    }
 
-/* Hide fullscreen button */
-.media-main-viewer .fullscreen-btn {
-    display: none !important;
-}
+    .media-main-viewer .fullscreen-btn {
+        display: none !important;
+    }
 
-.media-thumbnails .swiper-wrapper {
-    width: 100%;
-}
+    .media-thumbnails .swiper-wrapper {
+        width: 100%;
+    }
 
-.image-fullscreen-btn {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 36px;
-    height: 36px;
-    background: rgba(0,0,0,.6);
-    border: none;
-    color: #fff;
-    font-size: 18px;
-    cursor: pointer;
-    z-index: 9999;
-    border-radius: 4px;
-    display: none;
-}
+    .image-fullscreen-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 36px;
+        height: 36px;
+        background: rgba(0,0,0,.6);
+        border: none;
+        color: #fff;
+        font-size: 18px;
+        cursor: pointer;
+        z-index: 9999;
+        border-radius: 4px;
+        display: none;
+    }
 
-.image-fullscreen-btn:hover {
-    background: rgba(0,0,0,.85);
-}
+    .image-fullscreen-btn:hover {
+        background: rgba(0,0,0,.85);
+    }
 
-/* Saat fullscreen */
-:fullscreen .image-fullscreen-btn {
-    display: flex;
-}
-
-
+    :fullscreen .image-fullscreen-btn {
+        display: flex;
+    }
 </style>
 @endpush
 
@@ -303,12 +290,10 @@
                             <div class="row mb-4">
                                 <div class="col-md-6">
                                     <div class="game-media-gallery mb-4 mb-md-0">
-                                        <!-- Main Viewer -->
                                         <div class="media-main-viewer" id="mainViewer">
                                             @php
                                                 $allMedia = [];
                                                 
-                                                // Add videos first
                                                 foreach ($game->gameVideos as $video) {
                                                     $videoUrl = $video->youtube_url;
                                                     $videoId = '';
@@ -331,7 +316,6 @@
                                                     }
                                                 }
                                                 
-                                                // Add images
                                                 foreach ($game->gameImages as $image) {
                                                     $allMedia[] = [
                                                         'type' => 'image',
@@ -354,7 +338,6 @@
                                             <button class="image-fullscreen-btn" id="imageFullscreenBtn">⛶</button>
                                         </div>
 
-                                        <!-- Thumbnails -->
                                         <div class="media-thumbnails">
                                             <button class="thumb-nav-arrow prev" id="thumbPrev">‹</button>
                                             <button class="thumb-nav-arrow next" id="thumbNext">›</button>
@@ -441,68 +424,65 @@ $(document).ready(function() {
     let currentIndex = 0;
     const mediaData = @json($allMedia ?? []);
     
-    // Initialize Swiper for thumbnails
     const thumbsSwiper = new Swiper('#thumbsSwiper', {
-    slidesPerView: 5,
-    spaceBetween: 5,
+        slidesPerView: 5,
+        spaceBetween: 10,
 
-    loop: true,
-    loopedSlides: mediaData.length,
+        loop: true,
+        loopedSlides: mediaData.length,
 
-    freeMode: false,
-    slidesPerGroup: 1,
-    slideToClickedSlide: true,
+        freeMode: false,
+        slidesPerGroup: 1,
+        slideToClickedSlide: true,
 
-    centerInsufficientSlides: true, // ⬅️ PENTING
-});
+        centerInsufficientSlides: true,
+    });
 
-
-    // Function to update main viewer
     function updateMainViewer(index) {
-    const $mainViewer = $('#mainViewer');
-    const media = mediaData[index];
+        const $mainViewer = $('#mainViewer');
+        const media = mediaData[index];
 
-    $mainViewer.find('iframe, .video-thumbnail, > img').remove();
-    $('#imageFullscreenBtn').hide();
+        $mainViewer.find('iframe, .video-thumbnail, > img').remove();
+        $('#imageFullscreenBtn').hide();
 
-    if (media.type === 'image') {
-        const $img = $(`<img src="${media.url}" class="main-image">`);
-        $mainViewer.prepend($img);
-        $('#imageFullscreenBtn').show();
-    } else {
-        $mainViewer.prepend(`
-            <div class="video-thumbnail" data-embed="${media.embed}">
-                <img src="${media.thumb}">
-                <div class="play-button"></div>
-            </div>
-        `);
+        if (media.type === 'image') {
+            const $img = $(`<img src="${media.url}" class="main-image">`);
+            $mainViewer.prepend($img);
+            $('#imageFullscreenBtn').show();
+        } else {
+            $mainViewer.prepend(`
+                <div class="video-thumbnail" data-embed="${media.embed}">
+                    <img src="${media.thumb}">
+                    <div class="play-button"></div>
+                </div>
+            `);
+        }
+
+        currentIndex = index;
+        
+        $('.media-thumbnails .swiper-slide').removeClass('active');
+        $(`.media-thumbnails .swiper-slide[data-index="${index}"]`).addClass('active');
+        
+        thumbsSwiper.slideToLoop(index);
     }
 
-    currentIndex = index;
-    thumbsSwiper.slideToLoop(index);
-}
+    $('#imageFullscreenBtn').on('click', function () {
+        const viewer = document.getElementById('mainViewer');
 
-$('#imageFullscreenBtn').on('click', function () {
-    const viewer = document.getElementById('mainViewer');
+        if (!document.fullscreenElement) {
+            viewer.requestFullscreen();
+            $(this).text('✕');
+        } else {
+            document.exitFullscreen();
+            $(this).text('⛶');
+        }
+    });
 
-    if (!document.fullscreenElement) {
-        viewer.requestFullscreen();
-        $(this).text('✕'); // icon keluar
-    } else {
-        document.exitFullscreen();
-        $(this).text('⛶'); // icon masuk
-    }
-});
-
-
-
-    // Thumbnail click
     $(document).on('click', '.media-thumbnails .swiper-slide', function() {
         const index = $(this).data('index');
         updateMainViewer(index);
     });
 
-    // Play video on click
     $(document).on('click', '.video-thumbnail', function() {
         const embedUrl = $(this).data('embed');
         const $container = $(this).parent();
@@ -522,7 +502,6 @@ $('#imageFullscreenBtn').on('click', function () {
         $container.append($iframe);
     });
 
-    // Main navigation arrows
     $('#mainPrev').click(function() {
         const newIndex = currentIndex > 0 ? currentIndex - 1 : mediaData.length - 1;
         updateMainViewer(newIndex);
@@ -533,16 +512,24 @@ $('#imageFullscreenBtn').on('click', function () {
         updateMainViewer(newIndex);
     });
 
-    // Thumbnail navigation arrows
     $('#thumbPrev').click(function() {
-        thumbsSwiper.slidePrev();
+        const newIndex = currentIndex > 0 ? currentIndex - 1 : mediaData.length - 1;
+        updateMainViewer(newIndex);
+        
+        // Update active state thumbnails
+        $('.media-thumbnails .swiper-slide').removeClass('active');
+        $(`.media-thumbnails .swiper-slide[data-index="${newIndex}"]`).addClass('active');
     });
 
     $('#thumbNext').click(function() {
-        thumbsSwiper.slideNext();
+        const newIndex = currentIndex < mediaData.length - 1 ? currentIndex + 1 : 0;
+        updateMainViewer(newIndex);
+        
+        // Update active state thumbnails
+        $('.media-thumbnails .swiper-slide').removeClass('active');
+        $(`.media-thumbnails .swiper-slide[data-index="${newIndex}"]`).addClass('active');
     });
 
-    // Fullscreen
     $('#fullscreenBtn').click(function() {
         const element = document.getElementById('mainViewer');
         if (element.requestFullscreen) {
@@ -554,11 +541,10 @@ $('#imageFullscreenBtn').on('click', function () {
         }
     });
 
-    // Keyboard navigation
     $(document).keydown(function(e) {
-        if (e.keyCode === 37) { // Left arrow
+        if (e.keyCode === 37) {
             $('#mainPrev').click();
-        } else if (e.keyCode === 39) { // Right arrow
+        } else if (e.keyCode === 39) {
             $('#mainNext').click();
         }
     });
