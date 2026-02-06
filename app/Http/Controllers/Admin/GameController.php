@@ -185,10 +185,24 @@ class GameController extends Controller
                 $this->uploadImages($request->file('images'), $game->id);
             }
 
+            // PERBAIKAN: Hapus video yang ditandai untuk dihapus
             if ($request->has('deleted_videos') && !empty($request->deleted_videos)) {
                 $this->deleteVideos($request->deleted_videos);
             }
 
+            // PERBAIKAN: Hapus semua video yang tidak ada di deleted_videos, lalu simpan yang baru
+            // Ambil ID video yang tetap ada (tidak dihapus)
+            $deletedVideoIds = $request->deleted_videos ?? [];
+            
+            // Hapus semua video lama kecuali yang baru saja dihapus sudah di-handle di atas
+            // Kita perlu hapus semua video lama dan simpan ulang dari form
+            $existingVideoIds = $game->gameVideos()->pluck('id')->toArray();
+            $videoIdsToKeep = array_diff($existingVideoIds, $deletedVideoIds);
+            
+            // Hapus semua video lama
+            GameVideo::where('game_id', $game->id)->delete();
+            
+            // Simpan video baru dari form
             if ($request->has('youtube_urls')) {
                 $this->saveYoutubeVideos($request->youtube_urls, $game->id);
             }
