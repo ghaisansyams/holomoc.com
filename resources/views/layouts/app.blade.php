@@ -688,9 +688,56 @@
           position: relative;
           top: 2px;
         }
+
+        /* Loading Page Styles */
+        #loading-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1e1e2d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        #loading-page.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        #loading-page .loading-content {
+            text-align: center;
+        }
+
+        #loading-page .loading-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2dd4bf;
+            letter-spacing: 0.1em;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
     </style>
 </head>
 <body class="theme-dark">
+    <div id="loading-page">
+        <div class="loading-content">
+            <div class="loading-text">Holomoc</div>
+        </div>
+    </div>
+
     @yield('button')
     <div id="app">
         <div id="sidebar">
@@ -739,6 +786,13 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     @stack('script')
     <script>
+        window.addEventListener('load', function() {
+            const loadingPage = document.getElementById('loading-page');
+            setTimeout(function() {
+                loadingPage.classList.add('hidden');
+            }, 300);
+        });
+
         document.addEventListener('DOMContentLoaded', function () {
             document.querySelectorAll('.section-title').forEach(span => {
                 span.addEventListener('click', function (e) {
