@@ -790,7 +790,7 @@
             const loadingPage = document.getElementById('loading-page');
             setTimeout(function() {
                 loadingPage.classList.add('hidden');
-            }, 300);
+            }, 100);
         });
 
         document.addEventListener('DOMContentLoaded', function () {
