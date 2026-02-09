@@ -6,9 +6,11 @@ use App\Models\Game;
 use App\Models\Setting;
 use App\Models\GameRent;
 use App\Models\GameOrder;
+use App\Models\GameOrderEquipment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 
 class GameController extends Controller
@@ -39,7 +41,7 @@ class GameController extends Controller
     {
         $game = Game::where('slug', $slug)
             ->where('status', 1)
-            ->with(['images', 'gameVideos'])
+            ->with(['images', 'gameVideos', 'equipments'])
             ->firstOrFail();
 
         $hasPurchased = false;
@@ -62,7 +64,7 @@ class GameController extends Controller
     {
         $slug = $request->query('game');
 
-        $game = Game::with('images')
+        $game = Game::with(['images', 'equipments'])
             ->where('slug', $slug)
             ->where('status', 1)
             ->firstOrFail();
@@ -79,6 +81,9 @@ class GameController extends Controller
     {
         $request->validate([
             'game_id' => 'required|exists:games,id',
+            'quantity' => 'required|integer|min:1',
+            'equipments' => 'nullable|array',
+            'equipments.*' => 'exists:equipments,id',
         ]);
 
         $game = Game::where('id', $request->game_id)
@@ -88,27 +93,74 @@ class GameController extends Controller
         $orderNumber = 'G-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -6));
 
         try {
+            DB::beginTransaction();
+
+            // Create order
             $order = GameOrder::create([
                 'order_number' => $orderNumber,
                 'game_id' => $game->id,
                 'user_id' => Auth::id(),
                 'price' => $game->price,
+                'quantity' => $request->quantity,
                 'order_status' => 0,
                 'status' => 1,
             ]);
 
+            // Create order equipments (quantity default 1)
+            $equipmentDetails = [];
+            $equipmentTotal = 0;
+            if ($request->equipments) {
+                foreach ($request->equipments as $equipmentId) {
+                    $equipment = \App\Models\Equipment::find($equipmentId);
+                    if ($equipment) {
+                        GameOrderEquipment::create([
+                            'game_order_id' => $order->id,
+                            'equipment_id' => $equipment->id,
+                            'equipment_name' => $equipment->name,
+                            'equipment_price' => $equipment->price,
+                            'quantity' => 1,
+                            'status' => 1,
+                        ]);
+                        
+                        $equipmentDetails[] = [
+                            'name' => $equipment->name,
+                            'price' => (int) $equipment->price,
+                        ];
+                        
+                        $equipmentTotal += (int) $equipment->price;
+                    }
+                }
+            }
+
+            // Calculate as package: (game + equipment) × quantity
+            $packagePrice = (int) $game->price + $equipmentTotal;
+            $grandTotal = $packagePrice * $request->quantity;
+
+            // Build WhatsApp message
             $text = "Hi,\n\n";
-            $text .= "I would like to purchase the following product:\n\n";
+            $text .= "I would like to purchase the following:\n\n";
             $text .= "Order Number: {$orderNumber}\n";
-            $text .= "Product Name: {$game->name}\n";
-            $text .= "Product Price: Rp " . number_format((int) $game->price, 0, ',', '.') . "\n";
+            $text .= "Product Name: {$game->name}\n\n";
+            
+            $text .= "Package Details:\n";
+            $text .= "- Game: Rp " . number_format((int) $game->price, 0, ',', '.') . "\n";
+            
+            if (!empty($equipmentDetails)) {
+                foreach ($equipmentDetails as $detail) {
+                    $text .= "- {$detail['name']}: Rp " . number_format($detail['price'], 0, ',', '.') . "\n";
+                }
+            }
+            
+            $text .= "\nPrice per Package: Rp " . number_format($packagePrice, 0, ',', '.') . "\n";
+            $text .= "Quantity: {$request->quantity}\n";
+            $text .= "Grand Total: Rp " . number_format($grandTotal, 0, ',', '.') . "\n\n";
             
             $productLink = route('game-detail', ['slug' => $game->slug]);
             $text .= "Product Link: {$productLink}\n\n";
             
             if (auth()->check()) {
-                $text .= "Name: " . auth()->user()->name . "\n";
-                $text .= "Email: " . auth()->user()->email . "\n";
+                $text .= "Customer Name: " . auth()->user()->name . "\n";
+                $text .= "Customer Email: " . auth()->user()->email . "\n";
             }
             
             $setting = Setting::where('status', 1)->latest()->first();
@@ -118,6 +170,8 @@ class GameController extends Controller
 
             $url = "https://api.whatsapp.com/send?phone={$phone}&text=" . urlencode($text);
 
+            DB::commit();
+
             return response()->json([
                 'success' => true,
                 'order_number' => $orderNumber,
@@ -126,6 +180,7 @@ class GameController extends Controller
             ]);
 
         } catch (\Exception $e) {
+            DB::rollBack();
             Log::error($e->getMessage());
             
             return response()->json([
@@ -151,8 +206,11 @@ class GameController extends Controller
                 ->addColumn('game', function ($row) {
                     return $row->game ? $row->game->name : '-';
                 })
+                ->addColumn('created_at', function ($row) {
+                    return $row->created_at ? $row->created_at->format('d M Y, H:i') : '-';
+                })
                 ->addColumn('price', function ($row) {
-                    return 'Rp ' . number_format((int) $row->price, 0, ',', '.');
+                    return 'Rp ' . number_format((int) $row->grand_total, 0, ',', '.');
                 })
                 ->addColumn('order_status', function ($row) {
                     if ($row->order_status == 0) {
@@ -180,7 +238,7 @@ class GameController extends Controller
 
     public function gameOrderDetail($orderNumber)
     {
-        $order = GameOrder::with(['game.images', 'user', 'license'])
+        $order = GameOrder::with(['game.images', 'user', 'license', 'orderEquipments.equipment'])
             ->where('order_number', $orderNumber)
             ->where('status', 1)
             ->firstOrFail();
@@ -214,7 +272,7 @@ class GameController extends Controller
     {
         $slug = $request->query('game');
 
-        $game = Game::with('images')
+        $game = Game::with(['images', 'equipments'])
             ->where('slug', $slug)
             ->where('status', 1)
             ->firstOrFail();
@@ -230,36 +288,48 @@ class GameController extends Controller
     public function gameRentPost(Request $request)
     {
         $request->validate([
-            'game_id' => 'nullable|exists:games,slug',
+            'game_id' => 'required|exists:games,id',
             'name' => 'required',
             'email' => 'required|email',
             'phone_number' => 'required',
-            'start_date' => 'required',
-            'end_date' => 'required',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after_or_equal:start_date',
             'venue' => 'required',
             'message' => 'required',
+            'quantity' => 'required|integer|min:1',
         ]);
 
-        $gameId = null;
-        $game = null;
+        $game = Game::with(['equipments'])
+            ->where('id', $request->game_id)
+            ->where('status', 1)
+            ->firstOrFail();
 
-        if ($request->game_id) {
-            $game = Game::with(['images'])
-                ->where('slug', $request->game_id)
-                ->where('status', 1)
-                ->first();
-            
-            if ($game) {
-                $gameId = $game->id;
-            }
-        }
+        $orderNumber = 'G-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -6));
 
         try {
-            $orderNumber = 'G-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -6));
+            // Calculate equipment total
+            $equipmentDetails = [];
+            $equipmentTotal = 0;
+            
+            if ($game->equipments->isNotEmpty()) {
+                foreach ($game->equipments as $equipment) {
+                    $equipmentDetails[] = [
+                        'name' => $equipment->name,
+                        'price' => (int) $equipment->price,
+                    ];
+                    
+                    $equipmentTotal += (int) $equipment->price;
+                }
+            }
 
+            // Calculate as package: (game + equipment) × quantity
+            $packagePrice = (int) $game->price + $equipmentTotal;
+            $grandTotal = $packagePrice * $request->quantity;
+
+            // Create rent order
             GameRent::create([
                 'order_number' => $orderNumber,
-                'game_id' => $gameId,
+                'game_id' => $game->id,
                 'user_id' => Auth::id(),
                 'name' => $request->name,
                 'email' => $request->email,
@@ -268,50 +338,71 @@ class GameController extends Controller
                 'start_date' => $request->start_date,
                 'end_date' => $request->end_date,
                 'message' => $request->message,
+                'price' => $game->price,
+                'quantity' => $request->quantity,
+                'order_status' => 0,
+                'status' => 1,
             ]);
+
+            // Build WhatsApp message
+            $text = "Hi,\n\n";
+            $text .= "I would like to rent the following:\n\n";
+            $text .= "Order Number: {$orderNumber}\n";
+            $text .= "Game Name: {$game->name}\n\n";
+            
+            $text .= "Package Details:\n";
+            $text .= "- Game: Rp " . number_format((int) $game->price, 0, ',', '.') . "\n";
+            
+            if (!empty($equipmentDetails)) {
+                foreach ($equipmentDetails as $detail) {
+                    $text .= "- {$detail['name']}: Rp " . number_format($detail['price'], 0, ',', '.') . "\n";
+                }
+            }
+            
+            $text .= "\nPrice per Package: Rp " . number_format($packagePrice, 0, ',', '.') . "\n";
+            $text .= "Quantity: {$request->quantity}\n";
+            $text .= "Estimated Total: Rp " . number_format($grandTotal, 0, ',', '.') . "\n\n";
+            
+            $text .= "Rent Details:\n";
+            $text .= "Name: {$request->name}\n";
+            $text .= "Email: {$request->email}\n";
+            $text .= "Phone Number: {$request->phone_number}\n";
+            $text .= "Start Date: {$request->start_date}\n";
+            $text .= "End Date: {$request->end_date}\n";
+            $text .= "Venue: {$request->venue}\n\n";
+            $text .= "Message:\n{$request->message}\n\n";
+            
+            $productLink = route('game-detail', ['slug' => $game->slug]);
+            $text .= "Product Link: {$productLink}\n";
+
+            $setting = Setting::where('status', 1)->latest()->first();
+            $phoneNumber = $setting->phone_number;
+
+            $phone = preg_replace('/[^0-9]/', '', $phoneNumber);
+
+            $url = "https://api.whatsapp.com/send?phone={$phone}&text=" . urlencode($text);
+
+            return response()->json([
+                'success' => true,
+                'order_number' => $orderNumber,
+                'url' => $url,
+                'message' => 'Rent order created successfully'
+            ]);
+
         } catch (\Exception $e) {
             Log::error($e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create rent order. Please try again.'
+            ], 500);
         }
-
-        $text = "Hi,\n\n";
-        $text .= "I would like to inquire about the following:\n\n";
-
-        if ($game) {
-            $gameLink = route('game-detail', [
-                'slug' => $game->slug,
-            ]);
-
-            $text .= "Game Name : {$game->name}\n";
-            $text .= "Game Link : {$gameLink}\n\n";
-        }
-
-        $text .= "Name : {$request->name}\n";
-        $text .= "Email : {$request->email}\n";
-        $text .= "Phone Number : {$request->phone_number}\n";
-        $text .= "Start Date : {$request->start_date}\n";
-        $text .= "End Date : {$request->end_date}\n";
-        $text .= "Venue : {$request->venue}\n\n";
-        $text .= "Message :\n{$request->message}";
-
-        $setting = Setting::where('status', 1)->latest()->first();
-        $phoneNumber = $setting->phone_number;
-
-        $phone = preg_replace('/[^0-9]/', '', $phoneNumber);
-
-        $url = "https://api.whatsapp.com/send?phone={$phone}&text=" . urlencode($text);
-
-        return response()->json([
-            'success' => true,
-            'order_number' => $orderNumber,
-            'url' => $url,
-            'message' => 'Game rent saved successfully'
-        ]);
     }
 
     public function gameRentHistory(Request $request)
     {
         if ($request->ajax()) {
-            $data = GameRent::with(['game', 'user'])
+            $data = GameRent::with(['game.equipments', 'user'])
                 ->where('user_id', Auth::id())
                 ->where('status', 1)
                 ->orderBy('created_at', 'DESC');
@@ -324,11 +415,20 @@ class GameController extends Controller
                 ->addColumn('game', function ($row) {
                     return $row->game ? $row->game->name : '-';
                 })
+                ->addColumn('created_at', function ($row) {
+                    return $row->created_at ? $row->created_at->format('d M Y, H:i') : '-';
+                })
                 ->addColumn('start_date', function ($row) {
-                    return $row->start_date ?? '-';
+                    return $row->start_date ? \Carbon\Carbon::parse($row->start_date)->format('d M Y') : '-';
                 })
                 ->addColumn('end_date', function ($row) {
-                    return $row->end_date ?? '-';
+                    return $row->end_date ? \Carbon\Carbon::parse($row->end_date)->format('d M Y') : '-';
+                })
+                ->addColumn('price', function ($row) {
+                    $equipmentTotal = $row->game && $row->game->equipments ? $row->game->equipments->sum('price') : 0;
+                    $packagePrice = (int) $row->price + $equipmentTotal;
+                    $grandTotal = $packagePrice * $row->quantity;
+                    return 'Rp ' . number_format($grandTotal, 0, ',', '.');
                 })
                 ->addColumn('order_status', function ($row) {
                     if ($row->order_status == 0) {
@@ -347,7 +447,7 @@ class GameController extends Controller
                     $html .= '</div>';
                     return $html;
                 })
-                ->rawColumns(['order_status', 'action'])
+                ->rawColumns(['order_status', 'price', 'action'])
                 ->make(true);
         }
 
@@ -356,7 +456,7 @@ class GameController extends Controller
 
     public function gameRentDetail($orderNumber)
     {
-        $order = GameRent::with(['game.images', 'user'])
+        $order = GameRent::with(['game.images', 'game.equipments', 'user'])
             ->where('order_number', $orderNumber)
             ->where('status', 1)
             ->firstOrFail();

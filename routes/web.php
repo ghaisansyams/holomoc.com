@@ -26,9 +26,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('logout', ['App\Http\Controllers\Admin\AuthController', 'logout'])->name('logout');
 
         Route::get('dashboard', ['App\Http\Controllers\Admin\DashboardController', 'dashboard'])->name('dashboard');
+        Route::get('/game/equipments', ['App\Http\Controllers\Admin\GameController', 'getEquipments'])->name('game.equipments');
+        Route::resource('game', 'App\Http\Controllers\Admin\GameController');
         Route::resource('user', 'App\Http\Controllers\Admin\UserController');
         Route::post('user/verify/{id}', ['App\Http\Controllers\Admin\UserController', 'verify'])->name('user.verify');
-        Route::resource('game', 'App\Http\Controllers\Admin\GameController');
         Route::resource('widget', 'App\Http\Controllers\Admin\WidgetController');
         Route::resource('digital-product', 'App\Http\Controllers\Admin\DigitalProductController');
         Route::resource('digital-product-order', 'App\Http\Controllers\Admin\DigitalProductOrderController');

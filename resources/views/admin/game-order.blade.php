@@ -11,7 +11,7 @@
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"></li>
                     <li class="breadcrumb-item">admin</li>
-                    <li class="breadcrumb-item">game-order</li>
+                    <li class="breadcrumb-item active">game-order</li>
                 </ol>
             </nav>
         </div>
@@ -30,7 +30,8 @@
                                 <th>Order Number</th>
                                 <th>Game</th>
                                 <th>User</th>
-                                <th>Price</th>
+                                <th>Order Date</th>
+                                <th>Total Price</th>
                                 <th>Order Status</th>
                                 <th>Action</th>
                             </tr>
@@ -92,8 +93,32 @@
                     <div class="col-md-8"><span id="detail-phone-number">-</span></div>
                 </div>
                 <div class="row mb-3">
-                    <div class="col-md-4"><strong>Price:</strong></div>
-                    <div class="col-md-8"><span id="detail-price">-</span></div>
+                    <div class="col-md-4"><strong>Game Price:</strong></div>
+                    <div class="col-md-8"><span id="detail-game-price">-</span></div>
+                </div>
+                <div id="equipment-section" style="display: none;">
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Equipment:</strong></div>
+                        <div class="col-md-8">
+                            <div id="detail-equipment-list"></div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Equipment Total:</strong></div>
+                        <div class="col-md-8"><span id="detail-equipment-total">-</span></div>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4"><strong>Package Price:</strong></div>
+                    <div class="col-md-8"><span id="detail-package-price">-</span></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4"><strong>Quantity:</strong></div>
+                    <div class="col-md-8"><span id="detail-quantity">-</span></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4"><strong>Total Price:</strong></div>
+                    <div class="col-md-8"><span id="detail-total-price">-</span></div>
                 </div>
                 <div class="row mb-3">
                     <div class="col-md-4"><strong>Order Status:</strong></div>
@@ -138,10 +163,11 @@
                   className: 'align-middle text-center',
                   render: (data, type, row, meta) => meta.row + meta.settings._iDisplayStart + 1
               },
-              { data: 'order_number', name: 'order_number', className: 'align-middle' },
+              { data: 'order_number', name: 'order_number', className: 'align-middle text-nowrap' },
               { data: 'game', name: 'game', className: 'align-middle' },
               { data: 'user', name: 'user', className: 'align-middle' },
-              { data: 'price', name: 'price', className: 'align-middle' },
+              { data: 'created_at', name: 'created_at', className: 'align-middle text-nowrap' },
+              { data: 'price', name: 'price', className: 'align-middle text-nowrap' },
               { data: 'order_status', name: 'order_status', className: 'align-middle' },
               { data: 'action', name: 'action', className: 'align-middle', orderable: false, searchable: false }
           ]
@@ -181,8 +207,33 @@
               $('#detail-name').text(response.user ? response.user.name : '-');
               $('#detail-email').text(response.user ? response.user.email : '-');
               $('#detail-phone-number').text(response.user ? response.user.phone_number : '-');
-              $('#detail-price').text(formatRupiah(response.price));
+              $('#detail-game-price').text(formatRupiah(response.price));
               $('#detail-license-key').text(response.license ? response.license.license_key : '-');
+              
+              // Equipment details
+              let equipmentTotal = 0;
+              if (response.order_equipments && response.order_equipments.length > 0) {
+                  let equipmentHtml = '<ul class="mb-0">';
+                  response.order_equipments.forEach(equipment => {
+                      equipmentHtml += `<li>${equipment.equipment_name}: ${formatRupiah(equipment.equipment_price)}</li>`;
+                      equipmentTotal += parseFloat(equipment.equipment_price);
+                  });
+                  equipmentHtml += '</ul>';
+                  $('#detail-equipment-list').html(equipmentHtml);
+                  $('#detail-equipment-total').text(formatRupiah(equipmentTotal));
+                  $('#equipment-section').show();
+              } else {
+                  $('#equipment-section').hide();
+              }
+              
+              // Calculate totals
+              const packagePrice = parseFloat(response.price) + equipmentTotal;
+              const quantity = response.quantity || 1;
+              const totalPrice = packagePrice * quantity;
+              
+              $('#detail-package-price').text(formatRupiah(packagePrice));
+              $('#detail-quantity').text(quantity);
+              $('#detail-total-price').text(formatRupiah(totalPrice));
               
               const statusMap = {
                   0: '<span class="badge bg-danger text-white">Pending</span>',

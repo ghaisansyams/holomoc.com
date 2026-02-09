@@ -29,4 +29,26 @@ class GameOrder extends Model
     {
         return $this->hasOne(License::class, 'game_order_id');
     }
+
+    public function orderEquipments()
+    {
+        return $this->hasMany(GameOrderEquipment::class);
+    }
+
+    // Calculate equipment total on-the-fly
+    public function getEquipmentTotalAttribute()
+    {
+        return $this->orderEquipments->sum(function ($equipment) {
+            return (int) $equipment->equipment_price * $equipment->quantity;
+        });
+    }
+
+    // Calculate grand total on-the-fly using package pricing
+    public function getGrandTotalAttribute()
+    {
+        // Package price = game + equipment
+        $packagePrice = (int) $this->price + $this->equipment_total;
+        // Grand total = package price × quantity
+        return $packagePrice * $this->quantity;
+    }
 }

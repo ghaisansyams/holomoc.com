@@ -20,6 +20,16 @@ class Game extends Model
         return $this->hasMany(GameVideo::class);
     }
 
+    public function equipments()
+    {
+        return $this->belongsToMany(Equipment::class, 'game_equipments');
+    }
+
+    public function gameEquipments()
+    {
+        return $this->hasMany(GameEquipment::class);
+    }
+
     public function images()
     {
         return $this->hasMany(GameImage::class);

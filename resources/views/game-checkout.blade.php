@@ -27,9 +27,8 @@
     <section class="section">
         <div class="row g-3">
             <div class="col-12 col-md-8">
-                <div class="card mb-0">
+                <div class="card mb-3">
                     <div class="card-body">
-
                         <h2 class="mb-4">Game Information</h2>
                         <div class="table-responsive">
                             <table class="table table-bordered mb-0">
@@ -67,6 +66,41 @@
                         </div>
                     </div>
                 </div>
+
+                @if($game->equipments->isNotEmpty())
+                <div class="card mb-0">
+                    <div class="card-body">
+                        <h2 class="mb-4">Equipment Included</h2>
+                        <p class="text-muted mb-3">These equipment are included in the package. You can uncheck items you don't want.</p>
+                        <div class="table-responsive">
+                            <table class="table table-bordered mb-0">
+                                <thead>
+                                    <tr>
+                                        <td width="5%">
+                                            <input type="checkbox" id="select-all-equipment" checked>
+                                        </td>
+                                        <td width="35%">Equipment Name</td>
+                                        <td width="40%">Description</td>
+                                        <td width="20%">Price</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($game->equipments as $equipment)
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" class="equipment-checkbox" name="equipments[]" value="{{ $equipment->id }}" data-price="{{ $equipment->price }}" data-name="{{ $equipment->name }}" checked>
+                                        </td>
+                                        <td class="fw-bold">{{ $equipment->name }}</td>
+                                        <td>{{ $equipment->description ?? '-' }}</td>
+                                        <td>Rp {{ number_format((int) $equipment->price, 0, ',', '.') }}</td>
+                                    </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                @endif
             </div>
 
             <div class="col-12 col-md-4">
@@ -89,14 +123,55 @@
                                 <span class="fw-semibold">{{ $setting->account_number }}</span>
                             </div>
                         </div>
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="fw-bold">Total</span>
-                            <span class="fw-bold fs-5">Rp {{ number_format((int) $game->price, 0, ',', '.') }}</span>
+
+                        <div class="border rounded p-3 mb-3">
+                            <h6 class="fw-semibold mb-3">Quantity</h6>
+                            <div class="d-flex align-items-center w-100">
+                                <button type="button" class="btn btn-outline-secondary" id="decrease-qty" style="width: 50px;">
+                                    -
+                                </button>
+                                <input type="number" class="form-control mx-2 text-center" id="game-quantity" name="quantity" value="1" min="1" readonly>
+                                <button type="button" class="btn btn-outline-secondary" id="increase-qty" style="width: 50px;">
+                                    +
+                                </button>
+                            </div>
                         </div>
+
+                        <div class="border rounded p-3 mb-3">
+                            <h6 class="fw-semibold mb-3">Order Summary</h6>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Game Price</span>
+                                <span id="game-price-display">Rp {{ number_format((int) $game->price, 0, ',', '.') }}</span>
+                            </div>
+                            <div id="equipment-summary">
+                                <div id="equipment-list"></div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">Equipment Total</span>
+                                    <span id="equipment-total">Rp 0</span>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted fw-semibold">Price per Package</span>
+                                <span class="fw-semibold" id="package-price">Rp {{ number_format((int) $game->price, 0, ',', '.') }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Quantity</span>
+                                <span id="quantity-display">1</span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold">Grand Total</span>
+                            <span class="fw-bold fs-5 text-primary" id="grand-total">Rp {{ number_format((int) $game->price, 0, ',', '.') }}</span>
+                        </div>
+
                         <form id="form" method="POST">
                           @csrf
                           <input type="hidden" name="game_id" value="{{ $game->id }}">
-                          <button type="submit" class="btn btn-primary w-100 mb-3">Order</button>
+                          <input type="hidden" name="quantity" id="quantity-input" value="1">
+                          <div id="equipment-inputs"></div>
+                          <button type="submit" class="btn btn-primary w-100 mb-3">Order Now</button>
                         </form>
                         <div class="text-muted d-block text-center small">
                             Please complete payment and contact us for confirmation.
@@ -110,6 +185,118 @@
 @endsection
 @push('script')
     <script>
+        const gamePrice = {{ (int) $game->price }};
+        let gameQuantity = 1;
+        let selectedEquipments = {};
+
+        // Initialize selected equipments on page load (all checked by default)
+        $(document).ready(function() {
+            $('.equipment-checkbox:checked').each(function() {
+                const equipmentId = $(this).val();
+                const price = parseFloat($(this).data('price'));
+                const name = $(this).data('name');
+                
+                selectedEquipments[equipmentId] = {
+                    name: name,
+                    price: price
+                };
+            });
+            calculateTotal();
+        });
+
+        // Game quantity controls
+        $('#increase-qty').on('click', function() {
+            gameQuantity++;
+            updateQuantity();
+        });
+
+        $('#decrease-qty').on('click', function() {
+            if (gameQuantity > 1) {
+                gameQuantity--;
+                updateQuantity();
+            }
+        });
+
+        function updateQuantity() {
+            $('#game-quantity').val(gameQuantity);
+            $('#quantity-input').val(gameQuantity);
+            $('#quantity-display').text(gameQuantity);
+            calculateTotal();
+        }
+
+        // Select all equipment checkbox
+        $('#select-all-equipment').on('change', function() {
+            const isChecked = $(this).is(':checked');
+            $('.equipment-checkbox').prop('checked', isChecked).trigger('change');
+        });
+
+        // Equipment checkbox handling
+        $('.equipment-checkbox').on('change', function() {
+            const equipmentId = $(this).val();
+            const isChecked = $(this).is(':checked');
+            const price = parseFloat($(this).data('price'));
+            const name = $(this).data('name');
+            
+            if (isChecked) {
+                selectedEquipments[equipmentId] = {
+                    name: name,
+                    price: price
+                };
+            } else {
+                delete selectedEquipments[equipmentId];
+            }
+
+            updateSelectAllCheckbox();
+            calculateTotal();
+        });
+
+        function updateSelectAllCheckbox() {
+            const totalCheckboxes = $('.equipment-checkbox').length;
+            const checkedCheckboxes = $('.equipment-checkbox:checked').length;
+            $('#select-all-equipment').prop('checked', totalCheckboxes === checkedCheckboxes && totalCheckboxes > 0);
+        }
+
+        function formatRupiah(number) {
+            return 'Rp ' + number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        function calculateTotal() {
+            // Calculate equipment total
+            let equipmentTotal = 0;
+            let equipmentListHtml = '';
+            
+            $('#equipment-inputs').empty();
+            
+            Object.keys(selectedEquipments).forEach(function(equipmentId) {
+                const equipment = selectedEquipments[equipmentId];
+                equipmentTotal += equipment.price;
+                
+                equipmentListHtml += `
+                    <div class="d-flex justify-content-between mb-1 small">
+                        <span>- ${equipment.name}</span>
+                        <span>${formatRupiah(equipment.price)}</span>
+                    </div>
+                `;
+                
+                // Add hidden input for form submission
+                $('#equipment-inputs').append(`
+                    <input type="hidden" name="equipments[]" value="${equipmentId}">
+                `);
+            });
+
+            $('#equipment-list').html(equipmentListHtml);
+            $('#equipment-total').text(formatRupiah(equipmentTotal));
+
+            // Calculate package price (game + equipment)
+            const packagePrice = gamePrice + equipmentTotal;
+            $('#package-price').text(formatRupiah(packagePrice));
+
+            // Calculate grand total (package × quantity)
+            const grandTotal = packagePrice * gameQuantity;
+            $('#grand-total').text(formatRupiah(grandTotal));
+        }
+
+        // Form submission
         $('#form').on('submit', function (e) {
             e.preventDefault();
             $.LoadingOverlay("show");

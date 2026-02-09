@@ -24,21 +24,11 @@
     </div>
 
     @php
-        $waText  = "Hi,\n\n";
-        $waText .= "I would like to purchase the following game:\n\n";
-        $waText .= "Order Number: {$order->order_number}\n";
-        $waText .= "Product Name: {$order->game->name}\n";
-        $waText .= "Price: Rp " . number_format((int) $order->game->price, 0, ',', '.') . "\n";
+        $equipmentTotal = $order->equipment_total;
+        $packagePrice = (int) $order->price + $equipmentTotal;
+        $grandTotal = $packagePrice * $order->quantity;
 
-        $productLink = route('game-detail', ['slug' => $order->game->slug]);
-        $waText .= "Product Link: {$productLink}\n\n";
-
-        if(auth()->check()) {
-            $waText .= "Customer Name: " . auth()->user()->name . "\n";
-            $waText .= "Customer Email: " . auth()->user()->email . "\n";
-        }
-
-        $waText .= "\nI'm ready to complete the payment.";
+        $waText = "Hi, I would like to confirm my order with order number *{$order->order_number}*. Thank you.";
 
         $phoneNumber = preg_replace('/^08/', '628', $setting->phone_number);
     @endphp
@@ -47,7 +37,7 @@
         <div class="row g-3">
 
             <div class="col-12 col-md-8">
-                <div class="card mb-0">
+                <div class="card mb-3">
                     <div class="card-body">
 
                         <h2 class="mb-4">Order Information</h2>
@@ -55,12 +45,8 @@
                             <table class="table table-bordered mb-0">
                                 <tbody>
                                     <tr>
-                                        <td><strong>Order Number</strong></td>
+                                        <td width="30%"><strong>Order Number</strong></td>
                                         <td>{{ $order->order_number }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>License Key</strong></td>
-                                        <td>{{ $order->license->license_key ?? '-' }}</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Order Date</strong></td>
@@ -76,8 +62,29 @@
                                             @endif
                                         </td>
                                     </tr>
+                                    @if($order->order_status == 1 && $order->license)
                                     <tr>
-                                        <td><strong>Image</strong></td>
+                                        <td><strong>License Key</strong></td>
+                                        <td>
+                                            {{ $order->license->license_key }}
+                                        </td>
+                                    </tr>
+                                    @endif
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h2 class="mb-4">Game Information</h2>
+                        <div class="table-responsive">
+                            <table class="table table-bordered mb-0">
+                                <tbody>
+                                    <tr>
+                                        <td width="30%"><strong>Image</strong></td>
                                         <td>
                                             @if($order->game->images->count())
                                                 <img src="{{ asset('storage/' . $order->game->images->first()->image) }}"
@@ -87,16 +94,12 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td><strong>Name</strong></td>
+                                        <td><strong>Game Name</strong></td>
                                         <td>{{ $order->game->name }}</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Summary</strong></td>
                                         <td>{{ $order->game->summary }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Price</strong></td>
-                                        <td>Rp {{ number_format((int) $order->game->price, 0, ',', '.') }}</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Link</strong></td>
@@ -110,9 +113,38 @@
                                 </tbody>
                             </table>
                         </div>
-
                     </div>
                 </div>
+
+                @if($order->orderEquipments->isNotEmpty())
+                <div class="card mb-0">
+                    <div class="card-body">
+                        <h2 class="mb-4">Equipment Included in Package</h2>
+                        <div class="table-responsive">
+                            <table class="table table-bordered mb-0">
+                                <thead>
+                                    <tr>
+                                        <td width="10%">#</td>
+                                        <td width="50%">Equipment Name</td>
+                                        <td width="40%" class="text-end">Price</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($order->orderEquipments as $index => $orderEquipment)
+                                    <tr>
+                                        <td>{{ $index + 1 }}</td>
+                                        <td>{{ $orderEquipment->equipment_name }}</td>
+                                        <td class="text-end">
+                                            Rp {{ number_format((int) $orderEquipment->equipment_price, 0, ',', '.') }}
+                                        </td>
+                                    </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                @endif
             </div>
 
             <div class="col-12 col-md-4">
@@ -136,10 +168,33 @@
                             </div>
                         </div>
 
+                        <div class="border rounded p-3 mb-3">
+                            <h6 class="fw-semibold mb-3">Price Breakdown</h6>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Game</span>
+                                <span>Rp {{ number_format((int) $order->price, 0, ',', '.') }}</span>
+                            </div>
+                            @if($equipmentTotal > 0)
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Equipment</span>
+                                <span>Rp {{ number_format($equipmentTotal, 0, ',', '.') }}</span>
+                            </div>
+                            @endif
+                            <hr>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fw-semibold">Price per Package</span>
+                                <span class="fw-semibold">Rp {{ number_format($packagePrice, 0, ',', '.') }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Quantity</span>
+                                <span>{{ $order->quantity }}</span>
+                            </div>
+                        </div>
+
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="fw-bold">Total</span>
-                            <span class="fw-bold fs-5">
-                                Rp {{ number_format((int) $order->game->price, 0, ',', '.') }}
+                            <span class="fw-bold">Grand Total</span>
+                            <span class="fw-bold fs-5 text-primary">
+                                Rp {{ number_format($grandTotal, 0, ',', '.') }}
                             </span>
                         </div>
 
@@ -155,14 +210,14 @@
                             <a href="{{ $order->game->download_url }}"
                                class="btn btn-primary w-100 mb-3"
                                target="_blank">
-                                Download
+                                Download Game
                             </a>
                         @endif
 
                         <a href="https://wa.me/{{ $phoneNumber }}?text={{ urlencode($waText) }}"
                            class="btn btn-success w-100 mb-3"
                            target="_blank">
-                            <i class="bi bi-whatsapp"></i> Contact via WhatsApp
+                            Contact via WhatsApp
                         </a>
 
                         <div class="text-muted text-center small">

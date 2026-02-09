@@ -11,7 +11,7 @@
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"></li>
                     <li class="breadcrumb-item">admin</li>
-                    <li class="breadcrumb-item">game-rent</li>
+                    <li class="breadcrumb-item active">game-rent</li>
                 </ol>
             </nav>
         </div>
@@ -30,8 +30,10 @@
                                 <th>Order Number</th>
                                 <th>Game</th>
                                 <th>User</th>
+                                <th>Order Date</th>
                                 <th>Start Date</th>
                                 <th>End Date</th>
+                                <th>Total Price</th>
                                 <th>Order Status</th>
                                 <th>Action</th>
                             </tr>
@@ -97,12 +99,40 @@
                     <div class="col-md-8"><span id="detail-end-date">-</span></div>
                 </div>
                 <div class="row mb-3">
+                    <div class="col-md-4"><strong>Venue:</strong></div>
+                    <div class="col-md-8"><span id="detail-venue">-</span></div>
+                </div>
+                <div class="row mb-3">
                     <div class="col-md-4"><strong>Message:</strong></div>
                     <div class="col-md-8"><span id="detail-message">-</span></div>
                 </div>
                 <div class="row mb-3">
-                    <div class="col-md-4"><strong>Venue:</strong></div>
-                    <div class="col-md-8"><span id="detail-venue">-</span></div>
+                    <div class="col-md-4"><strong>Game Price:</strong></div>
+                    <div class="col-md-8"><span id="detail-game-price">-</span></div>
+                </div>
+                <div id="equipment-section" style="display: none;">
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Equipment:</strong></div>
+                        <div class="col-md-8">
+                            <div id="detail-equipment-list"></div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Equipment Total:</strong></div>
+                        <div class="col-md-8"><span id="detail-equipment-total">-</span></div>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4"><strong>Package Price:</strong></div>
+                    <div class="col-md-8"><span id="detail-package-price">-</span></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4"><strong>Quantity:</strong></div>
+                    <div class="col-md-8"><span id="detail-quantity">-</span></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4"><strong>Estimated Total:</strong></div>
+                    <div class="col-md-8"><span id="detail-total-price">-</span></div>
                 </div>
                 <div class="row mb-3">
                     <div class="col-md-4"><strong>Order Status:</strong></div>
@@ -124,6 +154,15 @@
 
 @push('script')
 <script>
+  function formatRupiah(angka) {
+      if (!angka) return '-';
+      return new Intl.NumberFormat('id-ID', {
+          style: 'currency',
+          currency: 'IDR',
+          minimumFractionDigits: 0
+      }).format(angka);
+  }
+
   $(document).ready(function () {
       $('#dataTable').DataTable({
           processing: true,
@@ -138,11 +177,13 @@
                   className: 'align-middle text-center',
                   render: (data, type, row, meta) => meta.row + meta.settings._iDisplayStart + 1
               },
-              { data: 'order_number', name: 'order_number', className: 'align-middle' },
+              { data: 'order_number', name: 'order_number', className: 'align-middle text-nowrap' },
               { data: 'game', name: 'game', className: 'align-middle' },
               { data: 'user', name: 'user', className: 'align-middle' },
-              { data: 'start_date', name: 'start_date', className: 'align-middle' },
-              { data: 'end_date', name: 'end_date', className: 'align-middle' },
+              { data: 'created_at', name: 'created_at', className: 'align-middle text-nowrap' },
+              { data: 'start_date', name: 'start_date', className: 'align-middle text-nowrap' },
+              { data: 'end_date', name: 'end_date', className: 'align-middle text-nowrap' },
+              { data: 'price', name: 'price', className: 'align-middle text-nowrap' },
               { data: 'order_status', name: 'order_status', className: 'align-middle' },
               { data: 'action', name: 'action', className: 'align-middle', orderable: false, searchable: false }
           ]
@@ -186,6 +227,32 @@
               $('#detail-end-date').text(response.end_date || '-');
               $('#detail-message').text(response.message || '-');
               $('#detail-venue').text(response.venue || '-');
+              $('#detail-game-price').text(formatRupiah(response.price));
+              
+              // Equipment details (from game.equipments)
+              let equipmentTotal = 0;
+              if (response.game && response.game.equipments && response.game.equipments.length > 0) {
+                  let equipmentHtml = '<ul class="mb-0">';
+                  response.game.equipments.forEach(equipment => {
+                      equipmentHtml += `<li>${equipment.name}: ${formatRupiah(equipment.price)}</li>`;
+                      equipmentTotal += parseFloat(equipment.price);
+                  });
+                  equipmentHtml += '</ul>';
+                  $('#detail-equipment-list').html(equipmentHtml);
+                  $('#detail-equipment-total').text(formatRupiah(equipmentTotal));
+                  $('#equipment-section').show();
+              } else {
+                  $('#equipment-section').hide();
+              }
+              
+              // Calculate totals
+              const packagePrice = parseFloat(response.price || 0) + equipmentTotal;
+              const quantity = response.quantity || 1;
+              const totalPrice = packagePrice * quantity;
+              
+              $('#detail-package-price').text(formatRupiah(packagePrice));
+              $('#detail-quantity').text(quantity);
+              $('#detail-total-price').text(formatRupiah(totalPrice));
               
               const statusMap = {
                   0: '<span class="badge bg-danger text-white">Pending</span>',

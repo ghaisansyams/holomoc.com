@@ -14,7 +14,7 @@ class GameOrderController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $data = GameOrder::with(['game', 'user'])
+            $data = GameOrder::with(['game', 'user', 'orderEquipments'])
                 ->where('status', 1)
                 ->orderBy('created_at', 'DESC');
             
@@ -26,9 +26,16 @@ class GameOrderController extends Controller
                 ->addColumn('user', function ($row) {
                     return $row->user ? $row->user->name : '-';
                 })
+                ->addColumn('created_at', function ($row) {
+                    return $row->created_at ? $row->created_at->format('d M Y, H:i') : '-';
+                })
                 ->addColumn('price', function ($row) {
+                    $equipmentTotal = $row->orderEquipments ? $row->orderEquipments->sum('equipment_price') : 0;
+                    $packagePrice = (int) $row->price + $equipmentTotal;
+                    $grandTotal = $packagePrice * $row->quantity;
+                    
                     return '<span class="badge bg-success">Rp ' .
-                        number_format((float) $row->price, 0, ',', '.') .
+                        number_format($grandTotal, 0, ',', '.') .
                     '</span>';
                 })
                 ->addColumn('order_status', function ($row) {
@@ -58,7 +65,7 @@ class GameOrderController extends Controller
 
     public function show($id)
     {
-        $gameOrder = GameOrder::with(['game', 'game.images', 'user', 'license'])->find($id);
+        $gameOrder = GameOrder::with(['game', 'game.images', 'user', 'license', 'orderEquipments'])->find($id);
 
         if (!$gameOrder) {
             return response()->json(['error' => 'Game Order not found.'], 404);

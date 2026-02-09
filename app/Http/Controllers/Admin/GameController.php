@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Models\Game;
 use App\Models\GameImage;
 use App\Models\GameVideo;
+use App\Models\Equipment;
+use App\Models\GameEquipment;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -69,6 +71,13 @@ class GameController extends Controller
                 'download_url' => 'required|string',
                 'youtube_urls' => 'nullable|array',
                 'youtube_urls.*' => 'nullable|string|url',
+                'existing_equipment_ids' => 'nullable|array',
+                'existing_equipment_ids.*' => 'nullable|integer|exists:equipments,id',
+                'existing_equipments' => 'nullable|array',
+                'new_equipments' => 'nullable|array',
+                'new_equipments.*.name' => 'required|string|max:255',
+                'new_equipments.*.description' => 'nullable|string',
+                'new_equipments.*.price' => 'required|numeric|min:0',
             ]);
 
             if ($validator->fails()) {
@@ -92,6 +101,53 @@ class GameController extends Controller
                 $this->saveYoutubeVideos($request->youtube_urls, $game->id);
             }
 
+            // Handle existing equipments (yang dipilih dari dropdown)
+            if ($request->has('existing_equipment_ids') && !empty($request->existing_equipment_ids)) {
+                foreach ($request->existing_equipment_ids as $equipmentId) {
+                    if (!empty($equipmentId)) {
+                        // Update equipment jika ada perubahan
+                        if ($request->has('existing_equipments') && isset($request->existing_equipments[$equipmentId])) {
+                            $equipmentData = $request->existing_equipments[$equipmentId];
+                            Equipment::where('id', $equipmentId)->update([
+                                'name' => $equipmentData['name'],
+                                'description' => $equipmentData['description'] ?? null,
+                                'price' => $equipmentData['price'],
+                            ]);
+                        }
+                        
+                        GameEquipment::create([
+                            'game_id' => $game->id,
+                            'equipment_id' => $equipmentId,
+                        ]);
+                    }
+                }
+            }
+
+            // Handle new equipments (yang dibuat baru)
+            if ($request->has('new_equipments') && !empty($request->new_equipments)) {
+                foreach ($request->new_equipments as $newEquipment) {
+                    if (!empty($newEquipment['name']) && !empty($newEquipment['price'])) {
+                        // Cek apakah equipment dengan nama ini sudah ada
+                        $equipment = Equipment::where('name', $newEquipment['name'])->first();
+                        
+                        if (!$equipment) {
+                            // Buat equipment baru jika belum ada
+                            $equipment = Equipment::create([
+                                'name' => $newEquipment['name'],
+                                'description' => $newEquipment['description'] ?? null,
+                                'price' => $newEquipment['price'],
+                            ]);
+                        }
+                        
+                        // Buat relasi game_equipment
+                        GameEquipment::create([
+                            'game_id' => $game->id,
+                            'equipment_id' => $equipment->id,
+                        ]);
+                    }
+                }
+            }
+
             return response()->json(['success' => true]);
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 500);
@@ -99,7 +155,7 @@ class GameController extends Controller
     }
 
     public function show($id) {
-        $game = Game::with(['gameImages', 'gameVideos'])->find($id);
+        $game = Game::with(['gameImages', 'gameVideos', 'equipments'])->find($id);
 
         if (!$game) {
             return response()->json(['error' => 'Game not found.'], 404);
@@ -120,6 +176,15 @@ class GameController extends Controller
             return [
                 'id' => $video->id,
                 'url' => $video->youtube_url,
+            ];
+        });
+
+        $game->equipments_data = $game->equipments->map(function($equipment) {
+            return [
+                'id' => $equipment->id,
+                'name' => $equipment->name,
+                'description' => $equipment->description,
+                'price' => $equipment->price,
             ];
         });
 
@@ -150,6 +215,13 @@ class GameController extends Controller
                 'youtube_urls.*' => 'nullable|string|url',
                 'deleted_videos' => 'nullable|array',
                 'deleted_videos.*' => 'integer|exists:game_videos,id',
+                'existing_equipment_ids' => 'nullable|array',
+                'existing_equipment_ids.*' => 'nullable|integer|exists:equipments,id',
+                'existing_equipments' => 'nullable|array',
+                'new_equipments' => 'nullable|array',
+                'new_equipments.*.name' => 'required|string|max:255',
+                'new_equipments.*.description' => 'nullable|string',
+                'new_equipments.*.price' => 'required|numeric|min:0',
             ]);
 
             if ($validator->fails()) {
@@ -185,26 +257,65 @@ class GameController extends Controller
                 $this->uploadImages($request->file('images'), $game->id);
             }
 
-            // PERBAIKAN: Hapus video yang ditandai untuk dihapus
             if ($request->has('deleted_videos') && !empty($request->deleted_videos)) {
                 $this->deleteVideos($request->deleted_videos);
             }
 
-            // PERBAIKAN: Hapus semua video yang tidak ada di deleted_videos, lalu simpan yang baru
-            // Ambil ID video yang tetap ada (tidak dihapus)
-            $deletedVideoIds = $request->deleted_videos ?? [];
-            
-            // Hapus semua video lama kecuali yang baru saja dihapus sudah di-handle di atas
-            // Kita perlu hapus semua video lama dan simpan ulang dari form
-            $existingVideoIds = $game->gameVideos()->pluck('id')->toArray();
-            $videoIdsToKeep = array_diff($existingVideoIds, $deletedVideoIds);
-            
-            // Hapus semua video lama
             GameVideo::where('game_id', $game->id)->delete();
             
-            // Simpan video baru dari form
             if ($request->has('youtube_urls')) {
                 $this->saveYoutubeVideos($request->youtube_urls, $game->id);
+            }
+
+            // Delete all existing game_equipments relations
+            GameEquipment::where('game_id', $game->id)->delete();
+
+            // Handle existing equipments (yang dipilih dari dropdown atau sudah ada sebelumnya)
+            if ($request->has('existing_equipment_ids') && !empty($request->existing_equipment_ids)) {
+                foreach ($request->existing_equipment_ids as $equipmentId) {
+                    if (!empty($equipmentId)) {
+                        // Update equipment jika ada perubahan
+                        if ($request->has('existing_equipments') && isset($request->existing_equipments[$equipmentId])) {
+                            $equipmentData = $request->existing_equipments[$equipmentId];
+                            Equipment::where('id', $equipmentId)->update([
+                                'name' => $equipmentData['name'],
+                                'description' => $equipmentData['description'] ?? null,
+                                'price' => $equipmentData['price'],
+                            ]);
+                        }
+                        
+                        // Buat relasi game_equipment
+                        GameEquipment::create([
+                            'game_id' => $game->id,
+                            'equipment_id' => $equipmentId,
+                        ]);
+                    }
+                }
+            }
+
+            // Handle new equipments (yang dibuat baru)
+            if ($request->has('new_equipments') && !empty($request->new_equipments)) {
+                foreach ($request->new_equipments as $newEquipment) {
+                    if (!empty($newEquipment['name']) && !empty($newEquipment['price'])) {
+                        // Cek apakah equipment dengan nama ini sudah ada
+                        $equipment = Equipment::where('name', $newEquipment['name'])->first();
+                        
+                        if (!$equipment) {
+                            // Buat equipment baru jika belum ada
+                            $equipment = Equipment::create([
+                                'name' => $newEquipment['name'],
+                                'description' => $newEquipment['description'] ?? null,
+                                'price' => $newEquipment['price'],
+                            ]);
+                        }
+                        
+                        // Buat relasi game_equipment
+                        GameEquipment::create([
+                            'game_id' => $game->id,
+                            'equipment_id' => $equipment->id,
+                        ]);
+                    }
+                }
             }
 
             return response()->json(['success' => true]);
@@ -228,6 +339,14 @@ class GameController extends Controller
             return response()->json(['success' => true]);
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function getEquipments(Request $request)
+    {
+        if ($request->ajax()) {
+            $equipments = Equipment::where('status', 1)->orderBy('name', 'ASC')->get();
+            return response()->json(['equipments' => $equipments]);
         }
     }
 
