@@ -133,8 +133,6 @@
                     $.LoadingOverlay("hide");
 
                     if (response.success) {
-                        window.open(response.url, '_blank');
-
                         Swal.fire({
                             icon: 'success',
                             title: 'Order Placed!',
@@ -142,7 +140,7 @@
                             timer: 3000,
                             showConfirmButton: false
                         }).then(() => {
-                            window.location.href = `/history/digital-product-order/${response.order_number}`;
+                            window.location.href = response.url;
                         });
                     }
                 },
