@@ -713,11 +713,9 @@
             text-align: center;
         }
 
-        #loading-page .loading-text {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #2dd4bf;
-            letter-spacing: 0.1em;
+        #loading-page .loading-logo {
+            width: 250px;
+            height: auto;
             animation: pulse 1.5s ease-in-out infinite;
         }
 
@@ -734,7 +732,11 @@
 <body class="theme-dark">
     <div id="loading-page">
         <div class="loading-content">
-            <div class="loading-text">Holomoc</div>
+            <img 
+                src="{{ asset('holomoc.svg') }}" 
+                alt="Holomoc"
+                class="loading-logo"
+            >
         </div>
     </div>
 
