@@ -30,6 +30,7 @@ class VerificationSuccessMail extends Mailable
     public function content(): Content
     {
         return new Content(
+            
             view: 'emails.verification-success',
             with: [
                 'user' => $this->user,

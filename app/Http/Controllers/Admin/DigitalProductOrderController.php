@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use Illuminate\Http\Request;
 use App\Models\DigitalProductOrder;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Mail;
 use Yajra\DataTables\Facades\DataTables;
+use App\Mail\DigitalProductOrderApprovedMail;
 
 class DigitalProductOrderController extends Controller
 {
@@ -78,7 +80,7 @@ class DigitalProductOrderController extends Controller
 
     public function approve($id)
     {
-        $digitalProductOrder = DigitalProductOrder::find($id);
+        $digitalProductOrder = DigitalProductOrder::with(['digitalProduct', 'user'])->find($id);
 
         if (!$digitalProductOrder) {
             return response()->json(['success' => false, 'message' => 'Digital Product Order not found.'], 404);
@@ -89,6 +91,11 @@ class DigitalProductOrderController extends Controller
         }
 
         $digitalProductOrder->update(['order_status' => 1]);
+
+        // Send email notification
+        if ($digitalProductOrder->user && $digitalProductOrder->user->email) {
+            Mail::to($digitalProductOrder->user->email)->send(new DigitalProductOrderApprovedMail($digitalProductOrder));
+        }
 
         return response()->json(['success' => true, 'message' => 'Digital Product Order approved successfully.']);
     }

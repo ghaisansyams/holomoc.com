@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Admin;
 
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
-use App\Models\GameOrder;
 use App\Models\License;
-use Yajra\DataTables\Facades\DataTables;
+use App\Models\GameOrder;
 use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use App\Mail\GameOrderApprovedMail;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Mail;
+use Yajra\DataTables\Facades\DataTables;
 
 class GameOrderController extends Controller
 {
@@ -89,7 +91,7 @@ class GameOrderController extends Controller
 
     public function approve($id)
     {
-        $gameOrder = GameOrder::find($id);
+        $gameOrder = GameOrder::with(['game', 'user'])->find($id);
 
         if (!$gameOrder) {
             return response()->json(['success' => false, 'message' => 'Game Order not found.'], 404);
@@ -108,6 +110,11 @@ class GameOrderController extends Controller
             'license_key' => $licenseKey,
             'status' => 1
         ]);
+
+        // Send email notification
+        if ($gameOrder->user && $gameOrder->user->email) {
+            Mail::to($gameOrder->user->email)->send(new GameOrderApprovedMail($gameOrder, $licenseKey));
+        }
 
         return response()->json([
             'success' => true, 

@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
 use App\Models\GameRent;
+use Illuminate\Http\Request;
+use App\Mail\GameRentApprovedMail;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Mail;
 use Yajra\DataTables\Facades\DataTables;
 
 class GameRentController extends Controller
@@ -93,7 +95,7 @@ class GameRentController extends Controller
 
     public function approve($id)
     {
-        $gameRent = GameRent::find($id);
+        $gameRent = GameRent::with(['game', 'user'])->find($id);
 
         if (!$gameRent) {
             return response()->json(['success' => false, 'message' => 'Game Rent not found.'], 404);
@@ -104,6 +106,11 @@ class GameRentController extends Controller
         }
 
         $gameRent->update(['order_status' => 1]);
+
+        // Send email notification
+        if ($gameRent->user && $gameRent->user->email) {
+            Mail::to($gameRent->user->email)->send(new GameRentApprovedMail($gameRent));
+        }
 
         return response()->json([
             'success' => true, 
