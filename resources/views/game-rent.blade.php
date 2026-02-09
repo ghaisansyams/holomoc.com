@@ -215,7 +215,7 @@
                             <span class="fw-bold fs-5 text-primary" id="grand-total">Rp {{ number_format((int) $game->price + $game->equipments->sum('price'), 0, ',', '.') }}</span>
                         </div>
 
-                        <button type="submit" class="btn btn-warning w-100 mb-3" id="submit-btn">Submit Rent Request</button>
+                        <button type="submit" class="btn btn-primary w-100 mb-3" id="submit-btn">Submit Rent Request</button>
                         
                         <div class="text-muted d-block text-center small">
                             Please complete the form and contact us for quotation confirmation.

@@ -91,16 +91,15 @@
                                               class="btn btn-primary rounded-pill px-4" target="_blank">
                                                 Download
                                             </a>
-                                        @else
-                                            <a href="{{ route('digital-product-checkout', ['digital-product' => $digitalProduct->slug]) }}"
-                                              class="btn btn-primary rounded-pill px-4">
-                                                Get
-                                            </a>
                                         @endif
+                                        <a href="{{ route('digital-product-checkout', ['digital-product' => $digitalProduct->slug]) }}"
+                                          class="btn btn-primary rounded-pill px-4">
+                                            Order
+                                        </a>
                                     @else
                                         <a href="{{ route('login') }}"
                                           class="btn btn-primary rounded-pill px-4">
-                                            Get
+                                            Order
                                         </a>
                                     @endauth
                                 </div>

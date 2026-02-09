@@ -108,28 +108,27 @@
                                 <h4 class="mb-4">Rp {{ number_format((int) $game->price, 0, ',', '.') }}</h4>
                                 <div class="mb-4">
                                     @auth
-                                    @if ($hasPurchased)
-                                    <a href="{{ $game->download_url }}" class="btn btn-primary rounded-pill px-4"
-                                        target="_blank">
-                                        Download
-                                    </a>
+                                      @if ($hasPurchased)
+                                        <a href="{{ $game->download_url }}" class="btn btn-primary rounded-pill px-4"
+                                            target="_blank">
+                                            Download
+                                        </a>
+                                      @endif
+                                      <a href="{{ route('game-checkout', ['game' => $game->slug]) }}"
+                                          class="btn btn-primary rounded-pill px-4">
+                                          Order
+                                      </a>
+                                      <a href="{{ route('game-rent', ['game' => $game->slug]) }}"
+                                          class="btn btn-warning rounded-pill px-4">
+                                          Rent
+                                      </a>
                                     @else
-                                    <a href="{{ route('game-checkout', ['game' => $game->slug]) }}"
-                                        class="btn btn-primary rounded-pill px-4">
-                                        Get
-                                    </a>
-                                    @endif
-                                    <a href="{{ route('game-rent', ['game' => $game->slug]) }}"
-                                        class="btn btn-warning rounded-pill px-4">
-                                        Rent
-                                    </a>
-                                    @else
-                                    <a href="{{ route('login') }}" class="btn btn-primary rounded-pill px-4">
-                                        Get
-                                    </a>
-                                    <a href="{{ route('login') }}" class="btn btn-warning rounded-pill px-4">
-                                        Rent
-                                    </a>
+                                      <a href="{{ route('login') }}" class="btn btn-primary rounded-pill px-4">
+                                          Order
+                                      </a>
+                                      <a href="{{ route('login') }}" class="btn btn-warning rounded-pill px-4">
+                                          Rent
+                                      </a>
                                     @endauth
                                 </div>
                                 @if($game->equipments->isNotEmpty())
