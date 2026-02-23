@@ -214,7 +214,7 @@
                             </a>
                         @endif
 
-                        <a href="https://wa.me/{{ $phoneNumber }}?text={{ urlencode($waText) }}"
+                        <a href="https://wa.me/{{ $phoneNumber }}?text={{ rawurlencode($waText) }}"
                            class="btn btn-success w-100 mb-3"
                            target="_blank">
                             Contact via WhatsApp
