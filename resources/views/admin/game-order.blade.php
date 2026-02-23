@@ -210,7 +210,6 @@
               $('#detail-game-price').text(formatRupiah(response.price));
               $('#detail-license-key').text(response.license ? response.license.license_key : '-');
               
-              // Equipment details
               let equipmentTotal = 0;
               if (response.order_equipments && response.order_equipments.length > 0) {
                   let equipmentHtml = '<ul class="mb-0">';
@@ -226,7 +225,6 @@
                   $('#equipment-section').hide();
               }
               
-              // Calculate totals
               const packagePrice = parseFloat(response.price) + equipmentTotal;
               const quantity = response.quantity || 1;
               const totalPrice = packagePrice * quantity;

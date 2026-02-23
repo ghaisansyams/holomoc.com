@@ -229,7 +229,6 @@
               $('#detail-venue').text(response.venue || '-');
               $('#detail-game-price').text(formatRupiah(response.price));
               
-              // Equipment details (from game.equipments)
               let equipmentTotal = 0;
               if (response.game && response.game.equipments && response.game.equipments.length > 0) {
                   let equipmentHtml = '<ul class="mb-0">';
@@ -245,7 +244,6 @@
                   $('#equipment-section').hide();
               }
               
-              // Calculate totals
               const packagePrice = parseFloat(response.price || 0) + equipmentTotal;
               const quantity = response.quantity || 1;
               const totalPrice = packagePrice * quantity;
