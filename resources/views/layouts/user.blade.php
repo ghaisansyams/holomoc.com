@@ -173,7 +173,7 @@
 
           @foreach ($setting->socialMedia as $socialMedia)
             <li class="footer-item">
-              <img src="{{ asset('storage/' . $socialMedia->icon) }}" class="sidebar-icon-img">
+              <img src="{{ asset('storage/' . $socialMedia->icon) }}" class="footer-icon-img">
               <a href="{{ $socialMedia->url }}" target="_blank" class="text-decoration-none text-white">
                 {{ $socialMedia->name }}
               </a>

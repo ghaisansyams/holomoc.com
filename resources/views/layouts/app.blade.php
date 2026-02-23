@@ -566,6 +566,13 @@
             color: #ffffff !important;
         }
 
+        .footer-icon-img {
+            width: 1.2rem;
+            height: 1.2rem;
+            object-fit: contain;
+            opacity: 0.6;
+        }
+        
         .sidebar-icon-img {
             width: 1.3rem;
             height: 1.3rem;
