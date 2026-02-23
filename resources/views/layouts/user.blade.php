@@ -152,7 +152,7 @@
         <ul class="list-unstyled d-flex flex-column gap-1">
           <li class="footer-item">
             <i class="bi bi-geo-alt-fill"></i>
-            <a href="{{ urlencode($setting->map_url) }}" target="_blank" class="text-decoration-none text-white">
+            <a href="{{ $setting->map_url }}" target="_blank" class="text-decoration-none text-white">
               {{ $setting->address }}
             </a>
           </li>
