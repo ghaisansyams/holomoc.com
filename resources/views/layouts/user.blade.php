@@ -149,7 +149,7 @@
 
       <div class="col-12 col-md-3">
         <h6 class="mb-3">Contact</h6>
-        <ul class="list-unstyled mb-2">
+        <ul class="list-unstyled">
           <li class="footer-item">
             <i class="bi bi-geo-alt-fill"></i>
             <a href="{{ $setting->map_url }}" target="_blank" class="text-decoration-none text-white">
@@ -171,7 +171,7 @@
             </a>
           </li>
         </ul>
-        <div class="d-flex gap-2">
+        <div class="d-flex gap-3">
           @foreach ($setting->socialMedia as $socialMedia)
           <a href="{{ $socialMedia->url }}" target="_blank" class="text-decoration-none text-white">
             <img src="{{ asset('storage/' . $socialMedia->icon) }}" class="footer-icon-img">
