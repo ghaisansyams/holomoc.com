@@ -95,7 +95,7 @@
           @endforeach
       </div>
 
-      <div class="mb-4 mb-md-5 fs-4 text-center">Partnerships</div>
+      <div class="mb-4 mb-md-5 fs-4 text-center">Recent Clients</div>
       <div class="partnership-slider" style="margin-bottom: 50px;">
           @foreach ($partnerships as $partnership)
               <div>

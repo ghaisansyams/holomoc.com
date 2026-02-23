@@ -152,15 +152,23 @@
         <ul class="list-unstyled">
           <li class="footer-item">
             <i class="bi bi-geo-alt-fill"></i>
-            <span>{{ $setting->address }}</span>
+            <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($setting->address) }}" target="_blank" class="text-decoration-none text-white">
+              {{ $setting->address }}
+            </a>
           </li>
+
           <li class="footer-item">
             <i class="bi bi-envelope"></i>
-            <span>{{ $setting->email }}</span>
+            <a href="mailto:{{ $setting->email }}" class="text-decoration-none text-white">
+              {{ $setting->email }}
+            </a>
           </li>
+
           <li class="footer-item">
             <i class="bi bi-whatsapp"></i>
-            <span>{{ '+' . $setting->phone_number }}</span>
+            <a href="https://wa.me/{{ $setting->phone_number }}" target="_blank" class="text-decoration-none text-white">
+              {{ '+' . $setting->phone_number }}
+            </a>
           </li>
         </ul>
       </div>
