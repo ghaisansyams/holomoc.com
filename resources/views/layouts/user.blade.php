@@ -149,10 +149,10 @@
 
       <div class="col-12 col-md-3">
         <h6 class="mb-3">Contact</h6>
-        <ul class="list-unstyled">
+        <ul class="list-unstyled d-flex flex-column gap-1">
           <li class="footer-item">
             <i class="bi bi-geo-alt-fill"></i>
-            <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($setting->address) }}" target="_blank" class="text-decoration-none text-white">
+            <a href="{{ urlencode($setting->map_url) }}" target="_blank" class="text-decoration-none text-white">
               {{ $setting->address }}
             </a>
           </li>
@@ -170,6 +170,15 @@
               {{ '+' . $setting->phone_number }}
             </a>
           </li>
+
+          @foreach ($setting->socialMedia as $socialMedia)
+            <li class="footer-item">
+              <img src="{{ asset('storage/' . $socialMedia->icon) }}" class="sidebar-icon-img">
+              <a href="{{ $socialMedia->url }}" target="_blank" class="text-decoration-none text-white">
+                {{ $socialMedia->name }}
+              </a>
+            </li>
+          @endforeach
         </ul>
       </div>
     </div>

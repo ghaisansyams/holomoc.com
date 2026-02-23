@@ -61,11 +61,15 @@
                     </div>
                     <div class="form-group">
                         <label>Phone Number *</label>
-                        <input type="text" class="form-control" name="phone_number">
+                        <input type="text" class="form-control number" name="phone_number">
                     </div>
                     <div class="form-group">
                         <label>Address *</label>
                         <textarea class="form-control" name="address" rows="5"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Map URL *</label>
+                        <input type="text" class="form-control" name="map_url">
                     </div>
                     <div class="form-group">
                         <label>Title *</label>
@@ -114,8 +118,8 @@
                         <label class="mb-3">Social Media</label>
                         <div id="socialMediaContainer"></div>
                         <div id="deletedSocialMedia"></div>
-                        <button type="button" class="btn btn-primary btn-sm w-100" id="addSocialMedia">
-                            <i class="fas fa-plus"></i> Create
+                        <button type="button" class="btn btn-primary btn-sm" id="addSocialMedia">
+                            <i class="fas fa-plus"></i> Add Social Media Account
                         </button>
                     </div>
                 </div>
@@ -192,7 +196,7 @@
             html += '<img src="' + iconUrl + '" width="80" height="80" style="object-fit: cover;">';
         }
         html += '</div>';
-        html += '<button type="button" class="btn btn-danger btn-sm w-100 remove-social-media" data-index="' + index + '" data-id="' + id + '">Delete</button>';
+        html += '<button type="button" class="btn btn-danger btn-sm remove-social-media" data-index="' + index + '" data-id="' + id + '">Delete</button>';
         html += '</div>';
 
         return html;
@@ -297,6 +301,7 @@
                 $('#editForm [name="email"]').val(data.email);
                 $('#editForm [name="phone_number"]').val(data.phone_number);
                 $('#editForm [name="address"]').val(data.address);
+                $('#editForm [name="map_url"]').val(data.map_url);
                 $('#editForm [name="title"]').val(data.title);
                 $('#editForm [name="subtitle"]').val(data.subtitle);
                 $('#editForm [name="description"]').val(data.description);
