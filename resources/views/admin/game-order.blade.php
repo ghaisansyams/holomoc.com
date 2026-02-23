@@ -196,7 +196,7 @@
               }
               
               if (response.game && response.game.slug) {
-                  const gameUrl = `{{ url('/games') }}/${response.game.slug}`;
+                  const gameUrl = `{{ url('/game') }}/${response.game.slug}`;
                   $('#detail-game-link').attr('href', gameUrl).show();
                   $('#detail-game-link-none').hide();
               } else {
