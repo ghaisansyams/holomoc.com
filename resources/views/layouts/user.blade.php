@@ -171,7 +171,7 @@
             </a>
           </li>
         </ul>
-        <div class="d-flex gap-3">
+        <div class="d-flex gap-4">
           @foreach ($setting->socialMedia as $socialMedia)
           <a href="{{ $socialMedia->url }}" target="_blank" class="text-decoration-none text-white">
             <img src="{{ asset('storage/' . $socialMedia->icon) }}" class="footer-icon-img">
