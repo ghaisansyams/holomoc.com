@@ -15,6 +15,7 @@ class ArticleController extends Controller
             $tag = $request->input('tag', '');
 
             $articles = Article::where('status', 1)
+                ->where('article_status', 1)
                 ->with(['articleImages', 'tags'])
                 ->when($search, function ($query) use ($search) {
                     $query->where('name', 'like', '%' . $search . '%');
@@ -47,6 +48,10 @@ class ArticleController extends Controller
             ->where('status', 1)
             ->with(['articleImages', 'articleVideos', 'tags'])
             ->firstOrFail();
+
+        if ($article->article_status != 1) {
+            return redirect()->route('articles');
+        }
 
         return view('article-detail', compact('article'));
     }

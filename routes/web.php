@@ -29,6 +29,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/game/equipments', ['App\Http\Controllers\Admin\GameController', 'getEquipments'])->name('game.equipments');
         Route::resource('game', 'App\Http\Controllers\Admin\GameController');
         Route::resource('article', 'App\Http\Controllers\Admin\ArticleController');
+        Route::post('article/{article}/publish', ['App\Http\Controllers\Admin\ArticleController', 'publish'])->name('article.publish');
         Route::resource('user', 'App\Http\Controllers\Admin\UserController');
         Route::post('user/verify/{id}', ['App\Http\Controllers\Admin\UserController', 'verify'])->name('user.verify');
         Route::resource('widget', 'App\Http\Controllers\Admin\WidgetController');

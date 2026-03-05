@@ -22,6 +22,12 @@
             <input type="text" class="form-control" id="search-input" placeholder="Search">
         </div>
     </div>
+
+    <div id="tag-filter-info" class="mb-4" style="display: none;">
+        <span class="text-muted">Filtered by tag : </span>
+        <span class="badge bg-secondary" id="active-tag-label"></span>
+    </div>
+
     <section class="section">
         <div id="loading" class="text-center my-5" style="display: none;">
             <div class="spinner-border text-primary" role="status">
@@ -45,9 +51,18 @@
 @push('script')
 <script>
 $(document).ready(function () {
-    let currentPage = 1;
-    let currentSearch = '';
-    let currentSort = 'desc';
+    var urlParams = new URLSearchParams(window.location.search);
+
+    var currentPage = 1;
+    var currentSearch = '';
+    var currentSort = 'desc';
+    var currentTag = urlParams.get('tag') || '';
+
+    // Tampilkan indicator kalau ada tag aktif
+    if (currentTag) {
+        $('#active-tag-label').text(currentTag);
+        $('#tag-filter-info').show();
+    }
 
     function loadArticles(page) {
         page = page || 1;
@@ -61,6 +76,7 @@ $(document).ready(function () {
                 page: page,
                 search: currentSearch,
                 sort: currentSort,
+                tag: currentTag,
             },
             dataType: 'json',
             success: function (response) {

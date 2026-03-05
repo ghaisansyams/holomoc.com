@@ -38,15 +38,28 @@ class ArticleController extends Controller
                 ->addColumn('summary', function ($row) {
                     return Str::limit(strip_tags($row->summary), 50, '...');
                 })
+                ->addColumn('article_status', function ($row) {
+                    if ($row->article_status == 1) {
+                        return '<span class="badge bg-success">Published</span>';
+                    }
+                    return '<span class="badge bg-secondary">Draft</span>';
+                })
                 ->addColumn('action', function ($row) {
+                    $publishLabel = $row->article_status == 1 ? 'Unpublish' : 'Publish';
+                    $publishClass = $row->article_status == 1 ? 'btn-warning' : 'btn-success';
+
                     $html = '<div style="display: flex; flex-wrap: nowrap; gap: 3px;">';
+                    $html .= '<button type="button" class="btn ' . $publishClass . ' publish"
+                        data-id="' . $row->id . '"
+                        data-name="' . $row->name . '"
+                        data-status="' . $row->article_status . '">' . $publishLabel . '</button>';
                     $html .= '<button type="button" class="btn btn-primary edit" data-id="' . $row->id . '">Edit</button>';
                     $html .= '<button type="button" class="btn btn-danger delete" data-id="' . $row->id . '" data-name="' . $row->name . '">Delete</button>';
                     $html .= '</div>';
 
                     return $html;
                 })
-                ->rawColumns(['thumbnail', 'summary', 'action'])
+                ->rawColumns(['thumbnail', 'summary', 'article_status', 'action'])
                 ->make(true);
         }
 
@@ -81,6 +94,7 @@ class ArticleController extends Controller
                 'slug' => $this->generateUniqueSlug(Article::class, $request->name),
                 'description' => $request['description'],
                 'summary' => $request['summary'],
+                'article_status' => 0,
             ]);
 
             if ($request->hasFile('images')) {
@@ -205,6 +219,27 @@ class ArticleController extends Controller
             }
 
             return response()->json(['success' => true]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function publish(Request $request, $id)
+    {
+        try {
+            $article = Article::find($id);
+
+            if (!$article) {
+                return response()->json(['success' => false, 'message' => 'Article not found.'], 404);
+            }
+
+            $article->update([
+                'article_status' => $request->input('article_status', 0),
+            ]);
+
+            $label = $article->article_status == 1 ? 'published' : 'unpublished';
+
+            return response()->json(['success' => true, 'message' => 'Article ' . $label . ' successfully.']);
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 500);
         }

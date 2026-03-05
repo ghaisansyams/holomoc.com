@@ -34,6 +34,7 @@
                                 <th>Thumbnail</th>
                                 <th>Name</th>
                                 <th>Summary</th>
+                                <th>Status</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -201,6 +202,9 @@
         headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') }
     });
 
+    // Semua tag dari DB — untuk rebuild options saat reset modal
+    var allTagOptions = @json($tags->map(fn($t) => ['value' => $t->name, 'text' => $t->name]));
+
     Dropzone.autoDiscover = false;
     var createDropzone;
     var editDropzone;
@@ -215,6 +219,17 @@
             '</div>';
     }
 
+    // Fix utama: clear() + clearOptions() + rebuild dari allTagOptions
+    // persist:false menyebabkan options hilang setelah item di-deselect, makanya harus rebuild manual
+    function resetTomSelect(instance) {
+        instance.clear(true);
+        instance.clearOptions();
+        allTagOptions.forEach(function (opt) {
+            instance.addOption(opt);
+        });
+        instance.refreshOptions(false);
+    }
+
     function resetModal(formId, descriptionId, dropzone, tomSelectInstance, removeClass, videoContainerId) {
         var form = document.getElementById(formId);
         form.reset();
@@ -225,7 +240,7 @@
         dropzone.removeAllFiles();
         $('#' + videoContainerId).html(videoInputHtml(removeClass));
         if (tomSelectInstance) {
-            tomSelectInstance.clear();
+            resetTomSelect(tomSelectInstance);
         }
     }
 
@@ -249,7 +264,8 @@
             placeholder: 'Select or type to create tag...',
             create: true,
             createOnBlur: true,
-            persist: false,
+            // persist:true agar options dari <select> HTML tidak ikut hilang saat user deselect
+            persist: true,
             createFilter: function (input) {
                 return input.trim().length > 0;
             },
@@ -260,7 +276,7 @@
             placeholder: 'Select or type to create tag...',
             create: true,
             createOnBlur: true,
-            persist: false,
+            persist: true,
             createFilter: function (input) {
                 return input.trim().length > 0;
             },
@@ -341,6 +357,7 @@
                 { data: 'thumbnail', name: 'thumbnail', className: 'align-middle' },
                 { data: 'name', name: 'name', className: 'align-middle' },
                 { data: 'summary', name: 'summary', className: 'align-middle' },
+                { data: 'article_status', name: 'article_status', className: 'align-middle text-center', orderable: false, searchable: false },
                 { data: 'action', name: 'action', className: 'align-middle', orderable: false, searchable: false }
             ]
         });
@@ -443,14 +460,14 @@
                     $('#editVideoInputs').html(videoInputHtml('remove-video-input-edit'));
                 }
 
-                editTomSelect.clear();
+                // Reset ke options awal dulu, baru set item milik artikel ini
+                resetTomSelect(editTomSelect);
                 if (data.tag_list && data.tag_list.length) {
                     data.tag_list.forEach(function (tag) {
-                        // tambah option kalau belum ada (untuk tag baru yg di-create sebelumnya)
                         if (!editTomSelect.options[tag.name]) {
                             editTomSelect.addOption({ value: tag.name, text: tag.name });
                         }
-                        editTomSelect.addItem(tag.name);
+                        editTomSelect.addItem(tag.name, true);
                     });
                 }
 
@@ -507,6 +524,51 @@
         });
 
         setTimeout(function () { $.LoadingOverlay('hide'); }, 10000);
+    });
+
+    $(document).on('click', '.publish', function () {
+        var id = $(this).data('id');
+        var name = $(this).data('name');
+        var currentStatus = parseInt($(this).data('status'));
+        var newStatus = currentStatus === 1 ? 0 : 1;
+        var actionLabel = currentStatus === 1 ? 'Unpublish' : 'Publish';
+        var actionText = currentStatus === 1
+            ? 'Article "' + name + '" akan disembunyikan dari publik.'
+            : 'Article "' + name + '" akan ditampilkan ke publik.';
+
+        Swal.fire({
+            title: actionLabel + ' artikel ini?',
+            text: actionText,
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: actionLabel + '!',
+            cancelButtonText: 'Cancel'
+        }).then(function (result) {
+            if (result.isConfirmed) {
+                $.LoadingOverlay('show');
+                $.ajax({
+                    url: "{{ route('admin.article.publish', ':id') }}".replace(':id', id),
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        article_status: newStatus,
+                    },
+                    success: function (response) {
+                        $.LoadingOverlay('hide');
+                        if (response.success) {
+                            Swal.fire('Success!', response.message || 'Status updated.', 'success');
+                            $('#dataTable').DataTable().ajax.reload();
+                        } else {
+                            Swal.fire('Error!', 'An error occurred. Please try again.', 'error');
+                        }
+                    },
+                    error: function () {
+                        $.LoadingOverlay('hide');
+                        Swal.fire('Error!', 'An error occurred. Please try again.', 'error');
+                    }
+                });
+            }
+        });
     });
 
     $(document).on('click', '.delete', function () {
