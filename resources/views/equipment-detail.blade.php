@@ -7,7 +7,6 @@
     $ogImage = $firstImage ? asset('storage/' . $firstImage->image) : 'https://holomoc.com/img/holomoc-og.png';
 @endphp
 
-@section('meta_keywords', $metaKeywords)
 @section('og_image', $ogImage)
 
 
