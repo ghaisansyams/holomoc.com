@@ -62,6 +62,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 
+    {{-- Google Translate hidden widget --}}
+    <div id="google_translate_element" style="display:none;"></div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
     @stack('style')
     <style>
         * {
@@ -734,6 +746,18 @@
                 opacity: 0.5;
             }
         }
+
+        /* Hide Google Translate banner & toolbar */
+        .goog-te-banner-frame,
+        .skiptranslate {
+            display: none !important;
+        }
+
+        body {
+            top: 0 !important;
+        }
+
+
     </style>
 </head>
 <body class="theme-dark">
@@ -756,7 +780,19 @@
                         <div class="logo">
                             <a href="{{ route('index') }}"><img src="{{ asset('holomoc.png') }}" alt="" srcset=""></a>
                         </div>
-                        <div>
+                        <div class="d-flex align-items-center gap-1">
+                            <select id="language-select" class="form-select form-select-sm notranslate" translate="no">
+                                <option value="en">en EN</option>
+                                <option value="id">id ID</option>
+                                <option value="zh-CN">zh 中文</option>
+                                <option value="ja">ja 日本語</option>
+                                <option value="ko">ko 한국어</option>
+                                <option value="ar">ar عربي</option>
+                                <option value="fr">fr FR</option>
+                                <option value="de">de DE</option>
+                                <option value="es">es ES</option>
+                                <option value="ru">ru РУ</option>
+                            </select>
                             <a href="#" class="burger-btn d-block">
                                 <i class="bi bi-justify fs-3"></i>
                             </a>
@@ -1040,6 +1076,58 @@
         $('#createModal, #editModal').on('hidden.bs.modal', function () {
             $(this).find('.select-icon').select2('destroy');
         });
+
+        /* ── Google Translate language switcher ── */
+        (function () {
+            const LANG_KEY = 'site_language';
+            const select = document.getElementById('language-select');
+
+            const saved = localStorage.getItem(LANG_KEY) || 'en';
+            select.value = saved;
+
+            function setCookies(val) {
+                document.cookie = 'googtrans=' + val + '; path=/';
+                document.cookie = 'googtrans=' + val + '; path=/; domain=' + location.hostname;
+            }
+
+            function clearCookies() {
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + location.hostname + ';';
+            }
+
+            // Apply saved language after Google widget loads
+            window.addEventListener('load', function () {
+                if (saved === 'en') {
+                    clearCookies();
+                    return;
+                }
+                setCookies('/en/' + saved);
+                const tryApply = setInterval(function () {
+                    const combo = document.querySelector('.goog-te-combo');
+                    if (combo) {
+                        clearInterval(tryApply);
+                        combo.value = saved;
+                        combo.dispatchEvent(new Event('change'));
+                    }
+                }, 200);
+            });
+
+            // On user change
+            select.addEventListener('change', function () {
+                const lang = this.value;
+                localStorage.setItem(LANG_KEY, lang);
+
+                if (lang === 'en') {
+                    clearCookies();
+                    // Force reload tanpa cookie agar kembali ke bahasa asli
+                    location.reload();
+                    return;
+                }
+
+                setCookies('/en/' + lang);
+                location.reload();
+            });
+        })();
     </script>
 </body>
 </html>
