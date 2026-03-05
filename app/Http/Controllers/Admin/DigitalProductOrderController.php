@@ -92,7 +92,6 @@ class DigitalProductOrderController extends Controller
 
         $digitalProductOrder->update(['order_status' => 1]);
 
-        // Send email notification
         if ($digitalProductOrder->user && $digitalProductOrder->user->email) {
             Mail::to($digitalProductOrder->user->email)->send(new DigitalProductOrderApprovedMail($digitalProductOrder));
         }

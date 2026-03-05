@@ -36,9 +36,7 @@
                                 <th>Action</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            
-                        </tbody>
+                        <tbody></tbody>
                     </table>
                 </div>
             </div>
@@ -49,254 +47,192 @@
 
 @section('modal')
 <div class="modal fade" id="createModal" data-bs-backdrop="static" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Create</h5>
-        <button type="button" class="btn" data-bs-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <form id="createForm" enctype="multipart/form-data" autocomplete="off">
-        @csrf
-        <div class="modal-body">
-          <div class="form-group">
-            <label>Name *</label>
-            <input type="text" class="form-control" name="name">
-            <div class="invalid-feedback"></div>
-          </div>
-
-          <div class="form-group">
-            <label>Description *</label>
-            <textarea id="createDescription" class="form-control" name="description"></textarea>
-            <div class="invalid-feedback"></div>
-          </div>
-
-          <div class="form-group">
-            <label>Summary *</label>
-            <textarea class="form-control" name="summary" rows="5" placeholder="Short summary of this product"></textarea>
-            <div class="invalid-feedback"></div>
-          </div>
-
-          <div class="form-group">
-            <label>Image *</label>
-            <div id="createDropzone" class="dropzone"></div>
-            <div class="invalid-feedback"></div>
-          </div>
-
-          <div class="form-group">
-            <label>Download URL *</label>
-            <input type="text" class="form-control" name="download_url">
-            <div class="invalid-feedback"></div>
-          </div>
-
-          <div class="form-group mb-3">
-              <label class="form-label">Price *</label>
-              <div class="input-group">
-                  <span class="input-group-text">Rp</span>
-                  <input type="text" class="form-control price-input" id="createPrice" name="price_display" placeholder="0" autocomplete="off">
-                  <input type="hidden" name="price" id="createPriceValue">
-              </div>
-              <div class="invalid-feedback"></div>
-          </div>
-
-          <hr class="my-4">
-
-          <div class="form-group">
-            <label>YouTube Video URLs (Optional)</label>
-            <div id="createVideoInputs">
-              <div class="mb-2 video-url-item d-flex gap-2">
-                <input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">
-                <button type="button" class="btn btn-danger btn-sm remove-video-input" style="min-width: 80px;">Delete</button>
-              </div>
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create</h5>
+                <button type="button" class="btn" data-bs-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
-            <div class="mt-2">
-              <button type="button" class="btn btn-primary btn-sm add-video-input">Add Video URL</button>
-            </div>
-            <small class="text-muted d-block mt-2">You can add multiple YouTube video links</small>
-            <div class="invalid-feedback"></div>
-          </div>
+            <form id="createForm" enctype="multipart/form-data" autocomplete="off">
+                @csrf
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Name *</label>
+                        <input type="text" class="form-control" name="name">
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <hr class="my-4">
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea id="createDescription" class="form-control" name="description"></textarea>
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <div class="form-group">
-            <label>Equipments (Optional)</label>
-            
-            <div class="mb-3">
-              <!-- Equipment Items Container -->
-              <div id="createEquipmentInputs" class="mb-3"></div>
+                    <div class="form-group">
+                        <label>Summary *</label>
+                        <textarea class="form-control" name="summary" rows="5" placeholder="Short summary of this product"></textarea>
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-              <!-- Dropdown for selecting existing equipment (hidden by default) -->
-              <div id="createExistingEquipmentDropdown" class="mb-3" style="display: none;">
-                <div class="d-flex gap-2 align-items-end">
-                  <div class="flex-grow-1">
-                    <label class="form-label">Select Existing Equipment</label>
-                    <select class="form-select" id="createExistingEquipmentSelect">
-                      <option value="">Select Existing Equipment</option>
-                    </select>
-                  </div>
-                  <button type="button" class="btn btn-success" id="confirmAddExistingCreate">Add</button>
-                  <button type="button" class="btn btn-secondary" id="cancelAddExistingCreate">Cancel</button>
+                    <div class="form-group">
+                        <label>Image *</label>
+                        <div id="createDropzone" class="dropzone"></div>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Download URL *</label>
+                        <input type="text" class="form-control" name="download_url">
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Price *</label>
+                        <div class="input-group">
+                            <span class="input-group-text">Rp</span>
+                            <input type="text" class="form-control price-input" id="createPrice" name="price_display" placeholder="0" autocomplete="off">
+                            <input type="hidden" name="price" id="createPriceValue">
+                        </div>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>YouTube Video URLs (Optional)</label>
+                        <div id="createVideoInputs">
+                            <div class="mb-2 video-url-item d-flex gap-2">
+                                <input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">
+                                <button type="button" class="btn btn-danger btn-sm remove-video-input" style="min-width: 80px;">Delete</button>
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <button type="button" class="btn btn-primary btn-sm add-video-input">Add Video URL</button>
+                        </div>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Equipments (Optional)</label>
+                        <select class="" name="equipment_ids[]" id="createEquipments" multiple>
+                            @foreach ($equipments as $equipment)
+                                <option value="{{ $equipment->id }}">{{ $equipment->name }} (Rp {{ number_format($equipment->price, 0, ',', '.') }})</option>
+                            @endforeach
+                        </select>
+                        <div class="invalid-feedback"></div>
+                    </div>
                 </div>
-              </div>
-
-              <!-- Action Buttons -->
-              <div>
-                <button type="button" class="btn btn-success btn-sm" id="addExistingEquipmentCreate">
-                  <i class="fas fa-list"></i> Add Existing Equipment
-                </button>
-                <span class="mx-2 text-muted">or</span>
-                <button type="button" class="btn btn-primary btn-sm" id="addNewEquipmentCreate">
-                  <i class="fas fa-plus"></i> Add New Equipment
-                </button>
-              </div>
-            </div>
-
-            <div class="invalid-feedback"></div>
-          </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+            </form>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn" data-bs-dismiss="modal">Close</button>
-          <button type="submit" class="btn btn-primary">Submit</button>
-        </div>
-      </form>
     </div>
-  </div>
 </div>
 
 <div class="modal fade" id="editModal" data-bs-backdrop="static" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Edit</h5>
-        <button type="button" class="btn" data-bs-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <form id="editForm" data-bs-id="" enctype="multipart/form-data" autocomplete="off">
-        @csrf
-        @method('PUT')
-        <div class="modal-body">
-          <div class="form-group">
-            <label>Name *</label>
-            <input type="text" class="form-control" name="name">
-            <div class="invalid-feedback"></div>
-          </div>
-
-          <div class="form-group">
-            <label>Description *</label>
-            <textarea id="editDescription" class="form-control" name="description"></textarea>
-            <div class="invalid-feedback"></div>
-          </div>
-
-          <div class="form-group">
-            <label>Summary *</label>
-            <textarea class="form-control" name="summary" rows="5" placeholder="Short summary of this product"></textarea>
-            <div class="invalid-feedback"></div>
-          </div>
-
-          <div class="form-group">
-            <label>Image</label>
-            <div id="editDropzone" class="dropzone"></div>
-            <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP, SVG (Max: 2MB)</small>
-            <div class="invalid-feedback"></div>
-          </div>
-
-          <div class="form-group">
-            <label>Download URL *</label>
-            <input type="text" class="form-control" name="download_url">
-            <div class="invalid-feedback"></div>
-          </div>
-
-          <div class="form-group mb-3">
-              <label class="form-label">Price *</label>
-              <div class="input-group">
-                  <span class="input-group-text">Rp</span>
-                  <input type="text" class="form-control price-input" id="editPrice" name="price_display" placeholder="0" autocomplete="off">
-                  <input type="hidden" name="price" id="editPriceValue">
-              </div>
-              <div class="invalid-feedback"></div>
-          </div>
-
-          <hr class="my-4">
-
-          <div class="form-group">
-            <label>YouTube Video URLs (Optional)</label>
-            <div id="editVideoInputs">
-              <div class="mb-2 video-url-item d-flex gap-2">
-                <input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">
-                <button type="button" class="btn btn-danger btn-sm remove-video-input-edit" style="min-width: 80px;">Delete</button>
-              </div>
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit</h5>
+                <button type="button" class="btn" data-bs-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
-            <div class="mt-2">
-              <button type="button" class="btn btn-primary btn-sm add-video-input-edit">Add Video URL</button>
-            </div>
-            <small class="text-muted d-block mt-2">You can add multiple YouTube video links</small>
-            <div class="invalid-feedback"></div>
-          </div>
+            <form id="editForm" data-bs-id="" enctype="multipart/form-data" autocomplete="off">
+                @csrf
+                @method('PUT')
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Name *</label>
+                        <input type="text" class="form-control" name="name">
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <hr class="my-4">
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea id="editDescription" class="form-control" name="description"></textarea>
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-          <div class="form-group">
-            <label>Equipments (Optional)</label>
-            
-            <div class="mb-3">
-              <!-- Equipment Items Container -->
-              <div id="editEquipmentInputs" class="mb-3"></div>
+                    <div class="form-group">
+                        <label>Summary *</label>
+                        <textarea class="form-control" name="summary" rows="5" placeholder="Short summary of this product"></textarea>
+                        <div class="invalid-feedback"></div>
+                    </div>
 
-              <!-- Dropdown for selecting existing equipment (hidden by default) -->
-              <div id="editExistingEquipmentDropdown" class="mb-3" style="display: none;">
-                <div class="d-flex gap-2 align-items-end">
-                  <div class="flex-grow-1">
-                    <label class="form-label">Select Existing Equipment</label>
-                    <select class="form-select" id="editExistingEquipmentSelect">
-                      <option value="">Select Existing Equipment</option>
-                    </select>
-                  </div>
-                  <button type="button" class="btn btn-success" id="confirmAddExistingEdit">Add</button>
-                  <button type="button" class="btn btn-secondary" id="cancelAddExistingEdit">Cancel</button>
+                    <div class="form-group">
+                        <label>Image</label>
+                        <div id="editDropzone" class="dropzone"></div>
+                        <small class="text-muted">Accepted formats: JPG, PNG, GIF, WEBP, SVG (Max: 2MB)</small>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Download URL *</label>
+                        <input type="text" class="form-control" name="download_url">
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Price *</label>
+                        <div class="input-group">
+                            <span class="input-group-text">Rp</span>
+                            <input type="text" class="form-control price-input" id="editPrice" name="price_display" placeholder="0" autocomplete="off">
+                            <input type="hidden" name="price" id="editPriceValue">
+                        </div>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>YouTube Video URLs (Optional)</label>
+                        <div id="editVideoInputs">
+                            <div class="mb-2 video-url-item d-flex gap-2">
+                                <input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">
+                                <button type="button" class="btn btn-danger btn-sm remove-video-input-edit" style="min-width: 80px;">Delete</button>
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <button type="button" class="btn btn-primary btn-sm add-video-input-edit">Add Video URL</button>
+                        </div>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Equipments (Optional)</label>
+                        <select class="" name="equipment_ids[]" id="editEquipments" multiple>
+                            @foreach ($equipments as $equipment)
+                                <option value="{{ $equipment->id }}">{{ $equipment->name }} (Rp {{ number_format($equipment->price, 0, ',', '.') }})</option>
+                            @endforeach
+                        </select>
+                        <div class="invalid-feedback"></div>
+                    </div>
                 </div>
-              </div>
-
-              <!-- Action Buttons -->
-              <div>
-                <button type="button" class="btn btn-success btn-sm" id="addExistingEquipmentEdit">
-                  <i class="fas fa-list"></i> Add Existing Equipment
-                </button>
-                <span class="mx-2 text-muted">or</span>
-                <button type="button" class="btn btn-primary btn-sm" id="addNewEquipmentEdit">
-                  <i class="fas fa-plus"></i> Add New Equipment
-                </button>
-              </div>
-            </div>
-
-            <div class="invalid-feedback"></div>
-          </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+            </form>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn" data-bs-dismiss="modal">Close</button>
-          <button type="submit" class="btn btn-primary">Submit</button>
-        </div>
-      </form>
     </div>
-  </div>
 </div>
 @endsection
 
 @push('script')
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.default.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
 <script>
     $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
+        headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') }
     });
-    
+
     Dropzone.autoDiscover = false;
     var createDropzone;
     var editDropzone;
-    var equipmentIndexCreate = 0;
-    var equipmentIndexEdit = 0;
-    var allEquipments = [];
+    var createTomSelect;
+    var editTomSelect;
 
     function formatRupiah(value) {
         var num = value.replace(/\D/g, '');
@@ -311,14 +247,6 @@
         });
     }
 
-    function bindEquipmentPrice(classPrefix) {
-        $(document).on('keyup', '.' + classPrefix, function () {
-            var formatted = formatRupiah($(this).val());
-            $(this).val(formatted);
-            $(this).closest('.row').find('.equipment-price-value').val(formatted.replace(/\./g, ''));
-        });
-    }
-
     function setPrice(displayId, hiddenId, value) {
         var formatted = formatRupiah(String(value));
         $('#' + displayId).val(formatted);
@@ -330,78 +258,15 @@
         $('#' + hiddenId).val('');
     }
 
-    function loadEquipments() {
-        $.ajax({
-            url: "{{ route('admin.game.equipments') }}",
-            method: 'GET',
-            success: function(response) {
-                console.log('Equipments loaded:', response);
-                allEquipments = response.equipments;
-                populateEquipmentSelect('createExistingEquipmentSelect', allEquipments);
-                populateEquipmentSelect('editExistingEquipmentSelect', allEquipments);
-            },
-            error: function(xhr, status, error) {
-                console.error('Error loading equipments:', error);
-                console.error('Response:', xhr.responseText);
-            }
-        });
+    function videoInputHtml(removeClass, value) {
+        value = value || '';
+        return '<div class="mb-2 video-url-item d-flex gap-2">' +
+            '<input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=..." value="' + value + '">' +
+            '<button type="button" class="btn btn-danger btn-sm ' + removeClass + '" style="min-width: 80px;">Delete</button>' +
+            '</div>';
     }
 
-    function populateEquipmentSelect(selectId, equipments) {
-        var select = $('#' + selectId);
-        select.empty();
-        select.append('<option value="">Select Existing Equipment</option>');
-        
-        equipments.forEach(function(equipment) {
-            select.append('<option value="' + equipment.id + '" data-name="' + equipment.name + '" data-description="' + (equipment.description || '') + '" data-price="' + equipment.price + '">' + equipment.name + ' (Rp ' + formatRupiah(String(equipment.price)) + ')</option>');
-        });
-    }
-
-    function createEquipmentFormItem(index, modalType, equipmentData) {
-        var priceClass = modalType === 'create' ? 'equipment-price-input-create' : 'equipment-price-input-edit';
-        var removeClass = modalType === 'create' ? 'remove-equipment-input-create' : 'remove-equipment-input-edit';
-        
-        var name = equipmentData ? equipmentData.name : '';
-        var description = equipmentData ? (equipmentData.description || '') : '';
-        var price = equipmentData ? equipmentData.price : '';
-        var priceFormatted = price ? formatRupiah(String(price)) : '';
-        var equipmentId = equipmentData ? equipmentData.id : '';
-        var isExisting = equipmentData && equipmentData.id;
-        
-        // Untuk existing equipment, gunakan nama field yang berbeda agar tidak tercampur dengan new_equipments
-        var nameField = isExisting ? 'existing_equipments[' + equipmentId + '][name]' : 'new_equipments[' + index + '][name]';
-        var descField = isExisting ? 'existing_equipments[' + equipmentId + '][description]' : 'new_equipments[' + index + '][description]';
-        var priceField = isExisting ? 'existing_equipments[' + equipmentId + '][price]' : 'new_equipments[' + index + '][price]';
-        
-        var html = '<div class="mb-3 equipment-item border rounded p-3" data-index="' + index + '"' + (isExisting ? ' data-equipment-id="' + equipmentId + '"' : '') + '>' +
-                    '<div class="row">' +
-                    '<div class="col-md-12 mb-2">' +
-                    '<label class="form-label">Equipment Name *</label>' +
-                    '<input type="text" class="form-control" name="' + nameField + '" placeholder="Equipment name" value="' + name + '">' +
-                    (isExisting ? '<input type="hidden" name="existing_equipment_ids[]" value="' + equipmentId + '">' : '') +
-                    '</div>' +
-                    '<div class="col-md-12 mb-2">' +
-                    '<label class="form-label">Description</label>' +
-                    '<textarea class="form-control" name="' + descField + '" rows="2" placeholder="Equipment description (optional)">' + description + '</textarea>' +
-                    '</div>' +
-                    '<div class="col-md-12 mb-2">' +
-                    '<label class="form-label">Price *</label>' +
-                    '<div class="input-group">' +
-                    '<span class="input-group-text">Rp</span>' +
-                    '<input type="text" class="form-control ' + priceClass + '" data-index="' + index + '" placeholder="0" value="' + priceFormatted + '">' +
-                    '<input type="hidden" name="' + priceField + '" class="equipment-price-value" value="' + price + '">' +
-                    '</div>' +
-                    '</div>' +
-                    '<div class="col-md-12">' +
-                    '<button type="button" class="btn btn-danger btn-sm w-100 ' + removeClass + '">Delete</button>' +
-                    '</div>' +
-                    '</div>' +
-                    '</div>';
-        
-        return html;
-    }
-
-    function resetModal(formId, descriptionId, dropzone, priceDisplayId, priceHiddenId) {
+    function resetModal(formId, descriptionId, dropzone, priceDisplayId, priceHiddenId, tomSelectInstance, removeClass, videoContainerId) {
         var form = document.getElementById(formId);
         form.reset();
         $(form).find('.invalid-feedback').each(function () {
@@ -410,32 +275,15 @@
         clearPrice(priceDisplayId, priceHiddenId);
         TinyMCEConfig.reset(descriptionId);
         dropzone.removeAllFiles();
-        
-        if (formId === 'createForm') {
-            $('#createVideoInputs').html('<div class="mb-2 video-url-item d-flex gap-2">' +
-                '<input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">' +
-                '<button type="button" class="btn btn-danger btn-sm remove-video-input" style="min-width: 80px;">Delete</button>' +
-                '</div>');
-            
-            equipmentIndexCreate = 0;
-            $('#createEquipmentInputs').empty();
-            $('#createExistingEquipmentDropdown').hide();
-            $('#createExistingEquipmentSelect').val('');
-        } else if (formId === 'editForm') {
-            $('#editVideoInputs').html('<div class="mb-2 video-url-item d-flex gap-2">' +
-                '<input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">' +
-                '<button type="button" class="btn btn-danger btn-sm remove-video-input-edit" style="min-width: 80px;">Delete</button>' +
-                '</div>');
-            
-            equipmentIndexEdit = 0;
-            $('#editEquipmentInputs').empty();
-            $('#editExistingEquipmentDropdown').hide();
-            $('#editExistingEquipmentSelect').val('');
+        $('#' + videoContainerId).html(videoInputHtml(removeClass));
+        if (tomSelectInstance) {
+            tomSelectInstance.clear();
         }
     }
 
-    function createDropzoneInstance(elementId, options = {}) {
-        return new Dropzone('#' + elementId, {
+    function createDropzoneInstance(elementId, options) {
+        options = options || {};
+        return new Dropzone('#' + elementId, Object.assign({
             url: '#',
             autoProcessQueue: false,
             uploadMultiple: true,
@@ -444,8 +292,40 @@
             acceptedFiles: 'image/*',
             addRemoveLinks: true,
             dictDefaultMessage: 'Drop files here or click to upload',
-            ...options
+        }, options));
+    }
+
+    function initTomSelects() {
+        createTomSelect = new TomSelect('#createEquipments', {
+            plugins: ['remove_button'],
+            placeholder: 'Select equipments...',
+            allowEmptyOption: false,
         });
+
+        editTomSelect = new TomSelect('#editEquipments', {
+            plugins: ['remove_button'],
+            placeholder: 'Select equipments...',
+            allowEmptyOption: false,
+        });
+    }
+
+    function showValidationErrors(formSelector, errors) {
+        $.each(errors, function (key, value) {
+            var input = $(formSelector + ' [name="' + key + '"]');
+            var feedback = input.siblings('.invalid-feedback');
+            if (!feedback.length) feedback = input.parent().siblings('.invalid-feedback');
+            feedback.text(value[0]).css('display', 'block');
+        });
+        Swal.fire({ icon: 'error', title: 'Validation Error!', text: 'Please check the form and try again.' });
+    }
+
+    function handleAjaxError(xhr, formSelector) {
+        $.LoadingOverlay('hide');
+        if (xhr.status === 422) {
+            showValidationErrors(formSelector, xhr.responseJSON.errors);
+        } else {
+            Swal.fire({ icon: 'error', title: 'Error!', text: 'An error occurred. Please try again.' });
+        }
     }
 
     $(document).ready(function () {
@@ -454,173 +334,29 @@
 
         bindPrice('createPrice', 'createPriceValue');
         bindPrice('editPrice', 'editPriceValue');
-        bindEquipmentPrice('equipment-price-input-create');
-        bindEquipmentPrice('equipment-price-input-edit');
 
-        loadEquipments();
+        initTomSelects();
 
-        // CREATE MODAL - Add Existing Equipment button
-        $('#addExistingEquipmentCreate').on('click', function() {
-            var dropdown = $('#createExistingEquipmentDropdown');
-            if (dropdown.is(':visible')) {
-                dropdown.hide();
-            } else {
-                dropdown.show();
-            }
+        $(document).on('click', '.add-video-input', function () {
+            $('#createVideoInputs').append(videoInputHtml('remove-video-input'));
         });
 
-        // CREATE MODAL - Confirm add existing equipment
-        $('#confirmAddExistingCreate').on('click', function() {
-            var select = $('#createExistingEquipmentSelect');
-            var selectedOption = select.find('option:selected');
-            var equipmentId = selectedOption.val();
-            
-            if (equipmentId) {
-                // Check if already added
-                var alreadyAdded = false;
-                $('#createEquipmentInputs .equipment-item').each(function() {
-                    if ($(this).data('equipment-id') == equipmentId) {
-                        alreadyAdded = true;
-                        return false;
-                    }
-                });
-                
-                if (!alreadyAdded) {
-                    var equipmentData = {
-                        id: equipmentId,
-                        name: selectedOption.data('name'),
-                        description: selectedOption.data('description'),
-                        price: selectedOption.data('price')
-                    };
-                    
-                    var html = createEquipmentFormItem(equipmentIndexCreate, 'create', equipmentData);
-                    $('#createEquipmentInputs').append(html);
-                    equipmentIndexCreate++;
-                } else {
-                    Swal.fire({ icon: 'warning', title: 'Warning!', text: 'Equipment already added.' });
-                }
-                
-                select.val('');
-                $('#createExistingEquipmentDropdown').hide();
-            }
-        });
-
-        // CREATE MODAL - Cancel add existing equipment
-        $('#cancelAddExistingCreate').on('click', function() {
-            $('#createExistingEquipmentSelect').val('');
-            $('#createExistingEquipmentDropdown').hide();
-        });
-
-        // CREATE MODAL - Add New Equipment button
-        $('#addNewEquipmentCreate').on('click', function() {
-            var html = createEquipmentFormItem(equipmentIndexCreate, 'create', null);
-            $('#createEquipmentInputs').append(html);
-            equipmentIndexCreate++;
-        });
-
-        // CREATE MODAL - Remove equipment
-        $(document).on('click', '.remove-equipment-input-create', function() {
-            $(this).closest('.equipment-item').remove();
-        });
-
-        // EDIT MODAL - Add Existing Equipment button
-        $('#addExistingEquipmentEdit').on('click', function() {
-            var dropdown = $('#editExistingEquipmentDropdown');
-            if (dropdown.is(':visible')) {
-                dropdown.hide();
-            } else {
-                dropdown.show();
-            }
-        });
-
-        // EDIT MODAL - Confirm add existing equipment
-        $('#confirmAddExistingEdit').on('click', function() {
-            var select = $('#editExistingEquipmentSelect');
-            var selectedOption = select.find('option:selected');
-            var equipmentId = selectedOption.val();
-            
-            if (equipmentId) {
-                // Check if already added
-                var alreadyAdded = false;
-                $('#editEquipmentInputs .equipment-item').each(function() {
-                    if ($(this).data('equipment-id') == equipmentId) {
-                        alreadyAdded = true;
-                        return false;
-                    }
-                });
-                
-                if (!alreadyAdded) {
-                    var equipmentData = {
-                        id: equipmentId,
-                        name: selectedOption.data('name'),
-                        description: selectedOption.data('description'),
-                        price: selectedOption.data('price')
-                    };
-                    
-                    var html = createEquipmentFormItem(equipmentIndexEdit, 'edit', equipmentData);
-                    $('#editEquipmentInputs').append(html);
-                    equipmentIndexEdit++;
-                } else {
-                    Swal.fire({ icon: 'warning', title: 'Warning!', text: 'Equipment already added.' });
-                }
-                
-                select.val('');
-                $('#editExistingEquipmentDropdown').hide();
-            }
-        });
-
-        // EDIT MODAL - Cancel add existing equipment
-        $('#cancelAddExistingEdit').on('click', function() {
-            $('#editExistingEquipmentSelect').val('');
-            $('#editExistingEquipmentDropdown').hide();
-        });
-
-        // EDIT MODAL - Add New Equipment button
-        $('#addNewEquipmentEdit').on('click', function() {
-            var html = createEquipmentFormItem(equipmentIndexEdit, 'edit', null);
-            $('#editEquipmentInputs').append(html);
-            equipmentIndexEdit++;
-        });
-
-        // EDIT MODAL - Remove equipment
-        $(document).on('click', '.remove-equipment-input-edit', function() {
-            $(this).closest('.equipment-item').remove();
-        });
-
-        // Handle add video input untuk create modal
-        $(document).on('click', '.add-video-input', function() {
-            var html = '<div class="mb-2 video-url-item d-flex gap-2">' +
-                        '<input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">' +
-                        '<button type="button" class="btn btn-danger btn-sm remove-video-input" style="min-width: 80px;">Delete</button>' +
-                        '</div>';
-            $('#createVideoInputs').append(html);
-        });
-
-        $(document).on('click', '.remove-video-input', function() {
+        $(document).on('click', '.remove-video-input', function () {
             var container = $('#createVideoInputs');
-            var items = container.find('.video-url-item');
-            
-            if (items.length === 1) {
+            if (container.find('.video-url-item').length === 1) {
                 $(this).siblings('input').val('');
             } else {
                 $(this).closest('.video-url-item').remove();
             }
         });
 
-        // Handle add video input untuk edit modal
-        $(document).on('click', '.add-video-input-edit', function() {
-            var html = '<div class="mb-2 video-url-item d-flex gap-2">' +
-                        '<input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">' +
-                        '<button type="button" class="btn btn-danger btn-sm remove-video-input-edit" style="min-width: 80px;">Delete</button>' +
-                        '</div>';
-            $('#editVideoInputs').append(html);
+        $(document).on('click', '.add-video-input-edit', function () {
+            $('#editVideoInputs').append(videoInputHtml('remove-video-input-edit'));
         });
 
-        $(document).on('click', '.remove-video-input-edit', function() {
+        $(document).on('click', '.remove-video-input-edit', function () {
             var container = $('#editVideoInputs');
-            var items = container.find('.video-url-item');
-            
-            if (items.length === 1) {
+            if (container.find('.video-url-item').length === 1) {
                 $(this).siblings('input').val('');
             } else {
                 $(this).closest('.video-url-item').remove();
@@ -641,13 +377,11 @@
             ajax: "{{ route('admin.game.index') }}",
             columns: [
                 {
-                  data: null,
-                  orderable: false,
-                  searchable: false,
-                  className: 'align-middle text-center',
-                  render: function (data, type, row, meta) {
-                    return meta.row + 1;
-                  }
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: 'align-middle text-center',
+                    render: function (data, type, row, meta) { return meta.row + 1; }
                 },
                 { data: 'thumbnail', name: 'thumbnail', className: 'align-middle' },
                 { data: 'name', name: 'name', className: 'align-middle' },
@@ -670,30 +404,6 @@
             }
         });
     });
-
-    function showValidationErrors(formSelector, errors) {
-        $.each(errors, function (key, value) {
-            var input = $(formSelector + ' [name="' + key + '"]');
-            var feedback = input.siblings('.invalid-feedback');
-            if (!feedback.length) feedback = input.parent().siblings('.invalid-feedback');
-            feedback.text(value[0]).css('display', 'block');
-        });
-
-        Swal.fire({
-            icon: 'error',
-            title: 'Validation Error!',
-            text: 'Please check the form and try again.',
-        });
-    }
-
-    function handleAjaxError(xhr, formSelector) {
-        $.LoadingOverlay('hide');
-        if (xhr.status === 422) {
-            showValidationErrors(formSelector, xhr.responseJSON.errors);
-        } else {
-            Swal.fire({ icon: 'error', title: 'Error!', text: 'An error occurred. Please try again.' });
-        }
-    }
 
     $('#createForm').on('submit', function (e) {
         e.preventDefault();
@@ -724,7 +434,7 @@
                     Swal.fire({ icon: 'success', title: 'Success!', text: response.message || 'Game created successfully!' });
                     $('#createModal').modal('hide');
                     $('#dataTable').DataTable().ajax.reload();
-                    resetModal('createForm', 'createDescription', createDropzone, 'createPrice', 'createPriceValue');
+                    resetModal('createForm', 'createDescription', createDropzone, 'createPrice', 'createPriceValue', createTomSelect, 'remove-video-input', 'createVideoInputs');
                 }
             },
             error: function (xhr) { handleAjaxError(xhr, '#createForm'); }
@@ -749,7 +459,6 @@
                 TinyMCEConfig.setContent('editDescription', data.description);
 
                 editDropzone.removeAllFiles();
-
                 if (data.images_data && data.images_data.length) {
                     data.images_data.forEach(function (image) {
                         fetch(image.url)
@@ -773,39 +482,19 @@
                     });
                 }
 
-                // Handle video URLs
                 $('#editVideoInputs').empty();
                 if (data.videos_data && data.videos_data.length) {
-                    data.videos_data.forEach(function(video) {
-                        var html = '<div class="mb-2 video-url-item d-flex gap-2">' +
-                                    '<input type="text" class="form-control" name="youtube_urls[]" value="' + video.url + '">' +
-                                    '<button type="button" class="btn btn-danger btn-sm remove-video-input-edit" style="min-width: 80px;">Delete</button>' +
-                                    '</div>';
-                        $('#editVideoInputs').append(html);
+                    data.videos_data.forEach(function (video) {
+                        $('#editVideoInputs').append(videoInputHtml('remove-video-input-edit', video.url));
                     });
                 } else {
-                    $('#editVideoInputs').html('<div class="mb-2 video-url-item d-flex gap-2">' +
-                        '<input type="text" class="form-control" name="youtube_urls[]" placeholder="https://www.youtube.com/watch?v=...">' +
-                        '<button type="button" class="btn btn-danger btn-sm remove-video-input-edit" style="min-width: 80px;">Delete</button>' +
-                        '</div>');
+                    $('#editVideoInputs').html(videoInputHtml('remove-video-input-edit'));
                 }
 
-                // Handle equipments - RESET FIRST to prevent duplicates
-                equipmentIndexEdit = 0;
-                $('#editEquipmentInputs').empty();
-                
-                if (data.equipments_data && data.equipments_data.length) {
-                    data.equipments_data.forEach(function(equipment) {
-                        var equipmentData = {
-                            id: equipment.id,
-                            name: equipment.name,
-                            description: equipment.description,
-                            price: equipment.price
-                        };
-                        
-                        var html = createEquipmentFormItem(equipmentIndexEdit, 'edit', equipmentData);
-                        $('#editEquipmentInputs').append(html);
-                        equipmentIndexEdit++;
+                editTomSelect.clear();
+                if (data.equipment_ids && data.equipment_ids.length) {
+                    data.equipment_ids.forEach(function (eqId) {
+                        editTomSelect.addItem(String(eqId));
                     });
                 }
 
@@ -901,11 +590,11 @@
     });
 
     document.getElementById('createModal').addEventListener('hidden.bs.modal', function () {
-        resetModal('createForm', 'createDescription', createDropzone, 'createPrice', 'createPriceValue');
+        resetModal('createForm', 'createDescription', createDropzone, 'createPrice', 'createPriceValue', createTomSelect, 'remove-video-input', 'createVideoInputs');
     });
 
     document.getElementById('editModal').addEventListener('hidden.bs.modal', function () {
-        resetModal('editForm', 'editDescription', editDropzone, 'editPrice', 'editPriceValue');
+        resetModal('editForm', 'editDescription', editDropzone, 'editPrice', 'editPriceValue', editTomSelect, 'remove-video-input-edit', 'editVideoInputs');
     });
 </script>
 @endpush

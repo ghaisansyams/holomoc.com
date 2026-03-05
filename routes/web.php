@@ -28,6 +28,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('dashboard', ['App\Http\Controllers\Admin\DashboardController', 'dashboard'])->name('dashboard');
         Route::get('/game/equipments', ['App\Http\Controllers\Admin\GameController', 'getEquipments'])->name('game.equipments');
         Route::resource('game', 'App\Http\Controllers\Admin\GameController');
+        Route::resource('article', 'App\Http\Controllers\Admin\ArticleController');
         Route::resource('user', 'App\Http\Controllers\Admin\UserController');
         Route::post('user/verify/{id}', ['App\Http\Controllers\Admin\UserController', 'verify'])->name('user.verify');
         Route::resource('widget', 'App\Http\Controllers\Admin\WidgetController');
@@ -41,6 +42,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('section', 'App\Http\Controllers\Admin\SectionController');
         Route::resource('category', 'App\Http\Controllers\Admin\CategoryController');
         Route::resource('product', 'App\Http\Controllers\Admin\ProductController');
+        Route::resource('equipment', 'App\Http\Controllers\Admin\EquipmentController');
         Route::resource('inquiry', 'App\Http\Controllers\Admin\InquiryController');
         Route::post('inquiry/verify/{id}', ['App\Http\Controllers\Admin\InquiryController', 'verify'])->name('inquiry.verify');
         Route::resource('service', 'App\Http\Controllers\Admin\ServiceController');
@@ -79,10 +81,16 @@ Route::get('/digital-product/{slug}', ['App\Http\Controllers\DigitalProductContr
 Route::get('/games', ['App\Http\Controllers\GameController', 'games'])->name('games');
 Route::get('/game/{slug}', ['App\Http\Controllers\GameController', 'gameDetail'])->name('game-detail');
 
+Route::get('/equipments', ['App\Http\Controllers\EquipmentController', 'equipments'])->name('equipments');
+Route::get('/equipment/{slug}', ['App\Http\Controllers\EquipmentController', 'equipmentDetail'])->name('equipment-detail');
+
+Route::get('/articles', ['App\Http\Controllers\ArticleController', 'articles'])->name('articles');
+Route::get('/article/{slug}', ['App\Http\Controllers\ArticleController', 'articleDetail'])->name('article-detail');
+
 Route::get('inquiry', ['App\Http\Controllers\IndexController', 'inquiry'])->name('inquiry');
 Route::post('/inquiry/submit', ['App\Http\Controllers\IndexController', 'submit'])->name('inquiry-submit');
 
 Route::get('/', ['App\Http\Controllers\IndexController', 'index'])->name('index');
-Route::get('/{section}', ['App\Http\Controllers\IndexController', 'section'])->name('section');
-Route::get('/{section}/{category}', ['App\Http\Controllers\IndexController', 'product'])->name('product');
+Route::get('/{section}', ['App\Http\Controllers\IndexController', 'sections'])->name('sections');
+Route::get('/{section}/{category}', ['App\Http\Controllers\IndexController', 'products'])->name('products');
 Route::get('/{section}/{category}/{slug}', ['App\Http\Controllers\IndexController', 'productDetail'])->name('product-detail');

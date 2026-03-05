@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('email');
             $table->string('phone_number');
             $table->text('address');
-            $table->text('map_url');
+            $table->text('map_url')->nullable();
             $table->string('title')->nullable();
             $table->text('subtitle')->nullable();
             $table->string('background_image')->nullable();

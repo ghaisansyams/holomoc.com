@@ -107,7 +107,6 @@ class GameRentController extends Controller
 
         $gameRent->update(['order_status' => 1]);
 
-        // Send email notification
         if ($gameRent->user && $gameRent->user->email) {
             Mail::to($gameRent->user->email)->send(new GameRentApprovedMail($gameRent));
         }

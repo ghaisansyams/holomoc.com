@@ -26,7 +26,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(UrlGenerator $url): void
     {
-        URL::forceScheme('https');
+        // URL::forceScheme('https');
         
         view()->composer('*', function ($view) {
             $sections = Section::with(['categories' => function ($q) {
@@ -48,7 +48,7 @@ class AppServiceProvider extends ServiceProvider
             $gameOrderCount = GameOrder::where('order_status', 0)->where('status', 1)->count();
             $gameRentCount = GameRent::where('order_status', 0)->where('status', 1)->count();
             $digitalProductOrderCount = DigitalProductOrder::where('order_status', 0)->where('status', 1)->count();
-            $inquiryCount = Inquiry::where('verification_status', 0)->where('status', 1)->count();
+            $inquiryCount = Inquiry::where('status', 1)->count();
 
             $keywords = collect()
                 ->merge(Section::where('status', 1)->pluck('name'))

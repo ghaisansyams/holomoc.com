@@ -1,5 +1,6 @@
 @extends('layouts.user')
 @section('title', $category->name)
+@section('meta_description', 'Browse our complete range of interactive products including digital experiences, immersive games, and multimedia solutions designed for events, exhibitions, and experiential spaces.')
 @section('content')
 <div class="p-3 p-md-4 p-lg-5">
     <div class="page-title">
@@ -7,15 +8,18 @@
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3 id="category-name">{{ $category->name }}</h3>
             </div>
-            <div class="col-12 col-md-6 order-md-2 order-first d-none d-md-block">
-                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
-                    <ol class="breadcrumb">
-                      <li class="breadcrumb-item"></li>
-                        <li class="breadcrumb-item">{{ $section->slug }}</li>
-                        <li class="breadcrumb-item">{{ $category->slug }}</li>
-                    </ol>
-                </nav>
-            </div>
+            <div class="col-12 col-md-6 order-md-2 order-first"></div>
+        </div>
+    </div>
+    <div class="row justify-content-end g-2 mb-4">
+        <div class="col-12 col-md-3 order-last order-md-first">
+            <select class="form-select" id="sort-select">
+                <option value="desc">Latest</option>
+                <option value="asc">Oldest</option>
+            </select>
+        </div>
+        <div class="col-12 col-md-3 order-first order-md-last">
+            <input type="text" class="form-control" id="search-input" placeholder="Search">
         </div>
     </div>
     <section class="section">
@@ -25,14 +29,12 @@
             </div>
         </div>
 
-        <div class="row g-3 mb-5" id="products-container">
-        </div>
+        <div class="row g-3 mb-5" id="products-container"></div>
 
         <div class="row">
             <div class="col-12">
                 <nav aria-label="Page navigation">
-                    <ul class="pagination justify-content-center mb-0" id="pagination-container">
-                    </ul>
+                    <ul class="pagination justify-content-center mb-0" id="pagination-container"></ul>
                 </nav>
             </div>
         </div>
@@ -41,36 +43,33 @@
 @endsection
 @push('script')
 <script>
-$(document).ready(function() {
+$(document).ready(function () {
     let currentPage = 1;
-    const sectionSlug = '{{ $section->slug }}';
-    const categorySlug = '{{ $category->slug }}';
+    let currentSearch = '';
+    let currentSort = 'desc';
 
     function loadProducts(page = 1) {
         $('#loading').show();
         $('#products-container').hide();
 
         $.ajax({
-            url: '{{ route("product", ["section" => $section->slug, "category" => $category->slug]) }}',
+            url: '{{ route("products", ["section" => $section->slug, "category" => $category->slug]) }}',
             type: 'GET',
             data: {
-                page: page
+                page: page,
+                search: currentSearch,
+                sort: currentSort,
             },
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
                 $('#loading').hide();
                 $('#products-container').show();
-                
                 renderProducts(response.products);
                 renderPagination(response.pagination);
-                
                 currentPage = page;
-                
-                $('html, body').animate({
-                    scrollTop: $('#products-container').offset().top - 100
-                }, 500);
+                $('html, body').animate({ scrollTop: $('#products-container').offset().top - 100 }, 500);
             },
-            error: function(xhr, status, error) {
+            error: function (xhr, status, error) {
                 $('#loading').hide();
                 console.error('Error loading products:', error);
                 $('#products-container').html(
@@ -82,60 +81,56 @@ $(document).ready(function() {
 
     function renderProducts(products) {
         let html = '';
-        
+
         if (products.length === 0) {
             html = '<div class="col-12 text-center"><p class="text-muted">No products available.</p></div>';
         } else {
-            products.forEach(function(product) {
-                const imageUrl = product.images && product.images.length > 0 
+            products.forEach(function (product) {
+                const imageUrl = product.images && product.images.length > 0
                     ? `{{ asset("storage") }}/${product.images[0].image}`
                     : `{{ asset("img/question.png") }}`;
-                
+
                 const productUrl = `{{ url("/") }}/${product.category.section.slug}/${product.category.slug}/${product.slug}`;
-                
-                const summary = product.summary 
-                    ? (product.summary.length > 70 
-                        ? product.summary.substring(0, 70) + '...' 
-                        : product.summary)
+
+                const summary = product.summary
+                    ? (product.summary.length > 70 ? product.summary.substring(0, 70) + '...' : product.summary)
                     : '';
 
                 html += `
                     <div class="col-xl-3 col-md-4 col-sm-12 d-flex">
                         <div class="card w-100 mb-0" title="${product.summary || ''}">
                             <div class="card-content d-flex flex-column h-100">
-                              <a href="${productUrl}" class="">
-                                <div class="image-1x1">
-                                    <img src="${imageUrl}" 
-                                         alt="${product.name}" 
-                                         class="img card-img-top">
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-title text-success mb-3 fw-bold">${product.name}</div>
-                                    <div class="text-muted fw-light small">${summary}</div>
-                                </div>
-                              </a>
+                                <a href="${productUrl}" class="">
+                                    <div class="image-1x1">
+                                        <img src="${imageUrl}" alt="${product.name}" class="img card-img-top">
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="card-title text-success mb-3 fw-bold">${product.name}</div>
+                                        <div class="text-muted fw-light small">${summary}</div>
+                                    </div>
+                                </a>
                             </div>
                         </div>
                     </div>
                 `;
             });
         }
-        
+
         $('#products-container').html(html);
     }
 
     function renderPagination(pagination) {
         let html = '';
-        
+
         if (pagination.last_page > 1) {
             html += `
                 <li class="page-item ${pagination.current_page === 1 ? 'disabled' : ''}">
                     <a class="page-link" href="#" data-page="${pagination.current_page - 1}">Previous</a>
                 </li>
             `;
-            
+
             for (let i = 1; i <= pagination.last_page; i++) {
-                if (i === 1 || i === pagination.last_page || 
+                if (i === 1 || i === pagination.last_page ||
                     (i >= pagination.current_page - 2 && i <= pagination.current_page + 2)) {
                     html += `
                         <li class="page-item ${i === pagination.current_page ? 'active' : ''}">
@@ -146,23 +141,33 @@ $(document).ready(function() {
                     html += '<li class="page-item disabled"><span class="page-link">...</span></li>';
                 }
             }
-            
+
             html += `
                 <li class="page-item ${pagination.current_page === pagination.last_page ? 'disabled' : ''}">
                     <a class="page-link" href="#" data-page="${pagination.current_page + 1}">Next</a>
                 </li>
             `;
         }
-        
+
         $('#pagination-container').html(html);
     }
 
-    $(document).on('click', '#pagination-container .page-link', function(e) {
+    $('#search-input').on('keydown', function (e) {
+        if (e.key === 'Enter') {
+            currentSearch = $(this).val().trim();
+            loadProducts(1);
+        }
+    });
+
+    $('#sort-select').on('change', function () {
+        currentSort = $(this).val();
+        loadProducts(1);
+    });
+
+    $(document).on('click', '#pagination-container .page-link', function (e) {
         e.preventDefault();
-        
         if (!$(this).parent().hasClass('disabled') && !$(this).parent().hasClass('active')) {
-            const page = $(this).data('page');
-            loadProducts(page);
+            loadProducts($(this).data('page'));
         }
     });
 

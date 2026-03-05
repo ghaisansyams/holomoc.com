@@ -13,17 +13,17 @@
                 <img src="{{ asset('storage/' . $section->icon) }}" 
                     alt="{{ $section->name }}" 
                     class="sidebar-icon-img"
-                    data-url="{{ route('section', $section->slug) }}">
+                    data-url="{{ route('sections', $section->slug) }}">
             @else
                 <img src="{{ asset('img/question.png') }}" 
                     alt="{{ $section->name }}" 
                     class="sidebar-icon-img"
-                    data-url="{{ route('section', $section->slug) }}">
+                    data-url="{{ route('sections', $section->slug) }}">
             @endif
             <a
-                href="{{ route('section', $section->slug) }}"
+                href="{{ route('sections', $section->slug) }}"
                 class="section-title"
-                data-url="{{ route('section', $section->slug) }}"
+                data-url="{{ route('sections', $section->slug) }}"
                 style="font-size: 1rem !important;"
             >
                 {{ $section->name }}
@@ -33,7 +33,7 @@
         <ul class="submenu {{ $currentSection == $section->slug ? 'd-block' : '' }}">
             @foreach ($section->categories as $category)
                 <li class="submenu-item {{ $currentCategory == $category->slug ? 'active' : '' }}">
-                    <a href="{{ route('product', [
+                    <a href="{{ route('products', [
                         'section' => $section->slug,
                         'category' => $category->slug
                     ]) }}" class="submenu-link px-3" style="font-size: 1rem !important;">
@@ -54,6 +54,18 @@
     <a href="{{ route('games') }}" class="sidebar-link" title="Games">
         <i class="bi bi-controller text-white"></i>
         <span>Games</span>
+    </a>
+</li>
+<li class="sidebar-item {{ Route::is('equipments') || Route::is('equipment-detail') || Route::is('equipment') ? 'active' : '' }}">
+    <a href="{{ route('equipments') }}" class="sidebar-link" title="Equipments">
+        <i class="bi bi-stack text-white"></i>
+        <span>Equipments</span>
+    </a>
+</li>
+<li class="sidebar-item {{ Route::is('articles') || Route::is('article-detail') || Route::is('article') ? 'active' : '' }}">
+    <a href="{{ route('articles') }}" class="sidebar-link" title="Articles">
+        <i class="bi bi-newspaper text-white"></i>
+        <span>Articles</span>
     </a>
 </li>
 <li class="sidebar-item {{ Route::is('inquiry') ? 'active' : '' }}">
@@ -135,10 +147,10 @@
 
       <div class="col-12 col-md-2">
         <h6 class="mb-3">Get Started</h6>
-        <ul class="list-unstyled">
+        <ul class="list-unstyled d-flex flex-column gap-2">
             @foreach ($footerSections as $footerSection)
-                <li class="mb-2">
-                    <a href="{{ route('section', $footerSection->slug) }}"
+                <li class="footer-item">
+                    <a href="{{ route('sections', $footerSection->slug) }}"
                       class="text-decoration-none text-muted fw-light small">
                         {{ $footerSection->name }}
                     </a>
@@ -149,7 +161,7 @@
 
       <div class="col-12 col-md-3">
         <h6 class="mb-3">Contact</h6>
-        <ul class="list-unstyled">
+        <ul class="list-unstyled d-flex flex-column gap-2">
           <li class="footer-item">
             <i class="bi bi-geo-alt-fill"></i>
             <a href="{{ $setting->map_url }}" target="_blank" class="text-decoration-none text-white">
@@ -171,7 +183,7 @@
             </a>
           </li>
         </ul>
-        <div class="d-flex gap-4">
+        <div class="d-flex flex-wrap gap-3">
           @foreach ($setting->socialMedia as $socialMedia)
           <a href="{{ $socialMedia->url }}" target="_blank" class="text-decoration-none text-white">
             <img src="{{ asset('storage/' . $socialMedia->icon) }}" class="footer-icon-img">

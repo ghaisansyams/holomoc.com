@@ -1,5 +1,6 @@
 @extends('layouts.user')
 @section('title', $product->name)
+@section('meta_description', Str::limit(strip_tags($product->summary), 155))
 
 @push('style')
 <link rel="stylesheet" href="{{ asset('css/img-gallery.css') }}">
@@ -11,7 +12,7 @@
         <div class="row mb-3">
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>
-                    <a href="{{ route('product', [
+                    <a href="{{ route('products', [
                         'section' => $product->category->section->slug,
                         'category' => $product->category->slug
                     ]) }}">
@@ -36,70 +37,62 @@
                 <div class="card mb-0">
                     <div class="card-content">
                         <div class="card-body">
-                            <div class="row mb-4">
-                                <div class="col-md-6">
-                                    <div class="game-media-gallery mb-4 mb-md-0">
-                                        <div class="media-main-viewer" id="mainViewer">
-                                            @php
-                                                $allMedia = [];
-                                                
-                                                foreach ($product->images as $image) {
-                                                    $allMedia[] = [
-                                                        'type' => 'image',
-                                                        'url' => asset('storage/' . $image->image)
-                                                    ];
-                                                }
-                                            @endphp
+                            <div class="game-media-gallery mb-4">
+                                <div class="media-main-viewer" id="mainViewer">
+                                    @php
+                                        $allMedia = [];
 
-                                            @if (count($allMedia) > 0)
-                                                <img src="{{ $allMedia[0]['url'] }}" alt="{{ $product->name }}">
-                                            @endif
+                                        foreach ($product->images as $image) {
+                                            $allMedia[] = [
+                                                'type' => 'image',
+                                                'url' => asset('storage/' . $image->image)
+                                            ];
+                                        }
+                                    @endphp
 
-                                            <button class="image-fullscreen-btn" id="imageFullscreenBtn">⛶</button>
-                                        </div>
+                                    @if (count($allMedia) > 0)
+                                        <img src="{{ $allMedia[0]['url'] }}" alt="{{ $product->name }}">
+                                    @endif
 
-                                        @if(count($allMedia) > 1)
-                                        <div class="media-thumbnails-wrapper">
-                                            <button class="thumb-nav-arrow prev" id="thumbPrev">‹</button>
-                                            <button class="thumb-nav-arrow next" id="thumbNext">›</button>
-                                            
-                                            <div class="media-thumbnails" id="mediaThumbnails">
-                                                @foreach ($allMedia as $index => $media)
-                                                    <div class="media-thumbnail-item {{ $media['type'] }} {{ $index === 0 ? 'active' : '' }}" 
-                                                         data-index="{{ $index }}"
-                                                         data-type="{{ $media['type'] }}"
-                                                    >
-                                                        <img src="{{ $media['url'] }}" 
-                                                             alt="{{ $product->name }}">
-                                                    </div>
-                                                @endforeach
-                                            </div>
-                                        </div>
-                                        @endif
-                                    </div>
+                                    <button class="image-fullscreen-btn" id="imageFullscreenBtn">⛶</button>
                                 </div>
 
-                                <div class="col-md-6">
-                                    <h4 class="card-title mb-3">{{ $product->name }}</h4>
-                                    <p class="mb-4">{{ $product->summary }}</p>
-                                    <a href="{{ route('inquiry', [
-                                        'product' => $product->slug
-                                    ]) }}" class="btn btn-primary rounded-pill px-4">
+                                @if(count($allMedia) > 1)
+                                <div class="media-thumbnails-wrapper">
+                                    <button class="thumb-nav-arrow prev" id="thumbPrev">‹</button>
+                                    <button class="thumb-nav-arrow next" id="thumbNext">›</button>
+
+                                    <div class="media-thumbnails" id="mediaThumbnails">
+                                        @foreach ($allMedia as $index => $media)
+                                            <div class="media-thumbnail-item {{ $media['type'] }} {{ $index === 0 ? 'active' : '' }}"
+                                                data-index="{{ $index }}"
+                                                data-type="{{ $media['type'] }}">
+                                                <img src="{{ $media['url'] }}" alt="{{ $product->name }}">
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+                                @endif
+                            </div>
+
+                            <div class="card-text">
+                                <h1 class="card-title mb-4">{{ $product->name }}</h1>
+                                <p class="mb-4">{{ $product->summary }}</p>
+                                <div class="mb-4">
+                                    <a href="{{ route('inquiry', ['product' => $product->slug]) }}"
+                                        class="btn btn-primary rounded-pill px-4">
                                         Free Quote
                                     </a>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="card-text">
-                                    <h4 class="mb-3">Description:</h4>
-                                    <div class="tinymce-content">
-                                        {!! request()->isSecure()
-                                            ? preg_replace('/(src|href)=["\']?(http:\/\/|\/\/)/i', '$1="https://', $product->description)
-                                            : $product->description
-                                        !!}
-                                    </div>
+                                <h4 class="mb-3">Description:</h4>
+                                <div class="tinymce-content">
+                                    {!! request()->isSecure()
+                                        ? preg_replace('/(src|href)=["\']?(http:\/\/|\/\/)/i', '$1="https://', $product->description)
+                                        : $product->description
+                                    !!}
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 </div>
@@ -111,7 +104,7 @@
 
 @push('script')
 <script>
-  window.productMediaData = @json($allMedia ?? []);
+    window.productMediaData = @json($allMedia ?? []);
 </script>
-<script src="{{ asset('js/img-gallery.js') }}"></script>  
+<script src="{{ asset('js/img-gallery.js') }}"></script>
 @endpush

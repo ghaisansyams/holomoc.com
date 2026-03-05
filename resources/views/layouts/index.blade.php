@@ -433,7 +433,7 @@
                                 <span class="sidebar-link">
                                     <i class="bi bi-grid-fill"></i>
                                     <a
-                                        href="{{ route('section', $section->slug) }}"
+                                        href="{{ route('sections', $section->slug) }}"
                                         class="text-decoration-underline section-title"
                                     >
                                         {{ $section->name }}

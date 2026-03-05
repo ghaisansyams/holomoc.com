@@ -421,7 +421,7 @@
                                     <ul class="submenu {{ $currentSection == $section->slug ? 'd-block' : '' }}">
                                         @foreach ($section->categories as $category)
                                             <li class="submenu-item {{ $currentCategory == $category->slug ? 'active' : '' }}">
-                                                <a href="{{ route('product', [
+                                                <a href="{{ route('products', [
                                                     'section' => $section->slug,
                                                     'category' => $category->slug
                                                 ]) }}" class="submenu-link">

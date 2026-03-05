@@ -1,5 +1,6 @@
 @extends('layouts.user')
 @section('title', $game->name)
+@section('meta_description', Str::limit(strip_tags($game->summary), 155))
 
 @push('style')
 <link rel="stylesheet" href="{{ asset('css/img-vid-gallery.css') }}">
@@ -16,14 +17,7 @@
                     </a>
                 </h3>
             </div>
-            {{-- <div class="col-12 col-md-6 order-md-2 order-first d-none d-md-block">
-                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item">games</li>
-                        <li class="breadcrumb-item">{{ $game->name }}</li>
-                    </ol>
-                </nav>
-            </div> --}}
+            <div class="col-12 col-md-6 order-md-2 order-first"></div>
         </div>
     </div>
     <section>
@@ -140,7 +134,7 @@
                                                 <tr>
                                                     <th width="5%">#</th>
                                                     <th width="30%">Equipment Name</th>
-                                                    <th width="45%">Description</th>
+                                                    <th width="45%">Summary</th>
                                                     <th width="20%" class="text-end">Price</th>
                                                 </tr>
                                             </thead>
@@ -149,7 +143,7 @@
                                                 <tr>
                                                     <td>{{ $index + 1 }}</td>
                                                     <td class="fw-bold">{{ $equipment->name }}</td>
-                                                    <td>{{ $equipment->description ?? '-' }}</td>
+                                                    <td>{{ $equipment->summary ?? '-' }}</td>
                                                     <td class="text-end">
                                                         Rp {{ number_format((int) $equipment->price, 0, ',', '.') }}
                                                     </td>

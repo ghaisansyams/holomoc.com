@@ -14,18 +14,18 @@
     <meta name="theme-color" content="#1e1e2d">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-    <script src="assets/static/js/initTheme.js"></script>
+    <script src="{{ asset('vendor/mazer/dist/assets/static/js/initTheme.js') }}"></script>
 
     <title>@yield('title', 'Immersive Media Intergrator') | {{ config('app.name') }}</title>
     <meta name="description" content="@yield('meta_description', Str::limit($setting->description_summary, 155))">
     <meta name="robots" content="index, follow, noai, noimageai">
     <link rel="canonical" href="{{ url()->current() }}">
-    <meta name="keywords" content="{{ $metaKeywords }}">
+    <meta name="keywords" content="@yield('meta_keywords', $metaKeywords)">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="@yield('title', config('app.name')) | {{ config('app.name') }}">
     <meta property="og:description" content="@yield('meta_description', Str::limit($setting->description_summary, 155))">
-    <meta property="og:image" content="https://holomoc.com/img/holomoc-og.png">
+    <meta property="og:image" content="@yield('og_image', 'https://holomoc.com/img/holomoc-og.png')">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:url" content="{{ url()->current() }}">
@@ -34,7 +34,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('title', config('app.name')) | {{ config('app.name') }}">
     <meta name="twitter:description" content="@yield('meta_description', Str::limit($setting->description_summary, 155))">
-    <meta name="twitter:image" content="https://holomoc.com/img/holomoc-og.png">
+    <meta name="twitter:image" content="@yield('og_image', 'https://holomoc.com/img/holomoc-og.png')">
 
     <link rel="icon" type="image/png" sizes="16x16" href="https://holomoc.com/img/favicon-16x16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="https://holomoc.com/img/favicon-32x32.png">

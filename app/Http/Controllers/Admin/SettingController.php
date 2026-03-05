@@ -68,7 +68,6 @@ class SettingController extends Controller
                 'email' => 'required|email',
                 'phone_number' => 'required',
                 'address' => 'required',
-                'map_url' => 'required',
                 'title' => 'required',
                 'subtitle' => 'required',
                 'background_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',

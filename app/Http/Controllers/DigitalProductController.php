@@ -15,9 +15,15 @@ class DigitalProductController extends Controller
     public function digitalProducts()
     {
         if (request()->ajax()) {
+            $search = request('search', '');
+            $sort = request('sort', 'desc');
+
             $digitalProducts = DigitalProduct::where('status', 1)
                 ->with(['images'])
-                ->orderBy('created_at', 'DESC')
+                ->when($search, function ($query) use ($search) {
+                    $query->where('name', 'like', '%' . $search . '%');
+                })
+                ->orderBy('created_at', strtoupper($sort) === 'ASC' ? 'ASC' : 'DESC')
                 ->paginate(16);
 
             return response()->json([

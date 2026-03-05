@@ -13,8 +13,10 @@ return new class extends Migration
     {
         Schema::create('equipments', function (Blueprint $table) {
             $table->id();
+            $table->string('slug')->unique();
             $table->string('name');
-            $table->text('description')->nullable();
+            $table->longText('description');
+            $table->string('summary');
             $table->string('price');
             $table->integer('status')->default(1);
             $table->timestamps();

@@ -10,6 +10,11 @@ class Equipment extends Model
     protected $primaryKey = 'id';
     protected $guarded = [];
 
+    public function images()
+    {
+        return $this->hasMany(EquipmentImage::class);
+    }
+
     public function games()
     {
         return $this->belongsToMany(Game::class, 'game_equipments');

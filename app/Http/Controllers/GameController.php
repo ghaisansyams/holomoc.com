@@ -18,9 +18,15 @@ class GameController extends Controller
     public function games()
     {
         if (request()->ajax()) {
+            $search = request('search', '');
+            $sort = request('sort', 'desc');
+
             $games = Game::where('status', 1)
                 ->with(['images'])
-                ->orderBy('created_at', 'DESC')
+                ->when($search, function ($query) use ($search) {
+                    $query->where('name', 'like', '%' . $search . '%');
+                })
+                ->orderBy('created_at', strtoupper($sort) === 'ASC' ? 'ASC' : 'DESC')
                 ->paginate(16);
 
             return response()->json([

@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Article;
+use Illuminate\Http\Request;
+
+class ArticleController extends Controller
+{
+    public function articles(Request $request)
+    {
+        if ($request->ajax()) {
+            $search = $request->input('search', '');
+            $sort = $request->input('sort', 'desc');
+            $tag = $request->input('tag', '');
+
+            $articles = Article::where('status', 1)
+                ->with(['articleImages', 'tags'])
+                ->when($search, function ($query) use ($search) {
+                    $query->where('name', 'like', '%' . $search . '%');
+                })
+                ->when($tag, function ($query) use ($tag) {
+                    $query->whereHas('tags', function ($q) use ($tag) {
+                        $q->where('slug', $tag);
+                    });
+                })
+                ->orderBy('created_at', strtoupper($sort) === 'ASC' ? 'ASC' : 'DESC')
+                ->paginate(16);
+
+            return response()->json([
+                'articles' => $articles->items(),
+                'pagination' => [
+                    'current_page' => $articles->currentPage(),
+                    'last_page' => $articles->lastPage(),
+                    'per_page' => $articles->perPage(),
+                    'total' => $articles->total(),
+                ],
+            ]);
+        }
+
+        return view('articles');
+    }
+
+    public function articleDetail($slug)
+    {
+        $article = Article::where('slug', $slug)
+            ->where('status', 1)
+            ->with(['articleImages', 'articleVideos', 'tags'])
+            ->firstOrFail();
+
+        return view('article-detail', compact('article'));
+    }
+}

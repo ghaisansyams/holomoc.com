@@ -1,5 +1,6 @@
 @extends('layouts.user')
 @section('title', $section->name)
+@section('meta_description', 'Explore curated collections of our interactive products by category, featuring digital experiences, games, and multimedia solutions tailored for various event and exhibition needs.')
 @section('content')
 <div class="p-3 p-md-4 p-lg-5">
     <div class="page-title">
@@ -7,19 +8,22 @@
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>{{ $section->name }}</h3>
             </div>
-            <div class="col-12 col-md-6 order-md-2 order-first d-none d-md-block">
-                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end float-md-end">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"></li>
-                        <li class="breadcrumb-item">{{ $section->slug }}</li>
-                    </ol>
-                </nav>
-            </div>
+            <div class="col-12 col-md-6 order-md-2 order-first"></div>
         </div>
     </div>
-
+    <div class="row justify-content-end g-2 mb-4">
+        <div class="col-12 col-md-3 order-last order-md-first">
+            <select class="form-select" id="sort-select">
+                <option value="desc">Latest</option>
+                <option value="asc">Oldest</option>
+            </select>
+        </div>
+        <div class="col-12 col-md-3 order-first order-md-last">
+            <input type="text" class="form-control" id="search-input" placeholder="Search">
+        </div>
+    </div>
     <section class="section">
-        <div id="loading" class="text-center my-5" style="display:none;">
+        <div id="loading" class="text-center my-5" style="display: none;">
             <div class="spinner-border text-primary" role="status">
                 <span class="visually-hidden">Loading...</span>
             </div>
@@ -37,41 +41,39 @@
     </section>
 </div>
 @endsection
-
 @push('script')
 <script>
 $(document).ready(function () {
     let currentPage = 1;
+    let currentSearch = '';
+    let currentSort = 'desc';
 
     function loadProducts(page = 1) {
         $('#loading').show();
         $('#sections-container').hide();
 
         $.ajax({
-            url: '{{ route("section", $section->slug) }}',
+            url: '{{ route("sections", $section->slug) }}',
             type: 'GET',
-            data: { page: page },
+            data: {
+                page: page,
+                search: currentSearch,
+                sort: currentSort,
+            },
             dataType: 'json',
             success: function (response) {
                 $('#loading').hide();
                 $('#sections-container').show();
-
                 renderProducts(response.products);
                 renderPagination(response.pagination);
-
                 currentPage = page;
-
-                $('html, body').animate({
-                    scrollTop: $('#sections-container').offset().top - 100
-                }, 500);
+                $('html, body').animate({ scrollTop: $('#sections-container').offset().top - 100 }, 500);
             },
             error: function () {
                 $('#loading').hide();
-                $('#sections-container').html(`
-                    <div class="col-12 text-center">
-                        <p class="text-danger">Failed to load products.</p>
-                    </div>
-                `).show();
+                $('#sections-container').html(
+                    '<div class="col-12 text-center"><p class="text-danger">Failed to load products.</p></div>'
+                ).show();
             }
         });
     }
@@ -80,38 +82,32 @@ $(document).ready(function () {
         let html = '';
 
         if (products.length === 0) {
-            html = `
-                <div class="col-12 text-center">
-                    <p class="text-muted">No products available.</p>
-                </div>
-            `;
+            html = '<div class="col-12 text-center"><p class="text-muted">No products available.</p></div>';
         } else {
-            products.forEach(product => {
-                const imageUrl = product.images?.length
+            products.forEach(function (product) {
+                const imageUrl = product.images && product.images.length > 0
                     ? `{{ asset('storage') }}/${product.images[0].image}`
-                    : `{{ asset('images/no-image.png') }}`;
+                    : `{{ asset('img/question.png') }}`;
 
                 const productUrl = `{{ url('/') }}/${product.category.section.slug}/${product.category.slug}/${product.slug}`;
 
                 const summary = product.summary
-                    ? (product.summary.length > 70
-                        ? product.summary.substring(0, 70) + '...'
-                        : product.summary)
+                    ? (product.summary.length > 70 ? product.summary.substring(0, 70) + '...' : product.summary)
                     : '';
 
                 html += `
                     <div class="col-xl-3 col-md-4 col-sm-12 d-flex">
                         <div class="card mb-0 w-100" title="${product.summary || ''}">
                             <div class="card-content d-flex flex-column h-100">
-                              <a href="${productUrl}" class="">
-                                <div class="image-1x1">
-                                    <img src="${imageUrl}" alt="${product.name}" class="img card-img-top">
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-title text-success mb-3 fw-bold">${product.name}</div>
-                                    <div class="text-muted fw-light small">${summary}</div>
-                                </div>
-                              </a>
+                                <a href="${productUrl}" class="">
+                                    <div class="image-1x1">
+                                        <img src="${imageUrl}" alt="${product.name}" class="img card-img-top">
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="card-title text-success mb-3 fw-bold">${product.name}</div>
+                                        <div class="text-muted fw-light small">${summary}</div>
+                                    </div>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -133,25 +129,15 @@ $(document).ready(function () {
             `;
 
             for (let i = 1; i <= pagination.last_page; i++) {
-                if (
-                    i === 1 ||
-                    i === pagination.last_page ||
-                    (i >= pagination.current_page - 2 && i <= pagination.current_page + 2)
-                ) {
+                if (i === 1 || i === pagination.last_page ||
+                    (i >= pagination.current_page - 2 && i <= pagination.current_page + 2)) {
                     html += `
                         <li class="page-item ${i === pagination.current_page ? 'active' : ''}">
                             <a class="page-link" href="#" data-page="${i}">${i}</a>
                         </li>
                     `;
-                } else if (
-                    i === pagination.current_page - 3 ||
-                    i === pagination.current_page + 3
-                ) {
-                    html += `
-                        <li class="page-item disabled">
-                            <span class="page-link">…</span>
-                        </li>
-                    `;
+                } else if (i === pagination.current_page - 3 || i === pagination.current_page + 3) {
+                    html += '<li class="page-item disabled"><span class="page-link">...</span></li>';
                 }
             }
 
@@ -165,12 +151,22 @@ $(document).ready(function () {
         $('#pagination-container').html(html);
     }
 
+    $('#search-input').on('keydown', function (e) {
+        if (e.key === 'Enter') {
+            currentSearch = $(this).val().trim();
+            loadProducts(1);
+        }
+    });
+
+    $('#sort-select').on('change', function () {
+        currentSort = $(this).val();
+        loadProducts(1);
+    });
+
     $(document).on('click', '#pagination-container .page-link', function (e) {
         e.preventDefault();
-
-        const page = $(this).data('page');
         if (!$(this).parent().hasClass('disabled') && !$(this).parent().hasClass('active')) {
-            loadProducts(page);
+            loadProducts($(this).data('page'));
         }
     });
 

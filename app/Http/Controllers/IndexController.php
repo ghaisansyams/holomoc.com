@@ -48,17 +48,23 @@ class IndexController extends Controller
         ));
     }
 
-    public function section($section)
+    public function sections($section)
     {
         $section = Section::where('slug', $section)->firstOrFail();
 
         if (request()->ajax()) {
+            $search = request('search', '');
+            $sort = request('sort', 'desc');
+
             $products = Product::where('status', 1)
                 ->whereHas('category', function ($q) use ($section) {
                     $q->where('section_id', $section->id);
                 })
                 ->with(['images', 'category.section'])
-                ->orderBy('created_at', 'DESC')
+                ->when($search, function ($query) use ($search) {
+                    $query->where('name', 'like', '%' . $search . '%');
+                })
+                ->orderBy('created_at', strtoupper($sort) === 'ASC' ? 'ASC' : 'DESC')
                 ->paginate(12);
 
             return response()->json([
@@ -72,10 +78,10 @@ class IndexController extends Controller
             ]);
         }
 
-        return view('section', compact('section'));
+        return view('sections', compact('section'));
     }
 
-    public function product($section, $category)
+    public function products($section, $category)
     {
         $section = Section::where('slug', $section)->firstOrFail();
 
@@ -84,10 +90,16 @@ class IndexController extends Controller
             ->firstOrFail();
 
         if (request()->ajax()) {
+            $search = request('search', '');
+            $sort = request('sort', 'desc');
+
             $products = Product::where('status', 1)
                 ->where('category_id', $category->id)
                 ->with(['images', 'category.section'])
-                ->orderBy('created_at', 'DESC')
+                ->when($search, function ($query) use ($search) {
+                    $query->where('name', 'like', '%' . $search . '%');
+                })
+                ->orderBy('created_at', strtoupper($sort) === 'ASC' ? 'ASC' : 'DESC')
                 ->paginate(16);
 
             return response()->json([
@@ -101,7 +113,7 @@ class IndexController extends Controller
             ]);
         }
 
-        return view('product', compact('section', 'category'));
+        return view('products', compact('section', 'category'));
     }
 
     public function productDetail($section, $category, $slug)

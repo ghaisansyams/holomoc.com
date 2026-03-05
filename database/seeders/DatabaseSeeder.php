@@ -40,7 +40,7 @@ class DatabaseSeeder extends Seeder
         $settings = [
             [
                 'email' => 'admin@holomoc.com',
-                'phone' => '62816712339',
+                'phone_number' => '62816712339',
                 'address' => 'Jl. DurenSawit Indah Blok K1/10 Jakarta Timur 13440 Jakarta, Indonesia.',
                 'title' => 'Immersive Media Intergrator',
                 'subtitle' => 'Integrated immersive experiences by combining visual, audio, interactive technology, and spatial design to transform spaces into engaging and meaningful environments.',

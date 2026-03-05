@@ -106,6 +106,18 @@
         <span>Game</span>
     </a>
 </li>
+<li class="sidebar-item {{ Route::is('admin.equipment.*') ? 'active' : '' }}">
+    <a href="{{ route('admin.equipment.index') }}" class="sidebar-link" title="Equipment">
+        <i class="bi bi-stack"></i>
+        <span>Equipment</span>
+    </a>
+</li>
+<li class="sidebar-item {{ Route::is('admin.article.*') ? 'active' : '' }}">
+    <a href="{{ route('admin.article.index') }}" class="sidebar-link" title="Article">
+        <i class="bi bi-newspaper"></i>
+        <span>Article</span>
+    </a>
+</li>
 <li class="sidebar-title">Setting</li>
 <li class="sidebar-item {{ Route::is('admin.widget.*') ? 'active' : '' }}">
     <a href="{{ route('admin.widget.index') }}" class="sidebar-link" title="Widget">
