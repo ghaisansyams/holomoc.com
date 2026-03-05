@@ -2,6 +2,15 @@
 @section('title', $product->name)
 @section('meta_description', Str::limit(strip_tags($product->summary), 155))
 
+@php
+    $metaKeywords = $product->category->name;
+    $firstImage = $product->images->first();
+    $ogImage = $firstImage ? asset('storage/' . $firstImage->image) : 'https://holomoc.com/img/holomoc-og.png';
+@endphp
+
+@section('meta_keywords', $metaKeywords)
+@section('og_image', $ogImage)
+
 @push('style')
 <link rel="stylesheet" href="{{ asset('css/img-gallery.css') }}">
 @endpush

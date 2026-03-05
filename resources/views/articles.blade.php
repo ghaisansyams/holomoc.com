@@ -23,10 +23,7 @@
         </div>
     </div>
 
-    <div id="tag-filter-info" class="mb-4" style="display: none;">
-        <span class="text-muted">Filtered by tag : </span>
-        <span class="badge bg-secondary" id="active-tag-label"></span>
-    </div>
+
 
     <section class="section">
         <div id="loading" class="text-center my-5" style="display: none;">
@@ -58,12 +55,6 @@ $(document).ready(function () {
     var currentSort = 'desc';
     var currentTag = urlParams.get('tag') || '';
 
-    // Tampilkan indicator kalau ada tag aktif
-    if (currentTag) {
-        $('#active-tag-label').text(currentTag);
-        $('#tag-filter-info').show();
-    }
-
     function loadArticles(page) {
         page = page || 1;
         $('#loading').show();
@@ -85,6 +76,11 @@ $(document).ready(function () {
                 renderArticles(response.articles);
                 renderPagination(response.pagination);
                 currentPage = page;
+                if (response.tag_name) {
+                    $('#category-name').text('Articles / ' + response.tag_name);
+                } else {
+                    $('#category-name').text('Articles');
+                }
                 $('html, body').animate({ scrollTop: $('#articles-container').offset().top - 100 }, 500);
             },
             error: function (xhr, status, error) {

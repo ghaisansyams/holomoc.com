@@ -2,6 +2,13 @@
 @section('title', $game->name)
 @section('meta_description', Str::limit(strip_tags($game->summary), 155))
 
+@php
+    $firstImage = $game->images->first();
+    $ogImage = $firstImage ? asset('storage/' . $firstImage->image) : 'https://holomoc.com/img/holomoc-og.png';
+@endphp
+
+@section('og_image', $ogImage)
+
 @push('style')
 <link rel="stylesheet" href="{{ asset('css/img-vid-gallery.css') }}">
 @endpush

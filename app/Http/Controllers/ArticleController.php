@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Tag;
 use App\Models\Article;
 use Illuminate\Http\Request;
 
@@ -12,7 +13,13 @@ class ArticleController extends Controller
         if ($request->ajax()) {
             $search = $request->input('search', '');
             $sort = $request->input('sort', 'desc');
-            $tag = $request->input('tag', '');
+            $tagSlug = $request->input('tag', '');
+
+            $tagName = null;
+            if ($tagSlug) {
+                $tag = Tag::where('slug', $tagSlug)->first();
+                $tagName = $tag ? $tag->name : null;
+            }
 
             $articles = Article::where('status', 1)
                 ->where('article_status', 1)
@@ -20,9 +27,9 @@ class ArticleController extends Controller
                 ->when($search, function ($query) use ($search) {
                     $query->where('name', 'like', '%' . $search . '%');
                 })
-                ->when($tag, function ($query) use ($tag) {
-                    $query->whereHas('tags', function ($q) use ($tag) {
-                        $q->where('slug', $tag);
+                ->when($tagSlug, function ($query) use ($tagSlug) {
+                    $query->whereHas('tags', function ($q) use ($tagSlug) {
+                        $q->where('slug', $tagSlug);
                     });
                 })
                 ->orderBy('created_at', strtoupper($sort) === 'ASC' ? 'ASC' : 'DESC')
@@ -30,6 +37,7 @@ class ArticleController extends Controller
 
             return response()->json([
                 'articles' => $articles->items(),
+                'tag_name' => $tagName,
                 'pagination' => [
                     'current_page' => $articles->currentPage(),
                     'last_page' => $articles->lastPage(),
