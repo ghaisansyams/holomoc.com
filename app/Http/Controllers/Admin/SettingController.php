@@ -102,7 +102,7 @@ class SettingController extends Controller
                     Storage::disk('public')->delete($setting->background_image);
                 }
                 $backgroundImage = $request->file('background_image');
-                $backgroundImageName = time() . '_background_' . $backgroundImage->getClientOriginalName();
+                $backgroundImageName = time() . '-background-' . $backgroundImage->getClientOriginalName();
                 $data['background_image'] = $backgroundImage->storeAs('settings', $backgroundImageName, 'public');
             }
 
@@ -111,7 +111,7 @@ class SettingController extends Controller
                     Storage::disk('public')->delete($setting->description_image);
                 }
                 $descriptionImage = $request->file('description_image');
-                $descriptionImageName = time() . '_description_' . $descriptionImage->getClientOriginalName();
+                $descriptionImageName = time() . '-description-' . $descriptionImage->getClientOriginalName();
                 $data['description_image'] = $descriptionImage->storeAs('settings', $descriptionImageName, 'public');
             }
 
@@ -120,7 +120,7 @@ class SettingController extends Controller
                     Storage::disk('public')->delete($setting->brochure);
                 }
                 $brochure = $request->file('brochure');
-                $brochureName = time() . '_brochure_' . $brochure->getClientOriginalName();
+                $brochureName = time() . '-brochure-' . $brochure->getClientOriginalName();
                 $data['brochure'] = $brochure->storeAs('settings', $brochureName, 'public');
             }
 
