@@ -74,7 +74,7 @@ class SettingController extends Controller
                 'description' => 'required',
                 'description_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
                 'description_summary' => 'required',
-                'brochure' => 'nullable|mimes:pdf|max:10240',
+                'brochure' => 'nullable|mimes:pdf|max:12288',
                 'bank' => 'required',
                 'account_name' => 'required',
                 'account_number' => 'required',
