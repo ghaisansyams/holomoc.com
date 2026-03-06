@@ -68,7 +68,7 @@
                         <textarea class="form-control" name="address" rows="5"></textarea>
                     </div>
                     <div class="form-group">
-                        <label>Map URL *</label>
+                        <label>Map URL</label>
                         <input type="text" class="form-control" name="map_url">
                     </div>
                     <div class="form-group">
