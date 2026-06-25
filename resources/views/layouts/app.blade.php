@@ -747,10 +747,6 @@
             }
         }
 
-        .sidebar-header .burger-btn i.bi::before {
-            vertical-align: 0;
-        }
-
         /* Hide Google Translate banner & toolbar */
         .goog-te-banner-frame,
         .skiptranslate {
@@ -797,7 +793,7 @@
                                 <option value="es">es ES</option>
                                 <option value="ru">ru РУ</option>
                             </select>
-                            <a href="#" class="burger-btn d-flex align-items-center">
+                            <a href="#" class="burger-btn d-block">
                                 <i class="bi bi-justify fs-3"></i>
                             </a>
                         </div>
