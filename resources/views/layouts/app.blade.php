@@ -794,7 +794,7 @@
                                 <option value="ru">ru РУ</option>
                             </select>
                             <a href="#" class="burger-btn d-flex align-items-center">
-                                <i class="bi bi-justify fs-3" style="line-height: 1;"></i>
+                                <i class="bi bi-justify fs-3" style="display: inline-block; line-height: 1; vertical-align: middle;"></i>
                             </a>
                         </div>
                     </div>
