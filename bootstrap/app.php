@@ -34,6 +34,10 @@ return Application::configure(basePath: dirname(__DIR__))
             return route('login');
         });
         
+        $middleware->web(append: [
+            \App\Http\Middleware\DetectDataTablesAjax::class,
+        ]);
+
         $middleware->alias([
             'disableBack' => \App\Http\Middleware\DisableBack::class,
             'disableRedirect' => \App\Http\Middleware\DisableRedirect::class,
