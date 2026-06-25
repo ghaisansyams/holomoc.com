@@ -55,6 +55,7 @@ $(document).ready(function () {
         $.ajax({
             url: '{{ route("products", ["section" => $section->slug, "category" => $category->slug]) }}',
             type: 'GET',
+            headers: { 'Accept': 'application/json' },
             data: {
                 page: page,
                 search: currentSearch,

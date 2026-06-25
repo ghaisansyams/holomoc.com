@@ -52,7 +52,7 @@ class IndexController extends Controller
     {
         $section = Section::where('slug', $section)->firstOrFail();
 
-        if (request()->ajax()) {
+        if (request()->wantsJson()) {
             $search = request('search', '');
             $sort = request('sort', 'desc');
 
@@ -89,7 +89,7 @@ class IndexController extends Controller
             ->where('section_id', $section->id)
             ->firstOrFail();
 
-        if (request()->ajax()) {
+        if (request()->wantsJson()) {
             $search = request('search', '');
             $sort = request('sort', 'desc');
 
