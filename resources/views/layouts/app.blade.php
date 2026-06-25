@@ -776,7 +776,7 @@
         <div id="sidebar">
             <div class="sidebar-wrapper active">
                 <div class="sidebar-header position-relative">
-                    <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex justify-content-center align-items-center gap-2">
                         <div class="logo">
                             <a href="{{ route('index') }}"><img src="{{ asset('holomoc.png') }}" alt="" srcset=""></a>
                         </div>
