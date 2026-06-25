@@ -831,12 +831,15 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     @stack('script')
     <script>
-        window.addEventListener('load', function() {
+        document.addEventListener('DOMContentLoaded', function() {
             const loadingPage = document.getElementById('loading-page');
-            setTimeout(function() {
-                loadingPage.classList.add('hidden');
-            }, 100);
+            loadingPage.classList.add('hidden');
         });
+        // Fallback: paksa hide setelah 3 detik jika DOMContentLoaded tidak trigger
+        setTimeout(function() {
+            const loadingPage = document.getElementById('loading-page');
+            if (loadingPage) loadingPage.classList.add('hidden');
+        }, 3000);
 
         document.addEventListener('DOMContentLoaded', function () {
             document.querySelectorAll('.section-title').forEach(span => {

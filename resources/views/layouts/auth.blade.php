@@ -204,12 +204,15 @@
   <script src="{{ asset('vendor/loadingoverlay.min.js') }}"></script>
   @stack('script')
   <script>
-    window.addEventListener('load', function() {
+    document.addEventListener('DOMContentLoaded', function() {
       const loadingPage = document.getElementById('loading-page');
-      setTimeout(function() {
-        loadingPage.classList.add('hidden');
-      }, 100);
+      loadingPage.classList.add('hidden');
     });
+    // Fallback: paksa hide setelah 3 detik
+    setTimeout(function() {
+      const loadingPage = document.getElementById('loading-page');
+      if (loadingPage) loadingPage.classList.add('hidden');
+    }, 3000);
 
     document.querySelectorAll('.toggle-password').forEach(button => {
       button.addEventListener('click', function () {
