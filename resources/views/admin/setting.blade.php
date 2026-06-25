@@ -411,16 +411,19 @@
         }, 10000);
     });
 
-    document.getElementById('editModal').addEventListener('hidden.bs.modal', function () {
-        var form = document.getElementById('editForm');
-        form.reset();
-        form.querySelectorAll('.is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
-        document.getElementById('socialMediaContainer').innerHTML = '';
-        document.getElementById('deletedSocialMedia').innerHTML = '';
-        document.getElementById('backgroundImagePreview').innerHTML = '';
-        document.getElementById('descriptionImagePreview').innerHTML = '';
-        document.getElementById('brochurePreview').innerHTML = '';
-        socialMediaIndex = 0;
-    });
+    var editModalEl = document.getElementById('editModal');
+    if (editModalEl) {
+        editModalEl.addEventListener('hidden.bs.modal', function () {
+            var form = document.getElementById('editForm');
+            form.reset();
+            form.querySelectorAll('.is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+            document.getElementById('socialMediaContainer').innerHTML = '';
+            document.getElementById('deletedSocialMedia').innerHTML = '';
+            document.getElementById('backgroundImagePreview').innerHTML = '';
+            document.getElementById('descriptionImagePreview').innerHTML = '';
+            document.getElementById('brochurePreview').innerHTML = '';
+            socialMediaIndex = 0;
+        });
+    }
 </script>
 @endpush
