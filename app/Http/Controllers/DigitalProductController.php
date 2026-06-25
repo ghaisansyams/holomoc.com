@@ -14,7 +14,7 @@ class DigitalProductController extends Controller
 {
     public function digitalProducts()
     {
-        if (request()->ajax()) {
+        if (request()->wantsJson()) {
             $search = request('search', '');
             $sort = request('sort', 'desc');
 

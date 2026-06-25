@@ -63,6 +63,7 @@ $(document).ready(function () {
         $.ajax({
             url: '{{ route("articles") }}',
             type: 'GET',
+            headers: { 'Accept': 'application/json' },
             data: {
                 page: page,
                 search: currentSearch,

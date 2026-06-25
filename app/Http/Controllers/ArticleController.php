@@ -10,7 +10,7 @@ class ArticleController extends Controller
 {
     public function articles(Request $request)
     {
-        if ($request->ajax()) {
+        if ($request->wantsJson()) {
             $search = $request->input('search', '');
             $sort = $request->input('sort', 'desc');
             $tagSlug = $request->input('tag', '');

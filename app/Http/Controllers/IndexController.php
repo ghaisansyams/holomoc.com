@@ -244,7 +244,7 @@ class IndexController extends Controller
 
     public function digitalProducts()
     {
-        if (request()->ajax()) {
+        if (request()->wantsJson()) {
             $digitalProducts = DigitalProduct::where('status', 1)
                 ->with(['digitalProductImages'])
                 ->orderBy('created_at', 'DESC')

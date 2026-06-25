@@ -17,7 +17,7 @@ class GameController extends Controller
 {
     public function games()
     {
-        if (request()->ajax()) {
+        if (request()->wantsJson()) {
             $search = request('search', '');
             $sort = request('sort', 'desc');
 

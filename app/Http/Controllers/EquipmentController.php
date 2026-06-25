@@ -9,7 +9,7 @@ class EquipmentController extends Controller
 {
     public function equipments(Request $request)
     {
-        if ($request->ajax()) {
+        if ($request->wantsJson()) {
             $search = $request->get('search', '');
             $sort = $request->get('sort', 'desc');
 
