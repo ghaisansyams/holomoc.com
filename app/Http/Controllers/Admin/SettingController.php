@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use App\Models\SocialMedia;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Yajra\DataTables\Facades\DataTables;
@@ -95,6 +96,10 @@ class SettingController extends Controller
                 'bank' => $request->bank,
                 'account_name' => $request->account_name,
                 'account_number' => $request->account_number,
+                'show_digital_products' => $request->has('show_digital_products') ? 1 : 0,
+                'show_games' => $request->has('show_games') ? 1 : 0,
+                'show_equipments' => $request->has('show_equipments') ? 1 : 0,
+                'show_articles' => $request->has('show_articles') ? 1 : 0,
             ];
 
             if ($request->hasFile('background_image')) {
@@ -125,6 +130,8 @@ class SettingController extends Controller
             }
 
             $setting->update($data);
+
+            Cache::forget('app_setting');
 
             $deletedIds = $request->input('deleted_social_media', []);
             if (!empty($deletedIds)) {

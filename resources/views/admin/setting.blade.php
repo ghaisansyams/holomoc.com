@@ -114,6 +114,27 @@
                         <label>Account Number *</label>
                         <input type="text" class="form-control" name="account_number">
                     </div>
+                    <div class="form-group">
+                        <label class="mb-2 fw-semibold">Sidebar Menu Visibility</label>
+                        <div class="border rounded p-3">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="show_digital_products" id="show_digital_products" value="1">
+                                <label class="form-check-label" for="show_digital_products">Show Digital Products</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="show_games" id="show_games" value="1">
+                                <label class="form-check-label" for="show_games">Show Games</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="show_equipments" id="show_equipments" value="1">
+                                <label class="form-check-label" for="show_equipments">Show Equipments</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="show_articles" id="show_articles" value="1">
+                                <label class="form-check-label" for="show_articles">Show Articles</label>
+                            </div>
+                        </div>
+                    </div>
                     <div class="form-group mb-0">
                         <label class="mb-3">Social Media</label>
                         <div id="socialMediaContainer"></div>
@@ -309,6 +330,11 @@
                 $('#editForm [name="bank"]').val(data.bank);
                 $('#editForm [name="account_name"]').val(data.account_name);
                 $('#editForm [name="account_number"]').val(data.account_number);
+
+                $('#show_digital_products').prop('checked', data.show_digital_products == 1);
+                $('#show_games').prop('checked', data.show_games == 1);
+                $('#show_equipments').prop('checked', data.show_equipments == 1);
+                $('#show_articles').prop('checked', data.show_articles == 1);
 
                 if (data.background_image) {
                     $('#backgroundImagePreview').html('<img src="/storage/' + data.background_image + '" style="max-width: 100%; max-height: 300px; margin-top: 10px;">');
