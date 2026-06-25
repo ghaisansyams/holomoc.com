@@ -643,29 +643,25 @@
             text-decoration: none;
             padding: 20px;
             gap: 5px;
+            transition: transform 0.2s ease;
+        }
+
+        .floating-action-btn:hover {
+            transform: translateY(50%) scale(1.1);
         }
 
         .floating-action-btn .icon-box {
             width: 50px;
             height: 50px;
-            background: #2dd4bf;
-            border-radius: 5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .floating-action-btn .icon-box i {
-            color: #ffffff;
-            font-size: 25px;
-            line-height: 1;
+            background: #25D366;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .floating-action-btn .text {
-            color: #2dd4bf;
+            color: #25D366;
             font-size: 10px;
             word-wrap: break-word;
             max-width: 50px;

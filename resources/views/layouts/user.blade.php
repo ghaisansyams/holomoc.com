@@ -127,9 +127,9 @@
 @endguest
 @endsection
 @section('button')
-<a href="{{ route('inquiry') }}" class="floating-action-btn">
+<a href="https://wa.me/{{ $setting->phone_number }}" target="_blank" class="floating-action-btn">
   <div class="icon-box">
-    <i class="bi bi-envelope text-white"></i>
+    <img src="{{ asset('img/whatsapp.png') }}" width="30" height="30" alt="WhatsApp">
   </div>
   <div class="text">GET IN TOUCH</div>
 </a>
