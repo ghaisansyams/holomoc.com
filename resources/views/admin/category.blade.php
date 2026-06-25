@@ -20,8 +20,9 @@
 <section class="section">
     <div class="card">
         <div class="card-content">
-            <div class="card-header">
+            <div class="card-header d-flex gap-2">
                 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal"><i class="fas fa-plus"></i> Create</button>
+                <button type="button" class="btn btn-secondary" id="btnReorder"><i class="fas fa-sort"></i> Reorder</button>
             </div>
             <div class="card-body">
                 <div class="table-responsive">
@@ -115,8 +116,31 @@
     </div>
   </div>
 </div>
+<div class="modal fade" id="reorderModal" data-bs-backdrop="static" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Reorder Categories</h5>
+        <button type="button" class="btn" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" style="max-height: 65vh; overflow-y: auto;">
+        <p class="text-muted small mb-3">Drag categories up or down within each section to set the display order.</p>
+        <div id="categoryReorderContainer"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" id="btnSaveOrder">
+            <i class="fas fa-save"></i> Save Order
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 @endsection
 @push('script')
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
   <script>
     $(document).ready(function () {
         $('#dataTable').DataTable({
@@ -334,5 +358,100 @@
         $('#editModal .select2').select2('destroy')
         $('#editModal .select2').select2()
     })
+
+    const sectionSortables = [];
+
+    document.getElementById('btnReorder').addEventListener('click', function () {
+        $.LoadingOverlay("show");
+        $.ajax({
+            url: "{{ route('admin.category.order-list') }}",
+            method: 'GET',
+            success: function (sections) {
+                // Destroy previous sortable instances
+                sectionSortables.forEach(s => s.destroy());
+                sectionSortables.length = 0;
+
+                const container = document.getElementById('categoryReorderContainer');
+                container.innerHTML = '';
+
+                sections.forEach(function (section) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'mb-4';
+
+                    const heading = document.createElement('h6');
+                    heading.className = 'fw-bold border-bottom pb-1 mb-2';
+                    heading.textContent = section.name;
+                    wrapper.appendChild(heading);
+
+                    const ul = document.createElement('ul');
+                    ul.className = 'list-group category-sortable';
+                    ul.dataset.sectionId = section.id;
+                    ul.style.cursor = 'grab';
+
+                    if (section.categories && section.categories.length > 0) {
+                        section.categories.forEach(function (cat) {
+                            const li = document.createElement('li');
+                            li.className = 'list-group-item d-flex align-items-center gap-2';
+                            li.dataset.id = cat.id;
+                            li.style.cssText = 'cursor: grab; user-select: none;';
+                            li.innerHTML = '<i class="fas fa-grip-vertical text-muted" style="pointer-events:none;"></i><span style="pointer-events:none;">' + cat.name + '</span>';
+                            ul.appendChild(li);
+                        });
+                    } else {
+                        const li = document.createElement('li');
+                        li.className = 'list-group-item text-muted fst-italic';
+                        li.textContent = 'No categories';
+                        ul.appendChild(li);
+                    }
+
+                    wrapper.appendChild(ul);
+                    container.appendChild(wrapper);
+
+                    if (section.categories && section.categories.length > 0) {
+                        const sortable = Sortable.create(ul, {
+                            animation: 150,
+                            forceFallback: true,
+                            fallbackTolerance: 3,
+                        });
+                        sectionSortables.push(sortable);
+                    }
+                });
+
+                $.LoadingOverlay("hide");
+                $('#reorderModal').modal('show');
+            },
+            error: function () {
+                $.LoadingOverlay("hide");
+                Swal.fire({ icon: 'error', title: 'Error!', text: 'Failed to load categories.' });
+            }
+        });
+    });
+
+    document.getElementById('btnSaveOrder').addEventListener('click', function () {
+        const sections = {};
+        document.querySelectorAll('.category-sortable').forEach(function (ul) {
+            const sectionId = ul.dataset.sectionId;
+            sections[sectionId] = Array.from(ul.querySelectorAll('li[data-id]')).map(li => li.dataset.id);
+        });
+
+        $.LoadingOverlay("show");
+        $.ajax({
+            url: "{{ route('admin.category.reorder') }}",
+            method: 'POST',
+            data: { _token: '{{ csrf_token() }}', sections: sections },
+            success: function (response) {
+                $.LoadingOverlay("hide");
+                if (response.success) {
+                    Swal.fire({ icon: 'success', title: 'Order saved!', timer: 1500, showConfirmButton: false });
+                    $('#reorderModal').modal('hide');
+                    $('#dataTable').DataTable().ajax.reload();
+                }
+            },
+            error: function () {
+                $.LoadingOverlay("hide");
+                Swal.fire({ icon: 'error', title: 'Error!', text: 'Failed to save order.' });
+            }
+        });
+    });
   </script>
 @endpush

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Section;
 use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Intervention\Image\ImageManager;
@@ -16,9 +17,28 @@ class SectionController extends Controller
 {
     private const MAX_ICON_SIZE_KB = 50;
     
+    public function orderList() {
+        $sections = Section::where('status', 1)->orderBy('order', 'ASC')->get(['id', 'name', 'order']);
+        return response()->json($sections);
+    }
+
+    public function reorder(Request $request) {
+        try {
+            $order = $request->input('order', []);
+            foreach ($order as $index => $id) {
+                Section::where('id', $id)->update(['order' => $index + 1]);
+            }
+            Cache::forget('nav_sections');
+            Cache::forget('footer_sections');
+            return response()->json(['success' => true]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
     public function index(Request $request) {
         if ($request->ajax()) {
-            $data = Section::where('status', 1)->orderBy('created_at', 'DESC');
+            $data = Section::where('status', 1)->orderBy('order', 'ASC');
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('icon', function ($row) {

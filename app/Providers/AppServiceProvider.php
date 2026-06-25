@@ -32,14 +32,15 @@ class AppServiceProvider extends ServiceProvider
         view()->composer('*', function ($view) {
             $sections = Cache::remember('nav_sections', 300, function () {
                 return Section::with(['categories' => function ($q) {
-                    $q->where('status', 1);
+                    $q->where('status', 1)->orderBy('order', 'ASC');
                 }])
                 ->where('status', 1)
+                ->orderBy('order', 'ASC')
                 ->get();
             });
 
             $footerSections = Cache::remember('footer_sections', 300, function () {
-                return Section::where('status', 1)->limit(4)->get();
+                return Section::where('status', 1)->orderBy('order', 'ASC')->limit(4)->get();
             });
 
             $setting = Cache::remember('app_setting', 300, function () {

@@ -7,13 +7,37 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Section;
 use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class CategoryController extends Controller
 {
+    public function orderList() {
+        $sections = Section::with(['categories' => function ($q) {
+            $q->where('status', 1)->orderBy('order', 'ASC')->select('id', 'name', 'order', 'section_id');
+        }])->where('status', 1)->orderBy('order', 'ASC')->get(['id', 'name']);
+        return response()->json($sections);
+    }
+
+    public function reorder(Request $request) {
+        try {
+            // $request->sections = ['sectionId' => [catId1, catId2, ...], ...]
+            $sections = $request->input('sections', []);
+            foreach ($sections as $sectionId => $categoryIds) {
+                foreach ($categoryIds as $index => $id) {
+                    Category::where('id', $id)->update(['order' => $index + 1]);
+                }
+            }
+            Cache::forget('nav_sections');
+            return response()->json(['success' => true]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
     public function index(Request $request) {
         if ($request->ajax()) {
-            $data = Category::with('section')->where('status', 1)->orderBy('created_at', 'DESC');
+            $data = Category::with('section')->where('status', 1)->orderBy('order', 'ASC');
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('section', function ($row) {

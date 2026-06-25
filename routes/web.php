@@ -40,7 +40,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('game-order/{id}/approve', ['App\Http\Controllers\Admin\GameOrderController', 'approve'])->name('game-order.approve');
         Route::resource('game-rent', 'App\Http\Controllers\Admin\GameRentController');
         Route::post('game-rent/{id}/approve', ['App\Http\Controllers\Admin\GameRentController', 'approve'])->name('game-rent.approve');
+        Route::get('section/order-list', ['App\Http\Controllers\Admin\SectionController', 'orderList'])->name('section.order-list');
+        Route::post('section/reorder', ['App\Http\Controllers\Admin\SectionController', 'reorder'])->name('section.reorder');
         Route::resource('section', 'App\Http\Controllers\Admin\SectionController');
+        Route::get('category/order-list', ['App\Http\Controllers\Admin\CategoryController', 'orderList'])->name('category.order-list');
+        Route::post('category/reorder', ['App\Http\Controllers\Admin\CategoryController', 'reorder'])->name('category.reorder');
         Route::resource('category', 'App\Http\Controllers\Admin\CategoryController');
         Route::resource('product', 'App\Http\Controllers\Admin\ProductController');
         Route::resource('equipment', 'App\Http\Controllers\Admin\EquipmentController');
