@@ -17,6 +17,11 @@ class GameController extends Controller
 {
     public function games()
     {
+        $setting = Setting::where('status', 1)->latest()->first();
+        if ($setting && !$setting->show_games) {
+            return view('unavailable');
+        }
+
         if (request()->wantsJson()) {
             $search = request('search', '');
             $sort = request('sort', 'desc');
@@ -45,6 +50,11 @@ class GameController extends Controller
 
     public function gameDetail($slug)
     {
+        $setting = Setting::where('status', 1)->latest()->first();
+        if ($setting && !$setting->show_games) {
+            return view('unavailable');
+        }
+
         $game = Game::where('slug', $slug)
             ->where('status', 1)
             ->with([

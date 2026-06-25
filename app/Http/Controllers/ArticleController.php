@@ -4,12 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\Tag;
 use App\Models\Article;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 
 class ArticleController extends Controller
 {
     public function articles(Request $request)
     {
+        $setting = Setting::where('status', 1)->latest()->first();
+        if ($setting && !$setting->show_articles) {
+            return view('unavailable');
+        }
+
         if ($request->wantsJson()) {
             $search = $request->input('search', '');
             $sort = $request->input('sort', 'desc');
@@ -52,6 +58,11 @@ class ArticleController extends Controller
 
     public function articleDetail($slug)
     {
+        $setting = Setting::where('status', 1)->latest()->first();
+        if ($setting && !$setting->show_articles) {
+            return view('unavailable');
+        }
+
         $article = Article::where('slug', $slug)
             ->where('status', 1)
             ->with(['articleImages', 'articleVideos', 'tags'])

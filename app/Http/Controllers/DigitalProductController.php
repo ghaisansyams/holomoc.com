@@ -14,6 +14,11 @@ class DigitalProductController extends Controller
 {
     public function digitalProducts()
     {
+        $setting = Setting::where('status', 1)->latest()->first();
+        if ($setting && !$setting->show_digital_products) {
+            return view('unavailable');
+        }
+
         if (request()->wantsJson()) {
             $search = request('search', '');
             $sort = request('sort', 'desc');
@@ -42,6 +47,11 @@ class DigitalProductController extends Controller
 
     public function digitalProductDetail($slug)
     {
+        $setting = Setting::where('status', 1)->latest()->first();
+        if ($setting && !$setting->show_digital_products) {
+            return view('unavailable');
+        }
+
         $digitalProduct = DigitalProduct::where('slug', $slug)
             ->where('status', 1)
             ->with(['images'])

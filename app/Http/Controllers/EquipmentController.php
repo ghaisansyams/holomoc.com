@@ -3,12 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Models\Equipment;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 
 class EquipmentController extends Controller
 {
     public function equipments(Request $request)
     {
+        $setting = Setting::where('status', 1)->latest()->first();
+        if ($setting && !$setting->show_equipments) {
+            return view('unavailable');
+        }
+
         if ($request->wantsJson()) {
             $search = $request->get('search', '');
             $sort = $request->get('sort', 'desc');
@@ -37,6 +43,11 @@ class EquipmentController extends Controller
 
     public function equipmentDetail($slug)
     {
+        $setting = Setting::where('status', 1)->latest()->first();
+        if ($setting && !$setting->show_equipments) {
+            return view('unavailable');
+        }
+
         $equipment = Equipment::with('images')
             ->where('slug', $slug)
             ->where('status', 1)
