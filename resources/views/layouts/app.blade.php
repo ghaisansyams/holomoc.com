@@ -639,7 +639,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            z-index: 999999999;
+            z-index: 9999;
             text-decoration: none;
             padding: 20px;
             gap: 5px;
