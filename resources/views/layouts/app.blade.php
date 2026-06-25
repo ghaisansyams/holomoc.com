@@ -793,7 +793,7 @@
                                 <option value="es">es ES</option>
                                 <option value="ru">ru РУ</option>
                             </select>
-                            <a href="#" class="burger-btn d-block">
+                            <a href="#" class="burger-btn d-flex align-items-center">
                                 <i class="bi bi-justify fs-3"></i>
                             </a>
                         </div>
