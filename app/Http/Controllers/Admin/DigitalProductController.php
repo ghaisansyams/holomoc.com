@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\DigitalProduct;
 use App\Models\DigitalProductImage;
 use App\Models\Format;
+use App\Rules\NotReservedSlug;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
@@ -62,7 +63,7 @@ class DigitalProductController extends Controller
     public function store(Request $request) {
         try {
             $validator = Validator::make($request->all(), [
-                'name' => 'required|string|max:255',
+                'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
                 'price' => 'required|numeric|min:0',
@@ -133,7 +134,7 @@ class DigitalProductController extends Controller
             }
 
             $validator = Validator::make($request->all(), [
-                'name' => 'required|string|max:255',
+                'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
                 'price' => 'required|numeric|min:0',

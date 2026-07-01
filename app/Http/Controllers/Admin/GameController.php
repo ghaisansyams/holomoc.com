@@ -7,6 +7,7 @@ use App\Models\GameImage;
 use App\Models\GameVideo;
 use App\Models\Equipment;
 use App\Models\GameEquipment;
+use App\Rules\NotReservedSlug;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -64,7 +65,7 @@ class GameController extends Controller
     public function store(Request $request) {
         try {
             $validator = Validator::make($request->all(), [
-                'name' => 'required|string|max:255',
+                'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
                 'price' => 'required|numeric|min:0',
@@ -156,7 +157,7 @@ class GameController extends Controller
             }
 
             $validator = Validator::make($request->all(), [
-                'name' => 'required|string|max:255',
+                'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
                 'price' => 'required|numeric|min:0',

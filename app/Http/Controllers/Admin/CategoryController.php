@@ -6,6 +6,7 @@ use App\Models\Category;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Section;
+use App\Rules\NotReservedSlug;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
@@ -68,7 +69,7 @@ class CategoryController extends Controller
         try {
             $request->validate([
                 'section_id' => 'required|exists:sections,id',
-                'name' => 'required',
+                'name' => ['required', new NotReservedSlug()],
             ]);
 
             $data = [
@@ -107,7 +108,7 @@ class CategoryController extends Controller
 
             $request->validate([
                 'section_id' => 'required|exists:sections,id',
-                'name' => 'required',
+                'name' => ['required', new NotReservedSlug()],
             ]);
 
             $data = [

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductImage;
+use App\Rules\NotReservedSlug;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Storage;
@@ -64,7 +65,7 @@ class ProductController extends Controller
         try {
             $validator = Validator::make($request->all(), [
                 'category_id' => 'required|exists:categories,id',
-                'name' => 'required|string|max:255',
+                'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
                 'images' => 'required|array|min:1',
@@ -126,7 +127,7 @@ class ProductController extends Controller
 
             $validator = Validator::make($request->all(), [
                 'category_id' => 'required|exists:categories,id',
-                'name' => 'required|string|max:255',
+                'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
                 'images' => 'nullable|array',

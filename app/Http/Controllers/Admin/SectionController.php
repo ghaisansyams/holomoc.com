@@ -6,6 +6,7 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Section;
+use App\Rules\NotReservedSlug;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
@@ -16,7 +17,7 @@ use Intervention\Image\Drivers\Gd\Driver;
 class SectionController extends Controller
 {
     private const MAX_ICON_SIZE_KB = 50;
-    
+
     public function orderList() {
         $sections = Section::where('status', 1)->orderBy('order', 'ASC')->get(['id', 'name', 'order']);
         return response()->json($sections);
@@ -70,7 +71,7 @@ class SectionController extends Controller
     public function store(Request $request) {
         try {
             $validator = Validator::make($request->all(), [
-                'name' => 'required|string|max:255',
+                'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
                 'icon' => 'required|image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
             ]);
 
@@ -81,7 +82,7 @@ class SectionController extends Controller
             if ($request->hasFile('icon')) {
                 $image = $request->file('icon');
                 list($width, $height) = getimagesize($image->getRealPath());
-                
+
                 if ($width != $height) {
                     return response()->json([
                         'errors' => ['icon' => ['Icon image must have a 1:1 aspect ratio (square image).']]
@@ -129,7 +130,7 @@ class SectionController extends Controller
             }
 
             $validator = Validator::make($request->all(), [
-                'name' => 'required|string|max:255',
+                'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
                 'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
             ]);
 

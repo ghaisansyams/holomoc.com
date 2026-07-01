@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Equipment;
 use App\Models\EquipmentImage;
+use App\Rules\NotReservedSlug;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Storage;
@@ -54,7 +55,7 @@ class EquipmentController extends Controller
     {
         try {
             $validator = Validator::make($request->all(), [
-                'name' => 'required|string|max:255',
+                'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
                 'price' => 'required|string|max:255',
@@ -118,7 +119,7 @@ class EquipmentController extends Controller
             }
 
             $validator = Validator::make($request->all(), [
-                'name' => 'required|string|max:255',
+                'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
                 'price' => 'required|string|max:255',

@@ -7,6 +7,7 @@ use App\Models\Article;
 use App\Models\ArticleTag;
 use App\Models\ArticleImage;
 use App\Models\ArticleVideo;
+use App\Rules\NotReservedSlug;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -74,7 +75,7 @@ class ArticleController extends Controller
     {
         try {
             $validator = Validator::make($request->all(), [
-                'name' => 'required|string|max:255',
+                'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
                 'images' => 'required|array|min:1',
@@ -163,7 +164,7 @@ class ArticleController extends Controller
             }
 
             $validator = Validator::make($request->all(), [
-                'name' => 'required|string|max:255',
+                'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
                 'images' => 'nullable|array',

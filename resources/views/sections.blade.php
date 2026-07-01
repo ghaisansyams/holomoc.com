@@ -11,17 +11,6 @@
             <div class="col-12 col-md-6 order-md-2 order-first"></div>
         </div>
     </div>
-    <div class="row justify-content-end g-2 mb-4">
-        <div class="col-12 col-md-3 order-last order-md-first">
-            <select class="form-select" id="sort-select">
-                <option value="desc">Latest</option>
-                <option value="asc">Oldest</option>
-            </select>
-        </div>
-        <div class="col-12 col-md-3 order-first order-md-last">
-            <input type="text" class="form-control" id="search-input" placeholder="Search">
-        </div>
-    </div>
     <section class="section">
         <div id="loading" class="text-center my-5" style="display: none;">
             <div class="spinner-border text-primary" role="status">
@@ -45,8 +34,6 @@
 <script>
 $(document).ready(function () {
     let currentPage = 1;
-    let currentSearch = '';
-    let currentSort = 'desc';
 
     function loadProducts(page = 1) {
         $('#loading').show();
@@ -58,8 +45,6 @@ $(document).ready(function () {
             headers: { 'Accept': 'application/json' },
             data: {
                 page: page,
-                search: currentSearch,
-                sort: currentSort,
             },
             dataType: 'json',
             success: function (response) {
@@ -151,18 +136,6 @@ $(document).ready(function () {
 
         $('#pagination-container').html(html);
     }
-
-    $('#search-input').on('keydown', function (e) {
-        if (e.key === 'Enter') {
-            currentSearch = $(this).val().trim();
-            loadProducts(1);
-        }
-    });
-
-    $('#sort-select').on('change', function () {
-        currentSort = $(this).val();
-        loadProducts(1);
-    });
 
     $(document).on('click', '#pagination-container .page-link', function (e) {
         e.preventDefault();
