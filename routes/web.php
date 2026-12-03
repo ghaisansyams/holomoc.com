@@ -19,13 +19,38 @@ Route::middleware(['guest', 'disableBack', 'disableRedirect'])->group(function (
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware(['guest', 'disableBack', 'disableRedirect'])->group(function () {
         Route::get('login', ['App\Http\Controllers\Admin\AuthController', 'login'])->name('login');
-        Route::post('login', ['App\Http\Controllers\Admin\AuthController', 'postLogin'])->name('post-login');
+        Route::post('login', ['App\Http\Controllers\Admin\AuthController', 'postLogin'])->middleware('throttle:10,1')->name('post-login');
     });
 
     Route::middleware(['auth', 'disableBack', 'admin'])->group(function () {
         Route::get('logout', ['App\Http\Controllers\Admin\AuthController', 'logout'])->name('logout');
 
         Route::get('dashboard', ['App\Http\Controllers\Admin\DashboardController', 'dashboard'])->name('dashboard');
+
+        // CMS: documents (home, nav, brand, contact), media library, product microsite builder
+        Route::get('cms', ['App\Http\Controllers\Admin\CmsController', 'index'])->name('cms.index');
+        Route::get('cms/{key}', ['App\Http\Controllers\Admin\CmsController', 'edit'])->name('cms.edit');
+        Route::post('cms/{key}/save', ['App\Http\Controllers\Admin\CmsController', 'save'])->name('cms.save');
+        Route::post('cms/{key}/publish', ['App\Http\Controllers\Admin\CmsController', 'publish'])->name('cms.publish');
+        Route::post('cms/{key}/discard', ['App\Http\Controllers\Admin\CmsController', 'discard'])->name('cms.discard');
+        Route::post('cms/{key}/unpublish', ['App\Http\Controllers\Admin\CmsController', 'unpublish'])->name('cms.unpublish');
+
+        Route::get('translations', ['App\Http\Controllers\Admin\TranslationController', 'index'])->name('translations.index');
+        Route::patch('translations/{type}/{id}', ['App\Http\Controllers\Admin\TranslationController', 'update'])->whereNumber('id')->name('translations.update');
+        Route::get('media', ['App\Http\Controllers\Admin\MediaController', 'index'])->name('media.index');
+        Route::get('media/list', ['App\Http\Controllers\Admin\MediaController', 'list'])->name('media.list');
+        Route::post('media', ['App\Http\Controllers\Admin\MediaController', 'store'])->name('media.store');
+        Route::post('media/embed', ['App\Http\Controllers\Admin\MediaController', 'embed'])->name('media.embed');
+        Route::get('media/{media}', ['App\Http\Controllers\Admin\MediaController', 'show'])->name('media.show');
+        Route::patch('media/{media}', ['App\Http\Controllers\Admin\MediaController', 'update'])->name('media.update');
+        Route::post('media/{media}/replace', ['App\Http\Controllers\Admin\MediaController', 'replace'])->name('media.replace');
+        Route::delete('media/{media}', ['App\Http\Controllers\Admin\MediaController', 'destroy'])->name('media.destroy');
+
+        Route::get('product/{product}/microsite', ['App\Http\Controllers\Admin\MicrositeController', 'edit'])->whereNumber('product')->name('product.microsite');
+        Route::post('product/{product}/microsite/save', ['App\Http\Controllers\Admin\MicrositeController', 'saveDraft'])->whereNumber('product')->name('product.microsite.save');
+        Route::post('product/{product}/microsite/publish', ['App\Http\Controllers\Admin\MicrositeController', 'publish'])->whereNumber('product')->name('product.microsite.publish');
+        Route::post('product/{product}/microsite/discard', ['App\Http\Controllers\Admin\MicrositeController', 'discard'])->whereNumber('product')->name('product.microsite.discard');
+        Route::post('product/{product}/settings', ['App\Http\Controllers\Admin\MicrositeController', 'settings'])->whereNumber('product')->name('product.settings');
         Route::get('/game/equipments', ['App\Http\Controllers\Admin\GameController', 'getEquipments'])->name('game.equipments');
         Route::resource('game', 'App\Http\Controllers\Admin\GameController');
         Route::resource('article', 'App\Http\Controllers\Admin\ArticleController');
@@ -89,13 +114,18 @@ Route::get('/game/{slug}', ['App\Http\Controllers\GameController', 'gameDetail']
 Route::get('/equipments', ['App\Http\Controllers\EquipmentController', 'equipments'])->name('equipments');
 Route::get('/equipment/{slug}', ['App\Http\Controllers\EquipmentController', 'equipmentDetail'])->name('equipment-detail');
 
-Route::get('/articles', ['App\Http\Controllers\ArticleController', 'articles'])->name('articles');
-Route::get('/article/{slug}', ['App\Http\Controllers\ArticleController', 'articleDetail'])->name('article-detail');
+Route::get('/articles', ['App\Http\Controllers\CatalogController', 'articles'])->name('articles');
+Route::get('/article/{slug}', ['App\Http\Controllers\CatalogController', 'article'])->name('article-detail');
+Route::get('/lang/{locale}', ['App\Http\Controllers\CatalogController', 'lang'])->whereIn('locale', ['en', 'id'])->name('lang');
+Route::get('/cms-preview/{mode}', ['App\Http\Controllers\CatalogController', 'preview'])->whereIn('mode', ['on', 'off'])->middleware('auth')->name('cms-preview');
 
-Route::get('inquiry', ['App\Http\Controllers\IndexController', 'inquiry'])->name('inquiry');
+Route::get('inquiry', ['App\Http\Controllers\CatalogController', 'inquiry'])->name('inquiry');
 Route::post('/inquiry/submit', ['App\Http\Controllers\IndexController', 'submit'])->name('inquiry-submit');
 
-Route::get('/', ['App\Http\Controllers\IndexController', 'index'])->name('index');
-Route::get('/{section}', ['App\Http\Controllers\IndexController', 'sections'])->name('sections');
-Route::get('/{section}/{category}', ['App\Http\Controllers\IndexController', 'products'])->name('products');
-Route::get('/{section}/{category}/{slug}', ['App\Http\Controllers\IndexController', 'productDetail'])->name('product-detail');
+Route::get('/clients', ['App\Http\Controllers\CatalogController', 'clients'])->name('clients');
+Route::get('/art/{kind}/{variant}/{seed}.svg', ['App\Http\Controllers\CatalogController', 'art'])->where('seed', '[A-Za-z0-9._~-]+')->name('art');
+
+Route::get('/', ['App\Http\Controllers\CatalogController', 'index'])->name('index');
+Route::get('/{section}', ['App\Http\Controllers\CatalogController', 'sections'])->name('sections');
+Route::get('/{section}/{category}', ['App\Http\Controllers\CatalogController', 'category'])->name('products');
+Route::get('/{section}/{category}/{slug}', ['App\Http\Controllers\CatalogController', 'productDetail'])->name('product-detail');
