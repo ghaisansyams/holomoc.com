@@ -1,0 +1,1164 @@
+{
+ "ai-solutions/ai-agents": [
+  {
+   "id": 30,
+   "category_id": 36,
+   "name": "AI Customer Service Agent",
+   "slug": "ai-customer-service-agent",
+   "description": "<p data-start=\"0\" data-end=\"210\">Mengapa perusahaan harus mengandalkan tim CS hanya untuk menjawab pertanyaan berulang, mencatat tiket manual, memperbarui CRM secara tidak konsisten, dan mengejar follow-up yang sering terlupakan? Sekarang, sudah ada solusi yang memastikan tak ada customer yang tertinggal.&nbsp;</p>\r\n<p data-start=\"212\" data-end=\"311\"><strong>Perkenalkan Ona, Agentic AI Customer Support &amp; CRM Assistant dari lini produk Agentic AI kami.</strong></p>\r\n<p data-start=\"313\" data-end=\"518\">Bekerja 24/7 secara otonom, Ona dirancang khusus untuk menangani seluruh siklus interaksi pelanggan dari pertama kali masuk, hingga menjadi pelanggan loyal&mdash;secara otomatis, terstruktur, dan berbasis data.</p>\r\n<p data-section-id=\"wt64uy\" data-start=\"525\" data-end=\"561\">Apa saja yang bisa Ona kerjakan?</p>\r\n<p data-start=\"563\" data-end=\"2140\">&bull; Menangkap dan mengkategorikan semua incoming chat (WhatsApp, email, DM, live chat) secara otomatis<br data-start=\"663\" data-end=\"666\">&bull; Mengidentifikasi intent customer (inquiry, complaint, purchase, renewal, escalation)<br data-start=\"983\" data-end=\"986\">&bull; Menjawab pertanyaan customer secara real-time berbasis knowledge base perusahaan (Product, Spec)<br data-start=\"1068\" data-end=\"1071\">&bull; Memberikan solusi troubleshooting langkah demi langkah tanpa intervensi manusia (Teknis, Billing, Shipping, Komplain, Pesanan, FAQ)<br data-start=\"1152\" data-end=\"1155\">&bull; Membuat Ticket Support secara otomatis dari setiap percakapan yang membutuhkan tindak lanjut<br data-start=\"1249\" data-end=\"1252\">&bull; Mengatur prioritas ticket berdasarkan urgensi, sentiment, dan nilai proyek<br data-start=\"1319\" data-end=\"1322\">&bull; Meng-update status ticket secara otomatis tanpa input manual<br data-start=\"1990\" data-end=\"1993\">&bull; Menghasilkan insight dari pola keluhan untuk peningkatan produk dan layanan<br data-start=\"2070\" data-end=\"2073\">&bull; Menyusun ringkasan percakapan dan laporan kasus secara otomatis</p>\r\n<p data-section-id=\"6rzz03\" data-start=\"2147\" data-end=\"2159\"><strong>Hasilnya?</strong></p>\r\n<p data-start=\"2161\" data-end=\"2314\">Seluruh proses customer support dan CRM yang sebelumnya manual, tersebar, dan reaktif kini berubah menjadi sistem yang otomatis, terhubung, dan proaktif. Sekarang Tim CS&nbsp;bisa fokus mengambil keputusan strategis, dan meningkatkan kualitas customer support secara keseluruhan.</p>",
+   "summary": "Ona adalah Agentic AI Customer Support & CRM Assistant yang mengelola komunikasi pelanggan, menyelesaikan masalah, mengotomatisasi ticketing, memperbarui CRM, dan mengoptimalkan customer lifecycle secara real-time dan otonom 24/7.",
+   "status": 1,
+   "created_at": "2026-06-19T15:17:26.000000Z",
+   "updated_at": "2026-11-09T09:44:43.000000Z",
+   "images": [
+    {
+     "id": 74,
+     "product_id": 30,
+     "image": "products/37Oy60mFYhAixsSF.png",
+     "status": 1,
+     "created_at": "2026-06-19T15:17:26.000000Z",
+     "updated_at": "2026-06-19T15:17:26.000000Z"
+    }
+   ],
+   "category": {
+    "id": 36,
+    "section_id": 6,
+    "name": "AI Agents",
+    "slug": "ai-agents",
+    "status": 1,
+    "order": 1,
+    "created_at": "2026-11-09T06:13:24.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 6,
+     "name": "AI Solutions",
+     "slug": "ai-solutions",
+     "icon": "sections/mjgkXfNeW2YeNEno.webp",
+     "status": 1,
+     "order": 1,
+     "created_at": "2026-02-07T13:01:13.000000Z",
+     "updated_at": "2026-11-09T09:00:00.000000Z"
+    }
+   }
+  },
+  {
+   "id": 29,
+   "category_id": 36,
+   "name": "AI Marketing Agent",
+   "slug": "ai-marketing-agent",
+   "description": "<div class=\"qMYqUG_convSearchResultHighlightRoot\">\r\n<div class=\"\" data-turn-id-container=\"request-WEB:8ed9e9fa-5c85-49c3-bd49-a99035b0508e-2\" data-is-intersecting=\"true\">\r\n<section class=\"text-token-text-primary w-full focus:outline-none has-data-writing-block:pointer-events-none [&amp;:has([data-writing-block])&gt;*]:pointer-events-auto R6Vx5W_threadScrollVars scroll-mb-[calc(var(--scroll-root-safe-area-inset-bottom,0px)+var(--thread-response-height))] scroll-mt-[calc(var(--header-height)+min(200px,max(70px,20svh)))]\" dir=\"auto\" data-turn-id=\"request-WEB:8ed9e9fa-5c85-49c3-bd49-a99035b0508e-2\" data-turn-id-container=\"request-WEB:8ed9e9fa-5c85-49c3-bd49-a99035b0508e-2\" data-testid=\"conversation-turn-2\" data-turn=\"assistant\">\r\n<div class=\"text-base my-auto mx-auto pb-10 [--thread-content-margin:var(--thread-content-margin-xs,calc(var(--spacing)*4))] @w-sm/main:[--thread-content-margin:var(--thread-content-margin-sm,calc(var(--spacing)*6))] @w-lg/main:[--thread-content-margin:var(--thread-content-margin-lg,calc(var(--spacing)*16))] px-(--thread-content-margin)\">\r\n<div class=\"[--thread-content-max-width:40rem] @w-lg/main:[--thread-content-max-width:48rem] mx-auto max-w-(--thread-content-max-width) flex-1 group/turn-messages focus-visible:outline-hidden relative flex w-full min-w-0 flex-col agent-turn\" data-conversation-screenshot-content=\"\">\r\n<div class=\"flex max-w-full flex-col gap-4 grow\">\r\n<div class=\"min-h-8 text-message relative flex w-full flex-col items-end gap-2 text-start break-words whitespace-normal outline-none keyboard-focused:focus-ring [.text-message+&amp;]:mt-1\" dir=\"auto\" tabindex=\"0\" data-message-author-role=\"assistant\" data-message-id=\"06e2de7b-52ae-42b3-9397-c1c58addc182\" data-message-model-slug=\"gpt-5-3-mini\" data-turn-start-message=\"true\">\r\n<div class=\"flex w-full flex-col gap-1 empty:hidden\">\r\n<div class=\"markdown prose dark:prose-invert wrap-break-word w-full dark markdown-new-styling\">\r\n<p data-start=\"113\" data-end=\"408\">Masih mengelola digital marketing lewat spreadsheet, dokumen terpisah, dan koordinasi manual yang melelahkan? Dari campaign, produksi konten, sampai reporting performa sering memakan waktu dan memperlambat eksekusi lintas channel. Sekarang, semua itu bisa di pangkas secara efisien dengan satu solusi.&nbsp;</p>\r\n<p data-start=\"410\" data-end=\"492\"><strong>Perkenalkan RAY, AI Agent Digital Marketing dari lini produk Agentic AI kami.</strong></p>\r\n<p data-start=\"494\" data-end=\"732\">Bekerja 24/7 secara otonom, Ray dirancang khusus untuk membantu tim&nbsp;<strong data-start=\"563\" data-end=\"584\">digital marketing</strong> merencanakan, mengeksekusi, mengelola, dan mengoptimalkan seluruh aktivitas pemasaran digital agar lebih terstruktur, konsisten, dan berbasis data.</p>\r\n<p data-start=\"734\" data-end=\"767\"><strong>Apa saja yang bisa RAY kerjakan?</strong></p>\r\n<p>&bull; Menyusun <strong>Digital Campaign Brief</strong> berdasarkan pengetahuan produk<br data-start=\"831\" data-end=\"834\">&bull; Membuat <strong>Content Brief</strong> untuk kebutuhan social media, ads, dan creative team<br data-start=\"910\" data-end=\"913\">&bull; Mengelola <strong>Content Calendar</strong> lintas platform digital (Instagram, TikTok, YouTube, dll.&nbsp;&bull; Memantau progress produksi konten melalui <strong>Content Production Tracker</strong><br data-start=\"1129\" data-end=\"1132\">&bull; Melakukan <strong>Posting &amp; Update Sosial Media</strong> secara autonomous, berdasarkan brief<br data-start=\"1349\" data-end=\"1352\">&bull; Melakukan <strong>Digital Competitor Analysis </strong>secara berkala<br data-start=\"1406\" data-end=\"1409\">&bull; Menulis <strong>artikel</strong> untuk <strong>Blog &amp; SEO Content Generator</strong></p>\r\n<p data-start=\"1534\" data-end=\"1543\"><strong>Hasilnya?</strong></p>\r\n<p data-start=\"1545\" data-end=\"1846\" data-is-last-node=\"\" data-is-only-node=\"\">Aktivitas digital marketing yang sebelumnya tersebar di banyak tools kini menjadi satu sistem yang rapi, terukur, dan otomatis. Tim bisa fokus pada strategi, kreativitas, dan growth, sementara Ray memastikan seluruh eksekusi digital marketing berjalan konsisten, cepat, dan berbasis data setiap hari.</p>\r\n</div>\r\n</div>\r\n</div>\r\n</div>\r\n<div class=\"z-0 flex min-h-[46px] justify-start\">&nbsp;</div>\r\n<div class=\"mt-3 w-full empty:hidden\">\r\n<div class=\"text-center\">&nbsp;</div>\r\n</div>\r\n</div>\r\n</div>\r\n</section>\r\n</div>\r\n</div>\r\n<div class=\"pointer-events-none -mt-px h-px translate-y-[calc(var(--scroll-root-safe-area-inset-bottom)-14*var(--spacing))]\" aria-hidden=\"true\">&nbsp;</div>",
+   "summary": "Ray adalah Agentic AI Digital Marketing Assistant yang mengotomatisasi campaign, produksi konten, reporting, & analytics, membantu tim bekerja lebih cepat, terstruktur, berbasis data, dan efisien tanpa koordinasi manual berlebihan.",
+   "status": 1,
+   "created_at": "2026-06-19T15:02:28.000000Z",
+   "updated_at": "2026-11-09T09:45:13.000000Z",
+   "images": [
+    {
+     "id": 73,
+     "product_id": 29,
+     "image": "products/IMIP8AZerATFC7tq.png",
+     "status": 1,
+     "created_at": "2026-06-19T15:02:28.000000Z",
+     "updated_at": "2026-06-19T15:02:28.000000Z"
+    }
+   ],
+   "category": {
+    "id": 36,
+    "section_id": 6,
+    "name": "AI Agents",
+    "slug": "ai-agents",
+    "status": 1,
+    "order": 1,
+    "created_at": "2026-11-09T06:13:24.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 6,
+     "name": "AI Solutions",
+     "slug": "ai-solutions",
+     "icon": "sections/mjgkXfNeW2YeNEno.webp",
+     "status": 1,
+     "order": 1,
+     "created_at": "2026-02-07T13:01:13.000000Z",
+     "updated_at": "2026-11-09T09:00:00.000000Z"
+    }
+   }
+  },
+  {
+   "id": 28,
+   "category_id": 36,
+   "name": "AI Legal Agent",
+   "slug": "ai-legal-agent",
+   "description": "<p>Kontrak yang berantakan, dokumen legal yang tercecer, revisi yang tidak terdokumentasi, hingga risiko bisnis yang luput terpantau dapat menjadi masalah serius bagi perusahaan. Semakin banyak klien, vendor, partner, dan proyek yang dikelola, semakin besar pula risiko kesalahan administratif dan hukum yang dapat merugikan bisnis. Maka sudah selayak nya kita butuh Asisten yang mengcover kesalahan krusial berikut.&nbsp;</p>\r\n<p><strong>Perkenalkan Rea, Asisten Legal Compliance dari lini produk Agentic AI kami.</strong></p>\r\n<p>Bekerja 24/7 secara otonom, Rea dirancang khusus untuk membantu mengelola dokumen hukum, memantau risiko, menjaga kepatuhan, dan memastikan seluruh hubungan bisnis perusahaan terdokumentasi dengan baik.</p>\r\n<p><strong>Apa saja yang bisa Rea kerjakan?</strong></p>\r\n<p>&bull; Menyusun dan mengelola <strong>Master Contract </strong>perusahaan<br>&bull; Membuat <strong>Freelancer Agreement</strong> sesuai kebutuhan proyek<br>&bull; Menyusun dan mengelola <strong>NDA (Non-Disclosure Agreement)</strong><br>&bull; Mengelola <strong>Change Request (Addendum)</strong> serta perubahan scope pekerjaan<br>&bull; Membuat dan memperbarui <strong>Risk Register</strong> perusahaan maupun proyek<br>&bull; Menyusun <strong>Vendor Agreement </strong>dan memantau masa berlakunya<br>&bull; Membuat <strong>Partnership Agreement</strong> untuk kerja sama bisnis<br>&bull; Mengelola <strong>Client Agreement</strong> dan dokumen pendukungnya<br>&bull; Memantau <strong>Compliance Checklist</strong> untuk memastikan kepatuhan operasional<br>&bull; Melacak seluruh kontrak melalui <strong>Contract Tracker</strong> yang terpusat</p>\r\n<p><strong>Hasilnya</strong>?</p>\r\n<p>Dokumen legal menjadi lebih terstruktur, risiko lebih mudah dipantau, dan proses administrasi hukum berjalan lebih cepat serta konsisten. Tim Anda dapat fokus pada pengembangan bisnis, sementara Rea membantu memastikan setiap kerja sama dan aktivitas perusahaan terdokumentasi dengan aman dan profesional.</p>",
+   "summary": "Rea adalah AI Legal Compliance Assistant yang membantu perusahaan mengelola dokumen hukum, kontrak, dan risiko secara otomatis, mengurangi beban administrasi legal sekaligus meningkatkan kontrol dan kepatuhan bisnis.",
+   "status": 1,
+   "created_at": "2026-06-19T13:56:17.000000Z",
+   "updated_at": "2026-11-09T09:45:56.000000Z",
+   "images": [
+    {
+     "id": 72,
+     "product_id": 28,
+     "image": "products/KfiAlWzlYQ3QOqsx.png",
+     "status": 1,
+     "created_at": "2026-06-19T13:56:17.000000Z",
+     "updated_at": "2026-06-19T13:56:17.000000Z"
+    }
+   ],
+   "category": {
+    "id": 36,
+    "section_id": 6,
+    "name": "AI Agents",
+    "slug": "ai-agents",
+    "status": 1,
+    "order": 1,
+    "created_at": "2026-11-09T06:13:24.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 6,
+     "name": "AI Solutions",
+     "slug": "ai-solutions",
+     "icon": "sections/mjgkXfNeW2YeNEno.webp",
+     "status": 1,
+     "order": 1,
+     "created_at": "2026-02-07T13:01:13.000000Z",
+     "updated_at": "2026-11-09T09:00:00.000000Z"
+    }
+   }
+  },
+  {
+   "id": 27,
+   "category_id": 36,
+   "name": "AI Finance Agent",
+   "slug": "ai-finance-agent",
+   "description": "<p><strong>Ngapain bayar staf Finance untuk menghabiskan sebagian besar waktunya mengisi spreadsheet? apalagi banyak tugas-tugas repetitif seperti bikin invoice, catat pengeluaran, lacak pembayaran, dan susun laporan. Sekarang, tugas tersebut bisa otomatis dan akurat dengan harga yang jauh lebih murah.</strong></p>\r\n<p><strong data-path-to-node=\"0\" data-index-in-node=\"42\">Perkenalkan Eva, Asisten Finance dari lini produk Agentic AI Kami.&nbsp;<br><br>Bekerja 24/7 secara otonom, Eva di rancang khusus untuk membantu mengelola, menganalisis, dan mengotomatisasi kebutuhan pekerjaan finansial perusahaan anda.&nbsp;</strong></p>\r\n<p><strong>Apa aja sih yang bisa Eva Kerjakan?</strong></p>\r\n<ul>\r\n<li>Menyusun Quotation dalam hitungan menit</li>\r\n<li>Membuat dan Menyusun Harga untuk Invoice</li>\r\n<li>Menerima dan mengelola Purchase Request (PR)</li>\r\n<li>Membuat Purchase Order (PO) secara otomatis sesuai kebutuhan</li>\r\n<li>Membaca Bon, Nota, serta mengelola Reimburse dan Cashbon Karyawan&nbsp;</li>\r\n<li>Mendeteksi Budget &amp; Expense proyek maupun operasional</li>\r\n<li>Memantau pembayaran serta tagihan yang belum di bayar</li>\r\n<li>Membuat Visualisasi Analytics Keuangan perusahaan</li>\r\n</ul>\r\n<p data-path-to-node=\"10\"><strong data-path-to-node=\"2\" data-index-in-node=\"0\">Hasil nya?</strong></p>\r\n<ul>\r\n<li data-path-to-node=\"10\"><strong data-path-to-node=\"2\" data-index-in-node=\"0\">Pekerjaan Administratif Finance yang repetitif sepenuh nya di handle Eva</strong></li>\r\n<li data-path-to-node=\"10\"><strong data-path-to-node=\"2\" data-index-in-node=\"0\">Tim Finance kini bisa fokus pada analisis keuangan, membuat keputusan yang lebih matang, serta menumbuhkan bisnis.&nbsp;<br><br><br><br></strong></li>\r\n</ul>",
+   "summary": "Eva adalah AI Finance Assistant yang mengotomatisasi invoice, pembayaran, pengeluaran, budget, dan laporan keuangan. Bekerja 24/7 untuk mengurangi pekerjaan administratif dan membantu tim Finance fokus pada pertumbuhan bisnis.",
+   "status": 1,
+   "created_at": "2026-06-17T23:06:48.000000Z",
+   "updated_at": "2026-11-09T09:46:17.000000Z",
+   "images": [
+    {
+     "id": 76,
+     "product_id": 27,
+     "image": "products/LoHgXQ0jnyIWBHKD.png",
+     "status": 1,
+     "created_at": "2026-06-22T10:51:39.000000Z",
+     "updated_at": "2026-06-22T10:51:39.000000Z"
+    }
+   ],
+   "category": {
+    "id": 36,
+    "section_id": 6,
+    "name": "AI Agents",
+    "slug": "ai-agents",
+    "status": 1,
+    "order": 1,
+    "created_at": "2026-11-09T06:13:24.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 6,
+     "name": "AI Solutions",
+     "slug": "ai-solutions",
+     "icon": "sections/mjgkXfNeW2YeNEno.webp",
+     "status": 1,
+     "order": 1,
+     "created_at": "2026-02-07T13:01:13.000000Z",
+     "updated_at": "2026-11-09T09:00:00.000000Z"
+    }
+   }
+  },
+  {
+   "id": 26,
+   "category_id": 36,
+   "name": "AI Admin Agent",
+   "slug": "ai-admin-agent",
+   "description": "<p>Pekerjaan Administratif repetitif dan berulang? daripada bayar banyak untuk tenaga admin, bagaimana jika semua nya bisa di bereskan oleh Admin virtual.&nbsp;</p>\r\n<p><strong>Perkenalkan Ola, Asisten Admin dari lini produk Agentic AI kami.</strong></p>\r\n<p>Bekerja 24/7 secara otonom, Ola dirancang khusus untuk membantu mengelola, mendokumentasikan, dan mengotomatisasi operasional harian perusahaan agar berjalan lebih rapi, cepat, dan terorganisir.</p>\r\n<p><strong>Apa saja yang bisa Ola kerjakan?</strong></p>\r\n<p>&bull; Menyusun Meeting Notes secara otomatis dari hasil rapat<br>&bull; Membuat Project Brief yang terstruktur dan siap digunakan tim<br>&bull; Menyusun Weekly Status Report berdasarkan progress proyek yang sedang dijalani<br>&bull; Mengelola Action Item Tracker serta memantau tindak lanjut tugas<br>&bull; Melakukan Review, Penyimpanan, dan Arsip Dokumen secara otomatis<br>&bull; Mengelola Asset Assignment dan pencatatan inventaris perusahaan<br>&bull; Membuat dan mendistribusikan Email &amp; Announcement<br>&bull; Membuat Jadwal Meeting dan melakukan follow-up kepada pihak terlibat</p>\r\n<p><strong>Hasilnya</strong>?</p>\r\n<p><strong>Pekerjaan administratif yang repetitif dan memakan waktu</strong> kini dapat ditangani secara otomatis oleh <strong>Ola</strong>. Tim Anda dapat fokus pada koordinasi, eksekusi, dan pengambilan keputusan, sementara operasional perusahaan tetap terdokumentasi dengan rapi dan berjalan lebih efisien setiap hari.</p>",
+   "summary": "Ola adalah AI Admin Assistant yang mengotomatisasi dokumentasi, pelaporan, onboarding, dan administrasi harian perusahaan. Bekerja 24/7 untuk meningkatkan efisiensi operasional dan mengurangi pekerjaan administratif repetitif.",
+   "status": 1,
+   "created_at": "2026-06-17T22:49:31.000000Z",
+   "updated_at": "2026-11-09T09:47:03.000000Z",
+   "images": [
+    {
+     "id": 75,
+     "product_id": 26,
+     "image": "products/pZSTqOzTfGNGc39q.png",
+     "status": 1,
+     "created_at": "2026-06-22T10:43:09.000000Z",
+     "updated_at": "2026-06-22T10:43:09.000000Z"
+    }
+   ],
+   "category": {
+    "id": 36,
+    "section_id": 6,
+    "name": "AI Agents",
+    "slug": "ai-agents",
+    "status": 1,
+    "order": 1,
+    "created_at": "2026-11-09T06:13:24.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 6,
+     "name": "AI Solutions",
+     "slug": "ai-solutions",
+     "icon": "sections/mjgkXfNeW2YeNEno.webp",
+     "status": 1,
+     "order": 1,
+     "created_at": "2026-02-07T13:01:13.000000Z",
+     "updated_at": "2026-11-09T09:00:00.000000Z"
+    }
+   }
+  }
+ ],
+ "ai-solutions/ai-integration": [
+  {
+   "id": 38,
+   "category_id": 37,
+   "name": "Smart Retail - Smart Fitting Room",
+   "slug": "smart-retail-smart-fitting-room",
+   "description": "<p>Smart Fitting Rooms help users try on and style to their interests more easily before buying. It enhances the experience of fitting and buying clothes</p>",
+   "summary": "Smart Fitting Rooms enhance the experience of fitting and shopping for clothes.",
+   "status": 1,
+   "created_at": "2026-11-11T17:01:01.000000Z",
+   "updated_at": "2026-11-11T17:01:01.000000Z",
+   "images": [
+    {
+     "id": 91,
+     "product_id": 38,
+     "image": "products/luyPyYenMMEzX6vi.png",
+     "status": 1,
+     "created_at": "2026-11-11T17:01:01.000000Z",
+     "updated_at": "2026-11-11T17:01:01.000000Z"
+    }
+   ],
+   "category": {
+    "id": 37,
+    "section_id": 6,
+    "name": "AI Integration",
+    "slug": "ai-integration",
+    "status": 1,
+    "order": 2,
+    "created_at": "2026-11-09T06:13:39.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 6,
+     "name": "AI Solutions",
+     "slug": "ai-solutions",
+     "icon": "sections/mjgkXfNeW2YeNEno.webp",
+     "status": 1,
+     "order": 1,
+     "created_at": "2026-02-07T13:01:13.000000Z",
+     "updated_at": "2026-11-09T09:00:00.000000Z"
+    }
+   }
+  },
+  {
+   "id": 37,
+   "category_id": 37,
+   "name": "Smart Home System - HoloZero",
+   "slug": "smart-home-system-holozero",
+   "description": "<p>HoloZero, an AI-integrated smart home system that helps you with anything inside the house. Lighting, Devices, Room Temperatures, and many more.&nbsp;</p>",
+   "summary": "HoloZero is an AI that integrates device functions to help you control everything in the room.",
+   "status": 1,
+   "created_at": "2026-11-11T16:53:28.000000Z",
+   "updated_at": "2026-11-11T16:53:28.000000Z",
+   "images": [
+    {
+     "id": 90,
+     "product_id": 37,
+     "image": "products/gccebKTPESQ4XRqZ.png",
+     "status": 1,
+     "created_at": "2026-11-11T16:53:28.000000Z",
+     "updated_at": "2026-11-11T16:53:28.000000Z"
+    }
+   ],
+   "category": {
+    "id": 37,
+    "section_id": 6,
+    "name": "AI Integration",
+    "slug": "ai-integration",
+    "status": 1,
+    "order": 2,
+    "created_at": "2026-11-09T06:13:39.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 6,
+     "name": "AI Solutions",
+     "slug": "ai-solutions",
+     "icon": "sections/mjgkXfNeW2YeNEno.webp",
+     "status": 1,
+     "order": 1,
+     "created_at": "2026-02-07T13:01:13.000000Z",
+     "updated_at": "2026-11-09T09:00:00.000000Z"
+    }
+   }
+  },
+  {
+   "id": 36,
+   "category_id": 37,
+   "name": "AI Medical Assistant",
+   "slug": "ai-medical-assistant",
+   "description": "<p>Holo-Medic</p>",
+   "summary": "AI Integrated into the Hospital Management System for Workflow Optimization & Facing patients in the administration.",
+   "status": 1,
+   "created_at": "2026-11-09T10:52:45.000000Z",
+   "updated_at": "2026-11-09T10:52:45.000000Z",
+   "images": [
+    {
+     "id": 89,
+     "product_id": 36,
+     "image": "products/dZ2SxMWH09e2AXcR.png",
+     "status": 1,
+     "created_at": "2026-11-09T10:52:45.000000Z",
+     "updated_at": "2026-11-09T10:52:45.000000Z"
+    }
+   ],
+   "category": {
+    "id": 37,
+    "section_id": 6,
+    "name": "AI Integration",
+    "slug": "ai-integration",
+    "status": 1,
+    "order": 2,
+    "created_at": "2026-11-09T06:13:39.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 6,
+     "name": "AI Solutions",
+     "slug": "ai-solutions",
+     "icon": "sections/mjgkXfNeW2YeNEno.webp",
+     "status": 1,
+     "order": 1,
+     "created_at": "2026-02-07T13:01:13.000000Z",
+     "updated_at": "2026-11-09T09:00:00.000000Z"
+    }
+   }
+  }
+ ],
+ "projection-mapping/projection-mapping-1": [],
+ "projection-mapping/immersive-projection-1": [
+  {
+   "id": 14,
+   "category_id": 13,
+   "name": "Immersive Room",
+   "slug": "immersive-room",
+   "description": "<div class=\"flex flex-col text-sm pb-25\">\r\n<article class=\"text-token-text-primary w-full focus:outline-none [--shadow-height:45px] has-data-writing-block:pointer-events-none has-data-writing-block:-mt-(--shadow-height) has-data-writing-block:pt-(--shadow-height) [&amp;:has([data-writing-block])&gt;*]:pointer-events-auto scroll-mt-[calc(var(--header-height)+min(200px,max(70px,20svh)))]\" dir=\"auto\" tabindex=\"-1\" data-turn-id=\"request-697b1da1-ff44-8322-b048-60169eb73aa5-2\" data-testid=\"conversation-turn-20\" data-scroll-anchor=\"true\" data-turn=\"assistant\">\r\n<div class=\"text-base my-auto mx-auto pb-10 [--thread-content-margin:--spacing(4)] @w-sm/main:[--thread-content-margin:--spacing(6)] @w-lg/main:[--thread-content-margin:--spacing(16)] px-(--thread-content-margin)\">\r\n<div class=\"[--thread-content-max-width:40rem] @w-lg/main:[--thread-content-max-width:48rem] mx-auto max-w-(--thread-content-max-width) flex-1 group/turn-messages focus-visible:outline-hidden relative flex w-full min-w-0 flex-col agent-turn\" tabindex=\"-1\">\r\n<div class=\"flex max-w-full flex-col grow\">\r\n<div class=\"min-h-8 text-message relative flex w-full flex-col items-end gap-2 text-start break-words whitespace-normal [.text-message+&amp;]:mt-1\" dir=\"auto\" data-message-author-role=\"assistant\" data-message-id=\"3bc27a92-a67d-454d-9347-92d509bd927f\" data-message-model-slug=\"gpt-5-2\">\r\n<div class=\"flex w-full flex-col gap-1 empty:hidden first:pt-[1px]\">\r\n<div class=\"markdown prose dark:prose-invert w-full wrap-break-word dark markdown-new-styling\">\r\n<p>Immersive Projection for Museums &amp; Exhibitions transforms walls, floors, and surrounding spaces into a complete visual environment. Instead of presenting information through static panels or conventional screens, visitors can walk through projected stories, explore themed environments, and experience educational or cultural content in a more engaging way.</p>\r\n<p>The solution can combine multi-surface projection, synchronized audio, animated storytelling, and optional interactive elements to create exhibitions that feel more alive, memorable, and shareable. It is suitable for museums, galleries, visitor centres, science exhibitions, cultural installations, and brand-led exhibition spaces.</p>\r\n<p data-start=\"1037\" data-end=\"1145\">&nbsp;</p>\r\n</div>\r\n</div>\r\n</div>\r\n</div>\r\n</div>\r\n</div>\r\n</article>\r\n</div>",
+   "summary": "Transform museums, galleries, and exhibitions into immersive environments where visitors do more than observe—they step into the story. Using large-scale projections, Holomoc brings exhibition contents to life in a more engaging and memorable way.",
+   "status": 1,
+   "created_at": "2026-01-30T17:25:19.000000Z",
+   "updated_at": "2026-11-11T17:01:43.000000Z",
+   "images": [
+    {
+     "id": 35,
+     "product_id": 14,
+     "image": "products/79A2asLhdzFD2uC8.jpg",
+     "status": 1,
+     "created_at": "2026-02-04T15:10:15.000000Z",
+     "updated_at": "2026-02-04T15:10:15.000000Z"
+    }
+   ],
+   "category": {
+    "id": 13,
+    "section_id": 3,
+    "name": "Immersive Projection",
+    "slug": "immersive-projection-1",
+    "status": 1,
+    "order": 2,
+    "created_at": null,
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 3,
+     "name": "Projection Mapping",
+     "slug": "projection-mapping",
+     "icon": "sections/zMmHJBGAHdToN6ey.webp",
+     "status": 1,
+     "order": 2,
+     "created_at": null,
+     "updated_at": "2026-11-24T07:44:29.000000Z"
+    }
+   }
+  },
+  {
+   "id": 13,
+   "category_id": 13,
+   "name": "Dome Projection Mapping",
+   "slug": "dome-projection-mapping",
+   "description": "<p data-start=\"509\" data-end=\"527\">Commonly used for:</p>\r\n<ul data-start=\"528\" data-end=\"653\">\r\n<li data-start=\"528\" data-end=\"568\">\r\n<p data-start=\"530\" data-end=\"568\">Exhibitions and themed installations</p>\r\n</li>\r\n<li data-start=\"569\" data-end=\"603\">\r\n<p data-start=\"571\" data-end=\"603\">Museums, Planetariums, and other educational spaces&nbsp;</p>\r\n</li>\r\n<li data-start=\"604\" data-end=\"653\">\r\n<p data-start=\"606\" data-end=\"653\">Brand experiences and immersive presentations</p>\r\n</li>\r\n</ul>\r\n<p data-start=\"655\" data-end=\"781\">Dome projection creates a surrounding visual environment that draws audiences into the content and enhances overall immersion.</p>",
+   "summary": "Projection technology designed for dome-shaped or curved surfaces.",
+   "status": 1,
+   "created_at": "2026-01-30T17:23:43.000000Z",
+   "updated_at": "2026-01-30T17:23:43.000000Z",
+   "images": [
+    {
+     "id": 46,
+     "product_id": 13,
+     "image": "products/WugCy91UqQAh3wHU.jpeg",
+     "status": 1,
+     "created_at": "2026-02-04T15:37:03.000000Z",
+     "updated_at": "2026-02-04T15:37:03.000000Z"
+    },
+    {
+     "id": 47,
+     "product_id": 13,
+     "image": "products/i9aVTx1nAbHSP8B2.jpeg",
+     "status": 1,
+     "created_at": "2026-02-04T15:37:03.000000Z",
+     "updated_at": "2026-02-04T15:37:03.000000Z"
+    }
+   ],
+   "category": {
+    "id": 13,
+    "section_id": 3,
+    "name": "Immersive Projection",
+    "slug": "immersive-projection-1",
+    "status": 1,
+    "order": 2,
+    "created_at": null,
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 3,
+     "name": "Projection Mapping",
+     "slug": "projection-mapping",
+     "icon": "sections/zMmHJBGAHdToN6ey.webp",
+     "status": 1,
+     "order": 2,
+     "created_at": null,
+     "updated_at": "2026-11-24T07:44:29.000000Z"
+    }
+   }
+  }
+ ],
+ "projection-mapping/interactive-projection": [
+  {
+   "id": 15,
+   "category_id": 12,
+   "name": "Interactive Floor Mapping",
+   "slug": "interactive-floor-mapping",
+   "description": "<p data-start=\"1284\" data-end=\"1304\">Frequently used for:</p>\r\n<ul data-start=\"1305\" data-end=\"1403\">\r\n<li data-start=\"1305\" data-end=\"1338\">\r\n<p data-start=\"1307\" data-end=\"1338\">Public events and exhibitions</p>\r\n</li>\r\n<li data-start=\"1339\" data-end=\"1360\">\r\n<p data-start=\"1341\" data-end=\"1360\">Brand activations</p>\r\n</li>\r\n<li data-start=\"1361\" data-end=\"1403\">\r\n<p data-start=\"1363\" data-end=\"1403\">Family-friendly and interactive spaces</p>\r\n</li>\r\n</ul>\r\n<p data-start=\"1405\" data-end=\"1510\">Encourages active participation and increases engagement by turning movement into part of the experience.</p>",
+   "summary": "An interactive projection displayed on the floor responds to audience movement or interaction.",
+   "status": 1,
+   "created_at": "2026-01-30T18:22:44.000000Z",
+   "updated_at": "2026-01-30T18:22:44.000000Z",
+   "images": [
+    {
+     "id": 34,
+     "product_id": 15,
+     "image": "products/qwwGsSYN1ghIQoTD.jpg",
+     "status": 1,
+     "created_at": "2026-02-04T15:09:52.000000Z",
+     "updated_at": "2026-02-04T15:09:52.000000Z"
+    }
+   ],
+   "category": {
+    "id": 12,
+    "section_id": 3,
+    "name": "Interactive Projection",
+    "slug": "interactive-projection",
+    "status": 1,
+    "order": 3,
+    "created_at": null,
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 3,
+     "name": "Projection Mapping",
+     "slug": "projection-mapping",
+     "icon": "sections/zMmHJBGAHdToN6ey.webp",
+     "status": 1,
+     "order": 2,
+     "created_at": null,
+     "updated_at": "2026-11-24T07:44:29.000000Z"
+    }
+   }
+  }
+ ],
+ "display-content/digital-signage": [
+  {
+   "id": 7,
+   "category_id": 7,
+   "name": "LED Display Installation & Custom Contents",
+   "slug": "led-display-installation-custom-contents",
+   "description": "<p>LED Display delivers high-impact visual communication through bright, scalable screens designed for indoor and outdoor environments. From retail spaces and malls to event venues, corporate areas, public spaces, and large-format installations, LED displays help brands present content with stronger visibility, colour, and impact.</p>\r\n<p>Holomoc supports LED display projects from system planning and installation to content integration, control systems, and CMS setup. Displays can be used for promotional campaigns, information delivery, live event visuals, digital menus, brand storytelling, and interactive experiences when combined with other technologies.</p>",
+   "summary": "High-impact LED display solutions for promotions, information, live visuals, and large-scale digital experiences.",
+   "status": 1,
+   "created_at": "2026-01-30T17:06:13.000000Z",
+   "updated_at": "2026-11-11T17:03:29.000000Z",
+   "images": [
+    {
+     "id": 82,
+     "product_id": 7,
+     "image": "products/pFVwwn0iy1XgUdAI.png",
+     "status": 1,
+     "created_at": "2026-06-25T15:05:06.000000Z",
+     "updated_at": "2026-06-25T15:05:06.000000Z"
+    }
+   ],
+   "category": {
+    "id": 7,
+    "section_id": 2,
+    "name": "Digital Signage",
+    "slug": "digital-signage",
+    "status": 1,
+    "order": 1,
+    "created_at": null,
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 2,
+     "name": "Display & Content",
+     "slug": "display-content",
+     "icon": "sections/bBdCsRqJyVezfUyI.webp",
+     "status": 1,
+     "order": 3,
+     "created_at": null,
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  },
+  {
+   "id": 6,
+   "category_id": 7,
+   "name": "Interactive Kiosk for POS & Directory",
+   "slug": "interactive-kiosk-for-pos-directory",
+   "description": "<p>Interactive Kiosk for POS &amp; Directory combines self-service functionality with easy access to information in one digital touchpoint. It can be used for product browsing, ordering, payments, tenant directories, wayfinding, visitor registration, queue management, and promotional content&mdash;depending on the needs of the location.</p>\r\n<p>Holomoc develops the kiosk software, interface, CMS, and system integrations behind the hardware, allowing businesses to deliver a smoother customer journey while keeping information, content, and services easier to manage.</p>",
+   "summary": "Self-service kiosks for ordering, payments, directories, wayfinding, registration, and customer information.",
+   "status": 1,
+   "created_at": "2026-01-30T17:01:47.000000Z",
+   "updated_at": "2026-11-09T09:58:54.000000Z",
+   "images": [
+    {
+     "id": 80,
+     "product_id": 6,
+     "image": "products/BT0ymCdROYLCHxqb.png",
+     "status": 1,
+     "created_at": "2026-06-25T14:30:16.000000Z",
+     "updated_at": "2026-06-25T14:30:16.000000Z"
+    }
+   ],
+   "category": {
+    "id": 7,
+    "section_id": 2,
+    "name": "Digital Signage",
+    "slug": "digital-signage",
+    "status": 1,
+    "order": 1,
+    "created_at": null,
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 2,
+     "name": "Display & Content",
+     "slug": "display-content",
+     "icon": "sections/bBdCsRqJyVezfUyI.webp",
+     "status": 1,
+     "order": 3,
+     "created_at": null,
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  },
+  {
+   "id": 5,
+   "category_id": 7,
+   "name": "Touch & Sensor Display",
+   "slug": "touch-sensor-display",
+   "description": "<p data-start=\"1613\" data-end=\"1641\">Common applications include:</p>\r\n<ul data-start=\"1642\" data-end=\"1728\">\r\n<li data-start=\"1642\" data-end=\"1663\">\r\n<p data-start=\"1644\" data-end=\"1663\">Product showcases</p>\r\n</li>\r\n<li data-start=\"1664\" data-end=\"1685\">\r\n<p data-start=\"1666\" data-end=\"1685\">Brand activations</p>\r\n</li>\r\n<li data-start=\"1686\" data-end=\"1728\">\r\n<p data-start=\"1688\" data-end=\"1728\">Educational and informational displays</p>\r\n</li>\r\n</ul>\r\n<p data-start=\"1730\" data-end=\"1809\">Enhances user engagement and makes information more interactive and accessible.</p>",
+   "summary": "Interactive screens that allow users to engage directly with digital content.",
+   "status": 1,
+   "created_at": "2026-01-30T16:54:00.000000Z",
+   "updated_at": "2026-11-09T10:01:57.000000Z",
+   "images": [
+    {
+     "id": 38,
+     "product_id": 5,
+     "image": "products/lKZKCwkXq3Omy3kl.jpeg",
+     "status": 1,
+     "created_at": "2026-02-04T15:32:41.000000Z",
+     "updated_at": "2026-02-04T15:32:41.000000Z"
+    },
+    {
+     "id": 39,
+     "product_id": 5,
+     "image": "products/yQk9dsJJmJkaNuYK.jpeg",
+     "status": 1,
+     "created_at": "2026-02-04T15:32:41.000000Z",
+     "updated_at": "2026-02-04T15:32:41.000000Z"
+    }
+   ],
+   "category": {
+    "id": 7,
+    "section_id": 2,
+    "name": "Digital Signage",
+    "slug": "digital-signage",
+    "status": 1,
+    "order": 1,
+    "created_at": null,
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 2,
+     "name": "Display & Content",
+     "slug": "display-content",
+     "icon": "sections/bBdCsRqJyVezfUyI.webp",
+     "status": 1,
+     "order": 3,
+     "created_at": null,
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  },
+  {
+   "id": 4,
+   "category_id": 7,
+   "name": "Digital Signage",
+   "slug": "digital-signage",
+   "description": "<p data-start=\"1248\" data-end=\"1293\">Suitable for commercial and public spaces to:</p>\r\n<ul data-start=\"1294\" data-end=\"1419\">\r\n<li data-start=\"1294\" data-end=\"1324\">\r\n<p data-start=\"1296\" data-end=\"1324\">Capture audience attention</p>\r\n</li>\r\n<li data-start=\"1325\" data-end=\"1364\">\r\n<p data-start=\"1327\" data-end=\"1364\">Deliver visual messages effectively</p>\r\n</li>\r\n<li data-start=\"1365\" data-end=\"1419\">\r\n<p data-start=\"1367\" data-end=\"1419\">Strengthen brand presence in physical environments</p>\r\n</li>\r\n</ul>\r\n<p data-start=\"1421\" data-end=\"1488\">Content can be updated in real time to support campaigns or events.</p>\r\n<p>&nbsp;</p>",
+   "summary": "Dynamic digital displays used to communicate brand messages, promotions, and visual content.",
+   "status": 1,
+   "created_at": "2026-01-30T16:48:47.000000Z",
+   "updated_at": "2026-06-25T13:53:37.000000Z",
+   "images": [
+    {
+     "id": 40,
+     "product_id": 4,
+     "image": "products/PXBfUSU84EeiWfqB.jpeg",
+     "status": 1,
+     "created_at": "2026-02-04T15:33:16.000000Z",
+     "updated_at": "2026-02-04T15:33:16.000000Z"
+    },
+    {
+     "id": 41,
+     "product_id": 4,
+     "image": "products/8nh3dL5MS95J6AfE.jpeg",
+     "status": 1,
+     "created_at": "2026-02-04T15:33:16.000000Z",
+     "updated_at": "2026-02-04T15:33:16.000000Z"
+    }
+   ],
+   "category": {
+    "id": 7,
+    "section_id": 2,
+    "name": "Digital Signage",
+    "slug": "digital-signage",
+    "status": 1,
+    "order": 1,
+    "created_at": null,
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 2,
+     "name": "Display & Content",
+     "slug": "display-content",
+     "icon": "sections/bBdCsRqJyVezfUyI.webp",
+     "status": 1,
+     "order": 3,
+     "created_at": null,
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "category_id": 7,
+   "name": "Information Display",
+   "slug": "information-display",
+   "description": "<p data-start=\"909\" data-end=\"1123\">Ideal for schedules, announcements, directories, service information, or general updates.</p>\r\n<p data-start=\"909\" data-end=\"1123\"><br data-start=\"998\" data-end=\"1001\">Holomoc's coveted Information Display helps organizations deliver information consistently and professionally, with the flexibility to update content as needed.</p>",
+   "summary": "Digital displays designed to present information in a clear and structured way.",
+   "status": 1,
+   "created_at": "2026-01-30T16:40:50.000000Z",
+   "updated_at": "2026-06-25T13:56:10.000000Z",
+   "images": [
+    {
+     "id": 42,
+     "product_id": 3,
+     "image": "products/84kwwivp5bqq9hpS.jpeg",
+     "status": 1,
+     "created_at": "2026-02-04T15:33:41.000000Z",
+     "updated_at": "2026-02-04T15:33:41.000000Z"
+    },
+    {
+     "id": 43,
+     "product_id": 3,
+     "image": "products/CCXlcJ9e0FNJVQNF.jpeg",
+     "status": 1,
+     "created_at": "2026-02-04T15:33:41.000000Z",
+     "updated_at": "2026-02-04T15:33:41.000000Z"
+    }
+   ],
+   "category": {
+    "id": 7,
+    "section_id": 2,
+    "name": "Digital Signage",
+    "slug": "digital-signage",
+    "status": 1,
+    "order": 1,
+    "created_at": null,
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 2,
+     "name": "Display & Content",
+     "slug": "display-content",
+     "icon": "sections/bBdCsRqJyVezfUyI.webp",
+     "status": 1,
+     "order": 3,
+     "created_at": null,
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  }
+ ],
+ "display-content/video-wall": [],
+ "display-content/3d-visualization": [
+  {
+   "id": 20,
+   "category_id": 10,
+   "name": "3D Kitchen Configurator",
+   "slug": "3d-kitchen-configurator",
+   "description": "<p data-start=\"969\" data-end=\"986\">Commonly used by:</p>\r\n<ul data-start=\"987\" data-end=\"1096\">\r\n<li data-start=\"987\" data-end=\"1018\">\r\n<p data-start=\"989\" data-end=\"1018\">Interior and kitchen brands</p>\r\n</li>\r\n<li data-start=\"1019\" data-end=\"1057\">\r\n<p data-start=\"1021\" data-end=\"1057\">Showrooms and design consultations</p>\r\n</li>\r\n<li data-start=\"1058\" data-end=\"1096\">\r\n<p data-start=\"1060\" data-end=\"1096\">Property and lifestyle exhibitions</p>\r\n</li>\r\n</ul>\r\n<p data-start=\"1098\" data-end=\"1196\">Helps users explore design options visually and make confident design decisions before production.</p>",
+   "summary": "An interactive 3D configurator designed to customize kitchen layouts, materials, finishes, and components.",
+   "status": 1,
+   "created_at": "2026-02-03T10:46:43.000000Z",
+   "updated_at": "2026-11-09T10:28:27.000000Z",
+   "images": [
+    {
+     "id": 48,
+     "product_id": 20,
+     "image": "products/P2ck3zOCRa3xhX6h.jpeg",
+     "status": 1,
+     "created_at": "2026-02-07T12:05:43.000000Z",
+     "updated_at": "2026-02-07T12:05:43.000000Z"
+    }
+   ],
+   "category": {
+    "id": 10,
+    "section_id": 2,
+    "name": "3D Visualization",
+    "slug": "3d-visualization",
+    "status": 1,
+    "order": 3,
+    "created_at": null,
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 2,
+     "name": "Display & Content",
+     "slug": "display-content",
+     "icon": "sections/bBdCsRqJyVezfUyI.webp",
+     "status": 1,
+     "order": 3,
+     "created_at": null,
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  },
+  {
+   "id": 19,
+   "category_id": 10,
+   "name": "3D Car Configurator",
+   "slug": "3d-car-configurator",
+   "description": "<p data-start=\"621\" data-end=\"638\">Commonly used by:</p>\r\n<ul data-start=\"639\" data-end=\"730\">\r\n<li data-start=\"639\" data-end=\"660\">\r\n<p data-start=\"641\" data-end=\"660\">Automotive brands</p>\r\n</li>\r\n<li data-start=\"661\" data-end=\"690\">\r\n<p data-start=\"663\" data-end=\"690\">Showrooms and exhibitions</p>\r\n</li>\r\n<li data-start=\"691\" data-end=\"730\">\r\n<p data-start=\"693\" data-end=\"730\">Promotional and digital sales tools</p>\r\n</li>\r\n</ul>\r\n<p data-start=\"732\" data-end=\"824\">Helps customers visualize vehicle options clearly without needing physical units on display</p>",
+   "summary": "An interactive 3D configurator that allows users to customize cars by selecting models, colors, materials, and features.",
+   "status": 1,
+   "created_at": "2026-02-03T10:45:53.000000Z",
+   "updated_at": "2026-11-09T10:28:35.000000Z",
+   "images": [
+    {
+     "id": 31,
+     "product_id": 19,
+     "image": "products/yscLnh7cvyyyZIsT.jpg",
+     "status": 1,
+     "created_at": "2026-02-04T15:08:42.000000Z",
+     "updated_at": "2026-02-04T15:08:42.000000Z"
+    }
+   ],
+   "category": {
+    "id": 10,
+    "section_id": 2,
+    "name": "3D Visualization",
+    "slug": "3d-visualization",
+    "status": 1,
+    "order": 3,
+    "created_at": null,
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 2,
+     "name": "Display & Content",
+     "slug": "display-content",
+     "icon": "sections/bBdCsRqJyVezfUyI.webp",
+     "status": 1,
+     "order": 3,
+     "created_at": null,
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  },
+  {
+   "id": 17,
+   "category_id": 10,
+   "name": "Holobox Showcase (Static or Interactive)",
+   "slug": "holobox-showcase-static-or-interactive",
+   "description": "<p data-start=\"515\" data-end=\"533\">Commonly used for:</p>\r\n<ul data-start=\"534\" data-end=\"626\">\r\n<li data-start=\"534\" data-end=\"555\">\r\n<p data-start=\"536\" data-end=\"555\">Product showcases</p>\r\n</li>\r\n<li data-start=\"556\" data-end=\"588\">\r\n<p data-start=\"558\" data-end=\"588\">Retail and showroom displays</p>\r\n</li>\r\n<li data-start=\"589\" data-end=\"626\">\r\n<p data-start=\"591\" data-end=\"626\">Exhibitions and brand activations</p>\r\n</li>\r\n</ul>\r\n<p data-start=\"628\" data-end=\"748\">Holobox showcases help turn products or digital content into visual focal points without requiring large physical space.</p>",
+   "summary": "A box-style holographic display used to present 3D visuals in a controlled and focused format.",
+   "status": 1,
+   "created_at": "2026-01-30T18:31:48.000000Z",
+   "updated_at": "2026-06-25T12:13:47.000000Z",
+   "images": [
+    {
+     "id": 23,
+     "product_id": 17,
+     "image": "products/9CBPtYH2y3a54XJM.jpg",
+     "status": 1,
+     "created_at": "2026-01-30T18:31:48.000000Z",
+     "updated_at": "2026-01-30T18:31:48.000000Z"
+    }
+   ],
+   "category": {
+    "id": 10,
+    "section_id": 2,
+    "name": "3D Visualization",
+    "slug": "3d-visualization",
+    "status": 1,
+    "order": 3,
+    "created_at": null,
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 2,
+     "name": "Display & Content",
+     "slug": "display-content",
+     "icon": "sections/bBdCsRqJyVezfUyI.webp",
+     "status": 1,
+     "order": 3,
+     "created_at": null,
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  }
+ ],
+ "display-content/content-production": [
+  {
+   "id": 2,
+   "category_id": 29,
+   "name": "Custom Content & CMS for Existing Display",
+   "slug": "custom-content-cms-for-existing-display",
+   "description": "<p class=\"isSelectedEnd\">Custom Content &amp; CMS for Existing Display helps businesses upgrade the value of display systems they already own. Holomoc develops tailored visual content, interactive applications, and content management systems that can work with existing kiosks, digital signage, LED displays, or touchscreen installations.</p>\r\n<p>Whether the goal is to refresh outdated content, add interactive features, improve the user interface, centralize screen management, or connect displays with internal systems, we create the software layer that makes existing hardware more useful, engaging, and easier to operate.</p>\r\n<p>&nbsp;</p>",
+   "summary": "Upgrade existing displays with custom content, interactive software, and CMS solutions that are easier to manage and more engaging to use.",
+   "status": 1,
+   "created_at": "2026-01-29T15:34:44.000000Z",
+   "updated_at": "2026-06-25T14:02:24.000000Z",
+   "images": [
+    {
+     "id": 44,
+     "product_id": 2,
+     "image": "products/nXLsEIiZv3K0Zyiy.jpeg",
+     "status": 1,
+     "created_at": "2026-02-04T15:34:08.000000Z",
+     "updated_at": "2026-02-04T15:34:08.000000Z"
+    }
+   ],
+   "category": {
+    "id": 29,
+    "section_id": 2,
+    "name": "Content Production",
+    "slug": "content-production",
+    "status": 1,
+    "order": 4,
+    "created_at": "2026-06-24T09:39:10.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 2,
+     "name": "Display & Content",
+     "slug": "display-content",
+     "icon": "sections/bBdCsRqJyVezfUyI.webp",
+     "status": 1,
+     "order": 3,
+     "created_at": null,
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  }
+ ],
+ "interactive-media/av-performance": [
+  {
+   "id": 31,
+   "category_id": 28,
+   "name": "Live Performance Visuals",
+   "slug": "live-performance-visuals",
+   "description": "<p class=\"isSelectedEnd\">Concert, DJ &amp; Live Performance Visuals combine projection, motion graphics, sound synchronization, and stage visuals to elevate the atmosphere of a live performance. Holomoc creates custom visual content that moves with the music, follows the energy of the show, and turns the stage, backdrop, or surrounding venue into part of the performance.</p>\r\n<p>From concert visuals and DJ sets to music festivals, theatre productions, and live entertainment events, the experience can be designed around the artist, event theme, music genre, stage setup, and audience scale. Visuals can be delivered through projection mapping, LED screens, immersive projection, or a combination of multiple display technologies.</p>",
+   "summary": "Custom live visuals for concerts, DJ sets, festivals, and performances—synchronized with music, stage energy, and event storytelling.",
+   "status": 1,
+   "created_at": "2026-06-25T13:30:30.000000Z",
+   "updated_at": "2026-11-09T10:02:47.000000Z",
+   "images": [
+    {
+     "id": 79,
+     "product_id": 31,
+     "image": "products/8JEaaPLT4nlkxJn0.png",
+     "status": 1,
+     "created_at": "2026-06-25T13:30:30.000000Z",
+     "updated_at": "2026-06-25T13:30:30.000000Z"
+    }
+   ],
+   "category": {
+    "id": 28,
+    "section_id": 8,
+    "name": "AV Performance",
+    "slug": "av-performance",
+    "status": 1,
+    "order": 1,
+    "created_at": "2026-06-24T09:07:01.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 8,
+     "name": "Interactive Media",
+     "slug": "interactive-media",
+     "icon": "sections/XHJAyfnxCNCgSSp3.webp",
+     "status": 1,
+     "order": 4,
+     "created_at": "2026-11-05T17:02:27.000000Z",
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  }
+ ],
+ "interactive-media/interactive-visual-arts": [],
+ "other-works/simulation-experiences": [
+  {
+   "id": 24,
+   "category_id": 32,
+   "name": "Padel Simulator VR",
+   "slug": "padel-simulator-vr",
+   "description": "<p data-start=\"59\" data-end=\"79\">Designed for use in:</p>\r\n<ul data-start=\"81\" data-end=\"256\">\r\n<li data-section-id=\"17eaa81\" data-start=\"81\" data-end=\"114\">Sports clubs and padel courts</li>\r\n<li data-section-id=\"12d1x9a\" data-start=\"115\" data-end=\"139\">Entertainment venues</li>\r\n<li data-section-id=\"13xde5z\" data-start=\"140\" data-end=\"181\">Shopping malls and public attractions</li>\r\n<li data-section-id=\"1okyxtv\" data-start=\"182\" data-end=\"224\">Corporate events and brand activations</li>\r\n<li data-section-id=\"sw2ffo\" data-start=\"225\" data-end=\"256\">Fitness and training spaces</li>\r\n</ul>\r\n<p data-start=\"258\" data-end=\"599\">Padel VR brings the energy of padel into an immersive virtual environment. Players can rally, compete, and practice their reactions without requiring a full physical court. The experience is designed to create active entertainment, encourage repeat play, and attract audiences through a fun, social, and highly interactive sports experience.</p>\r\n<p data-start=\"601\" data-end=\"612\">&nbsp;</p>",
+   "summary": "An immersive virtual padel experience for entertainment, sports engagement, training, and interactive activations.",
+   "status": 1,
+   "created_at": "2026-02-03T11:11:03.000000Z",
+   "updated_at": "2026-11-09T10:28:05.000000Z",
+   "images": [
+    {
+     "id": 77,
+     "product_id": 24,
+     "image": "products/KtVV9KC6IXJRT9z7.png",
+     "status": 1,
+     "created_at": "2026-06-24T10:13:16.000000Z",
+     "updated_at": "2026-06-24T10:13:16.000000Z"
+    }
+   ],
+   "category": {
+    "id": 32,
+    "section_id": 10,
+    "name": "Simulation Experiences",
+    "slug": "simulation-experiences",
+    "status": 1,
+    "order": 1,
+    "created_at": "2026-06-24T09:52:03.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 10,
+     "name": "Other Works",
+     "slug": "other-works",
+     "icon": "sections/bskxc1QAEm6BxUrB.webp",
+     "status": 1,
+     "order": 5,
+     "created_at": "2026-11-09T07:10:41.000000Z",
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  },
+  {
+   "id": 9,
+   "category_id": 32,
+   "name": "Golf Simulator",
+   "slug": "golf-simulator",
+   "description": "<p>Golf Simulator brings the experience of playing golf into an indoor, technology-powered environment. Using launch monitors, tracking sensors, realistic course visuals, and interactive gameplay, players can practice swings, play virtual rounds, compete with friends, or take part in skill-based challenges without needing access to a full golf course.</p>\r\n<p>Holomoc can configure golf simulator experiences for entertainment venues, sports facilities, hotels, corporate spaces, events, and brand activations. The setup can include realistic course simulation, driving range modes, closest-to-pin challenges, long-drive competitions, scoring systems, and custom branded content.</p>",
+   "summary": "An indoor golf experience with realistic swing tracking, virtual courses, skill challenges, and competitive gameplay.",
+   "status": 1,
+   "created_at": "2026-01-30T17:12:09.000000Z",
+   "updated_at": "2026-06-25T14:53:52.000000Z",
+   "images": [
+    {
+     "id": 64,
+     "product_id": 9,
+     "image": "products/L6QJFrd5Vt7JbLMN.jpeg",
+     "status": 1,
+     "created_at": "2026-02-07T12:25:41.000000Z",
+     "updated_at": "2026-02-07T12:25:41.000000Z"
+    }
+   ],
+   "category": {
+    "id": 32,
+    "section_id": 10,
+    "name": "Simulation Experiences",
+    "slug": "simulation-experiences",
+    "status": 1,
+    "order": 1,
+    "created_at": "2026-06-24T09:52:03.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 10,
+     "name": "Other Works",
+     "slug": "other-works",
+     "icon": "sections/bskxc1QAEm6BxUrB.webp",
+     "status": 1,
+     "order": 5,
+     "created_at": "2026-11-09T07:10:41.000000Z",
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  },
+  {
+   "id": 8,
+   "category_id": 32,
+   "name": "Racing Simulator",
+   "slug": "racing-simulator",
+   "description": "<p>Racing Simulator delivers a high-energy driving experience through realistic vehicle controls, immersive visuals, motion feedback, and competitive gameplay. Players can race on virtual tracks, challenge friends, improve lap times, or take part in tournament-style competitions in a setup designed to feel closer to real motorsport.</p>\r\n<p>Holomoc can configure racing simulators for entertainment venues, showrooms, corporate spaces, events, esports activations, and brand campaigns. The experience can include single-player or multiplayer racing, leaderboards, branded vehicles and tracks, event scoring, and custom visual content.</p>",
+   "summary": "An immersive racing experience with realistic controls, virtual tracks, competitive gameplay, and customizable branding.",
+   "status": 1,
+   "created_at": "2026-01-30T17:08:21.000000Z",
+   "updated_at": "2026-06-25T14:57:50.000000Z",
+   "images": [
+    {
+     "id": 81,
+     "product_id": 8,
+     "image": "products/lLDlEQQcnS3ET4LC.png",
+     "status": 1,
+     "created_at": "2026-06-25T14:57:50.000000Z",
+     "updated_at": "2026-06-25T14:57:50.000000Z"
+    }
+   ],
+   "category": {
+    "id": 32,
+    "section_id": 10,
+    "name": "Simulation Experiences",
+    "slug": "simulation-experiences",
+    "status": 1,
+    "order": 1,
+    "created_at": "2026-06-24T09:52:03.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 10,
+     "name": "Other Works",
+     "slug": "other-works",
+     "icon": "sections/bskxc1QAEm6BxUrB.webp",
+     "status": 1,
+     "order": 5,
+     "created_at": "2026-11-09T07:10:41.000000Z",
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  }
+ ],
+ "other-works/hardware-software-works": [
+  {
+   "id": 12,
+   "category_id": 39,
+   "name": "Holo-X Console",
+   "slug": "holo-x-console",
+   "description": "<p>Holo-X is a compact motion gaming console that brings active, controller-free gameplay into one ready-to-use system. Using depth cameras, LiDAR, or gesture-sensing technology, the console detects player movement and turns it into real-time game interaction&mdash;allowing users to play by moving, reaching, dodging, jumping, and gesturing in front of the screen.</p>\r\n<p>Designed for venues that want engaging entertainment without complex setup, Holo-X comes with a growing library of Holomoc-made gesture games for children, families, schools, events, and public spaces. The experience can also include scoreboards, multiplayer modes, branded game content, and custom game selections based on the venue or activation.</p>",
+   "summary": "A compact gesture gaming console with motion-sensing technology and a growing library of active, controller-free games.",
+   "status": 1,
+   "created_at": "2026-01-30T17:21:54.000000Z",
+   "updated_at": "2026-11-11T17:02:12.000000Z",
+   "images": [
+    {
+     "id": 83,
+     "product_id": 12,
+     "image": "products/mBPBBO3e6A1SdAix.png",
+     "status": 1,
+     "created_at": "2026-06-25T15:16:02.000000Z",
+     "updated_at": "2026-06-25T15:16:02.000000Z"
+    }
+   ],
+   "category": {
+    "id": 39,
+    "section_id": 10,
+    "name": "Hardware & Software Works",
+    "slug": "hardware-software-works",
+    "status": 1,
+    "order": 2,
+    "created_at": "2026-11-09T09:15:22.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 10,
+     "name": "Other Works",
+     "slug": "other-works",
+     "icon": "sections/bskxc1QAEm6BxUrB.webp",
+     "status": 1,
+     "order": 5,
+     "created_at": "2026-11-09T07:10:41.000000Z",
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  },
+  {
+   "id": 11,
+   "category_id": 39,
+   "name": "Holo-Wall",
+   "slug": "holo-wall",
+   "description": "<p>Holo-Wall is an interactive wall game system that turns physical activity into real-time digital gameplay. Players use balls, movement, and physical actions to control games projected or displayed on the wall&mdash;creating a more active alternative to conventional screen-based entertainment.</p>\r\n<p>The system can feature games such as penalty shootouts, football tic-tac-toe, target challenges, reaction games, golf challenges, and team competitions. Designed for schools, sports venues, family entertainment centres, malls, hotels, events, and brand activations, Holo-Wall can support multiplayer gameplay, scoring systems, leaderboards, branded content, and a growing library of interactive games.</p>",
+   "summary": "An active wall gaming system where players use real balls and movement to play interactive sports, challenge, and multiplayer games.",
+   "status": 1,
+   "created_at": "2026-01-30T17:18:57.000000Z",
+   "updated_at": "2026-11-11T17:02:43.000000Z",
+   "images": [
+    {
+     "id": 84,
+     "product_id": 11,
+     "image": "products/SDwzevUFT9LxXG5V.png",
+     "status": 1,
+     "created_at": "2026-06-25T15:17:36.000000Z",
+     "updated_at": "2026-06-25T15:17:36.000000Z"
+    }
+   ],
+   "category": {
+    "id": 39,
+    "section_id": 10,
+    "name": "Hardware & Software Works",
+    "slug": "hardware-software-works",
+    "status": 1,
+    "order": 2,
+    "created_at": "2026-11-09T09:15:22.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 10,
+     "name": "Other Works",
+     "slug": "other-works",
+     "icon": "sections/bskxc1QAEm6BxUrB.webp",
+     "status": 1,
+     "order": 5,
+     "created_at": "2026-11-09T07:10:41.000000Z",
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  },
+  {
+   "id": 10,
+   "category_id": 39,
+   "name": "Custom-Made Activation Games",
+   "slug": "custom-made-activation-games",
+   "description": "<p data-start=\"602\" data-end=\"618\">Designed around:</p>\r\n<ul data-start=\"619\" data-end=\"727\">\r\n<li data-start=\"619\" data-end=\"651\">\r\n<p data-start=\"621\" data-end=\"651\">Brand identity and messaging</p>\r\n</li>\r\n<li data-start=\"652\" data-end=\"694\">\r\n<p data-start=\"654\" data-end=\"694\">Event objectives or promotional themes</p>\r\n</li>\r\n<li data-start=\"695\" data-end=\"727\">\r\n<p data-start=\"697\" data-end=\"727\">Desired level of interaction</p>\r\n</li>\r\n</ul>\r\n<p data-start=\"729\" data-end=\"828\">Custom games help brands deliver unique, interactive experiences that feel relevant and purposeful.</p>",
+   "summary": "Tailor-made interactive games developed to match a brand’s campaign goals and audience profile.",
+   "status": 1,
+   "created_at": "2026-01-30T17:16:32.000000Z",
+   "updated_at": "2026-11-11T17:03:01.000000Z",
+   "images": [
+    {
+     "id": 61,
+     "product_id": 10,
+     "image": "products/pfdGJJajodple7Xd.jpeg",
+     "status": 1,
+     "created_at": "2026-02-07T12:17:49.000000Z",
+     "updated_at": "2026-02-07T12:17:49.000000Z"
+    }
+   ],
+   "category": {
+    "id": 39,
+    "section_id": 10,
+    "name": "Hardware & Software Works",
+    "slug": "hardware-software-works",
+    "status": 1,
+    "order": 2,
+    "created_at": "2026-11-09T09:15:22.000000Z",
+    "updated_at": "2026-11-09T09:39:27.000000Z",
+    "section": {
+     "id": 10,
+     "name": "Other Works",
+     "slug": "other-works",
+     "icon": "sections/bskxc1QAEm6BxUrB.webp",
+     "status": 1,
+     "order": 5,
+     "created_at": "2026-11-09T07:10:41.000000Z",
+     "updated_at": "2026-11-09T09:00:01.000000Z"
+    }
+   }
+  }
+ ]
+}
