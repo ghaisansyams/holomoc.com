@@ -42,15 +42,21 @@ class ProductController extends Controller
                 ->addColumn('summary', function ($row) {
                     return Str::limit(strip_tags($row->summary), 50, '...');
                 })
+                ->addColumn('visibility', function ($row) {
+                    $badge = $row->publish_status === 'published' ? '<span class="badge bg-success">Published</span>' : '<span class="badge bg-secondary">Draft</span>';
+                    if ($row->hasUnpublishedChanges()) $badge .= ' <span class="badge bg-warning text-dark">Unpublished changes</span>';
+                    return $badge;
+                })
                 ->addColumn('action', function ($row) {
                     $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px; !important">';
+                    $html .= '<a class="btn btn-success" href="' . route('admin.product.microsite', $row->id) . '">Microsite</a>';
                     $html .= '<button type="button" class="btn btn-primary edit" data-id="' . $row->id . '">Edit</button>';
                     $html .= '<button type="button" class="btn btn-danger delete" data-id="' . $row->id . '" data-name="' . $row->name . '">Delete</button>';
                     $html .= '</div>';
 
                     return $html;
                 })
-                ->rawColumns(['thumbnail', 'summary', 'action'])
+                ->rawColumns(['thumbnail', 'summary', 'visibility', 'action'])
                 ->make(true);
         }
 
@@ -82,6 +88,7 @@ class ProductController extends Controller
                 'slug' => $this->generateUniqueSlug(Product::class, $request->name),
                 'description' => $request['description'],
                 'summary' => $request['summary'],
+                'publish_status' => 'draft',
             ]);
 
             if ($request->hasFile('images')) {
@@ -155,7 +162,6 @@ class ProductController extends Controller
             $product->update([
                 'category_id' => $request['category_id'],
                 'name' => $request['name'],
-                'slug' => $this->generateUniqueSlug(Product::class, $request->name, $product->id),
                 'description' => $request['description'],
                 'summary' => $request['summary'],
             ]);

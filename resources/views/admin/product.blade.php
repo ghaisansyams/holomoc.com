@@ -34,6 +34,7 @@
                                 <th>Thumbnail</th>
                                 <th>Name</th>
                                 <th>Summary</th>
+                                <th>Status</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -200,6 +201,7 @@
                 { data: 'thumbnail', name: 'thumbnail', className: 'align-middle' },
                 { data: 'name', name: 'name', className: 'align-middle' },
                 { data: 'summary', name: 'summary', className: 'align-middle' },
+                { data: 'visibility', name: 'visibility', className: 'align-middle', orderable: false, searchable: false },
                 { data: 'action', name: 'action', className: 'align-middle', orderable: false, searchable: false }
             ]
         });
