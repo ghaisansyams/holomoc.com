@@ -3,12 +3,28 @@
 <head>
     <meta charset="UTF-8">
 
+    @if (Route::is('admin.*'))
+    <script>
+      (function () {
+        var t = 'dark';
+        try { t = localStorage.getItem('holomoc.theme') || 'dark'; } catch (e) {}
+        if (t !== 'light') t = 'dark';
+        var d = document.documentElement;
+        d.setAttribute('data-theme', t);
+        d.setAttribute('data-bs-theme', t);
+        try { localStorage.setItem('theme', t); } catch (e) {}
+      })();
+    </script>
+    @else
     <script>
       document.documentElement.setAttribute('data-theme', 'dark');
       localStorage.setItem('theme', 'dark');
     </script>
+    @endif
 
+    @production
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    @endproduction
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#1e1e2d">
@@ -50,6 +66,10 @@
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/extensions/sweetalert2/sweetalert2.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/compiled/css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/mazer/dist/assets/compiled/css/app-dark.css') }}">
+    @if (Route::is('admin.*'))
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    @endif
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fotorama/4.6.4/fotorama.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/2.3.6/css/dataTables.bootstrap4.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/dropzone.min.css">
@@ -755,6 +775,9 @@
 
 
     </style>
+    @if (Route::is('admin.*'))
+    <link rel="stylesheet" href="{{ asset('revamp/admin.css') }}?v={{ @filemtime(public_path('revamp/admin.css')) }}">
+    @endif
 </head>
 <body class="theme-dark">
     <div id="loading-page">
@@ -789,6 +812,11 @@
                                 <option value="es">es ES</option>
                                 <option value="ru">ru РУ</option>
                             </select>
+                            @if (Route::is('admin.*'))
+                            <button type="button" class="a-theme" id="aTheme" aria-label="Toggle light and dark mode" title="Toggle light and dark mode">
+                                <i class="bi bi-sun-fill a-sun"></i><i class="bi bi-moon-stars-fill a-moon"></i>
+                            </button>
+                            @endif
                             <a href="#" class="burger-btn d-block">
                                 <i class="bi bi-justify fs-3"></i>
                             </a>
@@ -1128,5 +1156,19 @@
             });
         })();
     </script>
+    @if (Route::is('admin.*'))
+    <script>
+      (function () {
+        var b = document.getElementById('aTheme');
+        if (!b) return;
+        b.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          document.documentElement.setAttribute('data-bs-theme', next);
+          try { localStorage.setItem('holomoc.theme', next); localStorage.setItem('theme', next); } catch (e) {}
+        });
+      })();
+    </script>
+    @endif
 </body>
 </html>
