@@ -7,6 +7,31 @@
         <span>Dashboard</span>
     </a>
 </li>
+<li class="sidebar-title">Website</li>
+<li class="sidebar-item {{ Route::is('admin.cms.*') ? 'active' : '' }}">
+    <a href="{{ route('admin.cms.index') }}" class="sidebar-link" title="Site content">
+        <i class="bi bi-layout-text-window-reverse"></i>
+        <span>Site content</span>
+    </a>
+</li>
+<li class="sidebar-item {{ Route::is('admin.translations.*') ? 'active' : '' }}">
+    <a href="{{ route('admin.translations.index') }}" class="sidebar-link" title="Translations">
+        <i class="bi bi-translate"></i>
+        <span>Translations</span>
+    </a>
+</li>
+<li class="sidebar-item {{ Route::is('admin.media.*') ? 'active' : '' }}">
+    <a href="{{ route('admin.media.index') }}" class="sidebar-link" title="Media library">
+        <i class="bi bi-images"></i>
+        <span>Media library</span>
+    </a>
+</li>
+<li class="sidebar-item">
+    <a href="{{ route('cms-preview', ['mode' => 'on', 'to' => '/']) }}" target="_blank" class="sidebar-link" title="Preview drafts">
+        <i class="bi bi-eye-fill"></i>
+        <span>Preview drafts</span>
+    </a>
+</li>
 <li class="sidebar-title">Service</li>
 <li class="sidebar-item {{ Route::is('admin.game-order.*') ? 'active' : '' }}">
     <a href="{{ route('admin.game-order.index') }}"
