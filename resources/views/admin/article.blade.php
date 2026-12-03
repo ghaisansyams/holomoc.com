@@ -80,6 +80,17 @@
                     </div>
 
                     <div class="form-group">
+                        <label>SEO title <small class="text-muted">(optional, defaults to the article name)</small></label>
+                        <input type="text" class="form-control" name="seo_title" maxlength="160">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>SEO description <small class="text-muted">(optional, defaults to the summary)</small></label>
+                        <textarea class="form-control" name="seo_description" rows="2" maxlength="320"></textarea>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group">
                         <label>Image *</label>
                         <div id="createDropzone" class="dropzone"></div>
                         <div class="invalid-feedback"></div>
@@ -148,6 +159,17 @@
                     <div class="form-group">
                         <label>Summary *</label>
                         <textarea class="form-control" name="summary" rows="5" placeholder="Short summary of this article"></textarea>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>SEO title <small class="text-muted">(optional, defaults to the article name)</small></label>
+                        <input type="text" class="form-control" name="seo_title" maxlength="160">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>SEO description <small class="text-muted">(optional, defaults to the summary)</small></label>
+                        <textarea class="form-control" name="seo_description" rows="2" maxlength="320"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
 
@@ -425,6 +447,8 @@
             success: function (data) {
                 $('#editForm [name="name"]').val(data.name);
                 $('#editForm [name="summary"]').val(data.summary);
+                $('#editForm [name="seo_title"]').val(data.seo_title || '');
+                $('#editForm [name="seo_description"]').val(data.seo_description || '');
                 TinyMCEConfig.setContent('editDescription', data.description);
 
                 editDropzone.removeAllFiles();

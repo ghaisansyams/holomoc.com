@@ -78,6 +78,8 @@ class ArticleController extends Controller
                 'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
+                'seo_title' => 'nullable|string|max:160',
+                'seo_description' => 'nullable|string|max:320',
                 'images' => 'required|array|min:1',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
                 'youtube_urls' => 'nullable|array',
@@ -95,6 +97,8 @@ class ArticleController extends Controller
                 'slug' => $this->generateUniqueSlug(Article::class, $request->name),
                 'description' => $request['description'],
                 'summary' => $request['summary'],
+                'seo_title' => $request['seo_title'] ?: null,
+                'seo_description' => $request['seo_description'] ?: null,
                 'article_status' => 0,
             ]);
 
@@ -167,6 +171,8 @@ class ArticleController extends Controller
                 'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
                 'description' => 'required|string',
                 'summary' => 'required|string|max:255',
+                'seo_title' => 'nullable|string|max:160',
+                'seo_description' => 'nullable|string|max:320',
                 'images' => 'nullable|array',
                 'images.*' => 'image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
                 'deleted_images' => 'nullable|array',
@@ -197,6 +203,8 @@ class ArticleController extends Controller
                 'slug' => $this->generateUniqueSlug(Article::class, $request->name, $article->id),
                 'description' => $request['description'],
                 'summary' => $request['summary'],
+                'seo_title' => $request['seo_title'] ?: null,
+                'seo_description' => $request['seo_description'] ?: null,
             ]);
 
             if ($request->has('deleted_images') && !empty($request->deleted_images)) {
