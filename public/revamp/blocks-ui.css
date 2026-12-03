@@ -1,0 +1,176 @@
+/* Holomoc catalog: client copy laid out as UI (rich text), workflow timeline, and the What we do index. Loaded after catalog.css. */
+
+/* ---------- rich text ---------- */
+.rich { display: grid; gap: clamp(18px, 2.4vw, 28px); }
+.rich-lede { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.6; color: var(--text); max-width: 62ch; }
+.rich-p { color: var(--muted); max-width: 66ch; }
+.rich-p strong, .rich-lede strong, .rich-out strong { color: var(--text); font-weight: 600; }
+.rich-call { font: 600 clamp(1.15rem, 1.9vw, 1.5rem)/1.3 var(--font-display); letter-spacing: -.015em; padding: clamp(18px, 2.6vw, 30px); border-radius: var(--r-l); background: color-mix(in srgb, var(--ember) 16%, var(--surface)); border: 1px solid color-mix(in srgb, var(--ember) 42%, var(--line)); max-width: 52ch; }
+.rich-hd { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+.rich-hd h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+.rich-ct { font: 500 12px var(--font-mono); color: var(--accent-text); border: 1px solid var(--line2); border-radius: 999px; padding: 4px 11px; }
+.rich-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rich-list li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); transition: border-color .3s, background-color .3s; }
+.rich-list li:hover { border-color: var(--line2); background: var(--surface2); }
+.rich-n { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font: 500 12px var(--font-mono); color: var(--accent-text); background: var(--surface2); border: 1px solid var(--line); transition: .3s; }
+.rich-list li:hover .rich-n { background: var(--ember); border-color: var(--ember); color: var(--ink); }
+.rich-t { color: var(--text); font-size: 15px; line-height: 1.5; padding-top: 5px; min-width: 0; overflow-wrap: anywhere; }
+.rich-out { display: flex; gap: 18px; align-items: flex-start; padding: clamp(20px, 3vw, 34px); border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line2); }
+.rich-ok { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--ember); color: var(--ink); }
+.rich-out h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); margin-bottom: 10px; }
+.rich-out p { color: var(--muted); max-width: 64ch; }
+.rich-out p + p { margin-top: 10px; }
+
+/* ---------- workflow steps: number tiles joined by a hairline ---------- */
+.steps { margin-top: clamp(28px, 4vw, 44px); gap: 18px; }
+.step { background: none; border: 0; padding: 0; }
+.step::before { width: 44px; height: 44px; border-radius: 14px; font-size: 16px; margin-bottom: 16px; position: relative; z-index: 1; }
+.step:not(:last-child)::after { content: ''; position: absolute; top: 22px; left: 56px; right: -6px; height: 1px; background: var(--line2); }
+.step h3 { font-size: 1.1rem; }
+
+/* ---------- What we do: index list with a detail panel ---------- */
+.svx { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(24px, 5vw, 72px); align-items: stretch; }
+.svx-row { grid-column: 1; display: flex; align-items: center; gap: 16px; width: 100%; min-height: 64px; padding: 14px 8px; text-align: left; border-bottom: 1px solid var(--line); transition: padding .3s var(--ease), background-color .3s; }
+.svx-row:first-of-type { border-top: 1px solid var(--line); }
+.svx-row .n { flex: none; width: 26px; font: 500 12px var(--font-mono); color: var(--faint); transition: color .3s; }
+.svx-row .t { font: 500 clamp(1.02rem, 1.4vw, 1.2rem)/1.25 var(--font-display); letter-spacing: -.01em; color: var(--muted); transition: color .3s; }
+.svx-row .ar { margin-left: auto; opacity: 0; transform: translateX(-8px); color: var(--accent-text); transition: .3s var(--ease); }
+.svx-row:hover .t, .svx-row[aria-expanded='true'] .t { color: var(--text); }
+.svx-row[aria-expanded='true'] { padding-left: 16px; background: linear-gradient(90deg, color-mix(in srgb, var(--ember) 14%, transparent), transparent 80%); }
+.svx-row[aria-expanded='true'] .n { color: var(--accent-text); }
+.svx-row[aria-expanded='true'] .ar { opacity: 1; transform: none; }
+.svx-panel { grid-column: 2; grid-row: 1 / span var(--n); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 18px; padding: clamp(28px, 4vw, 56px); border-radius: var(--r-l); background: radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--ember) 20%, transparent), transparent 70%), var(--surface); border: 1px solid var(--line); animation: svxIn .5s var(--ease); }
+.svx-panel[hidden] { display: none; }
+.svx-big { position: absolute; right: clamp(16px, 3vw, 36px); top: clamp(4px, 1vw, 12px); font: 600 clamp(5rem, 12vw, 9rem)/1 var(--font-display); letter-spacing: -.05em; color: color-mix(in srgb, var(--text) 6%, transparent); pointer-events: none; user-select: none; }
+.svx-ic { width: 68px; height: 68px; border-radius: 20px; display: grid; place-items: center; background: var(--ember); color: var(--ink); position: relative; box-shadow: 0 18px 40px -18px var(--ember); }
+.svx-panel h3 { font-size: clamp(1.6rem, 2.8vw, 2.4rem); position: relative; max-width: 18ch; }
+.svx-panel p { color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; max-width: 46ch; position: relative; }
+.svx-panel .btn { position: relative; margin-top: 6px; }
+@keyframes svxIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+html:not(.js) .svx { display: block; }
+html:not(.js) .svx-panel[hidden] { display: flex; }
+
+@media (max-width: 900px) {
+  .svx { display: block; }
+  .svx-panel { margin: 6px 0 14px; padding: 24px; animation: none; }
+  .svx-big { font-size: 4.5rem; }
+  .rich-list { grid-template-columns: minmax(0, 1fr); }
+  .step:not(:last-child)::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .svx-panel { animation: none; } }
+
+/* ---------- home section cards: title, count pill on one line each ---------- */
+.sc-body { padding: 18px 20px 22px; display: grid; gap: 10px; justify-items: start; }
+.sc-body .h-3 { line-height: 1.2; }
+.sc-count { padding: 3px 11px; font-size: 12px; white-space: nowrap; width: fit-content; }
+.sc-body p { font-size: 14px; }
+
+/* ---------- generated key visuals in light mode ----------
+   The placeholder art is drawn on a near black stage. In light mode we flip its lightness and keep its hues,
+   so the stage becomes paper and the neon lines become inks. Uploaded photos are never touched. */
+[data-theme='light'] img[src*='/art/']:not([src*='-light/']) { filter: invert(1) hue-rotate(180deg) saturate(1.2) contrast(.95); }
+[data-theme='light'] .hero-art.only-light, [data-theme='light'] .phead-art.only-light { opacity: .85; }
+[data-theme='light'] .keyvis, [data-theme='light'] .shots figure { background: var(--surface2); }
+[data-theme='light'] .phead-art { -webkit-mask-image: linear-gradient(270deg, #000 20%, transparent), linear-gradient(180deg, #000 55%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(270deg, #000 20%, transparent), linear-gradient(180deg, #000 55%, transparent); mask-composite: intersect; }
+
+/* ---------- section and category banner: a real product photo beside the title ---------- */
+.phead.has-photo .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(42%, 460px)); column-gap: clamp(24px, 4vw, 56px); align-items: start; }
+.phead.has-photo .wrap > * { grid-column: 1; }
+.phead-photo { grid-column: 2; grid-row: 1 / span 6; margin: 0; position: relative; border-radius: var(--r-l); overflow: hidden; aspect-ratio: 16 / 10; background: var(--surface2); border: 1px solid var(--line2); box-shadow: 0 30px 60px -32px rgba(0, 0, 0, .55); align-self: center; }
+.phead-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.phead-photo figcaption { position: absolute; left: 12px; bottom: 12px; right: 12px; }
+.phead-photo figcaption a { display: inline-block; max-width: 100%; padding: 6px 12px; border-radius: 999px; font: 500 12px/1.3 var(--font-mono); color: #fff; background: rgba(8, 8, 12, .62); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-theme='light'] .phead-photo { box-shadow: 0 30px 60px -36px rgba(40, 40, 60, .35); }
+@media (max-width: 900px) {
+  .phead.has-photo .wrap { display: block; }
+  .phead-photo { margin-top: 24px; max-width: 520px; }
+}
+.phead.has-photo .wrap > .phead-photo { grid-column: 2; grid-row: 1 / span 6; }
+@media (max-width: 900px) { .phead.has-photo .wrap > .phead-photo { grid-column: auto; grid-row: auto; } }
+.phead.has-photo { padding-bottom: 56px; }
+[data-theme='light'] .phead-photo { box-shadow: 0 22px 40px -28px rgba(40, 40, 60, .3); }
+
+/* ---------- isometric 3D banner scenes (inline SVG, colours from theme tokens) ---------- */
+.phead-scene { grid-column: 2; grid-row: 1 / span 6; align-self: center; margin: 0; }
+.phead.has-photo .wrap > .phead-scene { grid-column: 2; grid-row: 1 / span 6; }
+.s3 { width: 100%; height: auto; overflow: visible; }
+.s3 polygon, .s3 line, .s3 ellipse, .s3 circle { vector-effect: non-scaling-stroke; }
+.s3 .ft { fill: color-mix(in srgb, var(--c) 52%, var(--surface2)); }
+.s3 .fl { fill: color-mix(in srgb, var(--c) 26%, var(--surface)); }
+.s3 .fr { fill: color-mix(in srgb, var(--c) 14%, var(--surface)); }
+.s3 .ft, .s3 .fl, .s3 .fr { stroke: color-mix(in srgb, var(--c) 45%, var(--line2)); stroke-width: 1; stroke-linejoin: round; }
+.s3 .ground .ft { fill: color-mix(in srgb, var(--c) 10%, var(--surface2)); }
+.s3 .ground .fl, .s3 .ground .fr { fill: color-mix(in srgb, var(--c) 6%, var(--surface)); }
+.s3 .lit .ft { fill: color-mix(in srgb, var(--c) 80%, var(--surface2)); }
+.s3 .slab .ft { fill-opacity: .62; } .s3 .slab .fl, .s3 .slab .fr { fill-opacity: .8; }
+.s3 .cell { fill: color-mix(in srgb, var(--c) 18%, var(--surface2)); stroke: none; }
+.s3 .cell.lit { fill: var(--c); fill-opacity: .88; animation: s3tw 3.6s ease-in-out var(--d, 0s) infinite alternate; }
+.s3 .ring { fill: none; stroke: var(--accent-text); stroke-width: 1.6; transform-box: fill-box; transform-origin: center; animation: s3ring 3.4s ease-out var(--d, 0s) infinite; opacity: 0; }
+.s3 .core { fill: var(--text); } .s3 .halo { fill: var(--accent-text); opacity: .22; }
+.s3 .spark { fill: var(--accent-text); animation: s3tw 2.6s ease-in-out var(--d, 0s) infinite alternate; }
+.s3 .nd { fill: var(--c); stroke: var(--surface); stroke-width: 2; animation: s3tw 2.4s ease-in-out var(--d, 0s) infinite alternate; }
+.s3 .lk { stroke: var(--accent-text); stroke-opacity: .55; stroke-width: 1.2; stroke-dasharray: 3 4; }
+.s3 .lyr { animation: s3float 6s ease-in-out var(--d, 0s) infinite alternate; }
+.s3 .proj-beam { animation: s3tw 4s ease-in-out infinite alternate; }
+.s3 .bld, .s3 .wall { filter: drop-shadow(0 0 18px color-mix(in srgb, var(--c, var(--ember)) 35%, transparent)); }
+@keyframes s3tw { from { opacity: .45; } to { opacity: 1; } }
+@keyframes s3ring { 0% { transform: scale(.3); opacity: .85; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes s3float { from { transform: translateY(0); } to { transform: translateY(-9px); } }
+@media (prefers-reduced-motion: reduce) { .s3 * { animation: none !important; } .s3 .ring { opacity: .35; } }
+@media (max-width: 900px) {
+  .phead.has-photo .wrap > .phead-scene { grid-column: auto; grid-row: auto; margin-top: 20px; max-width: 420px; }
+}
+
+/* ---------- banner: counts and actions under the title, tighter rhythm ---------- */
+.phead.has-photo { padding-block: clamp(32px, 4.5vw, 56px) 28px; }
+.phead-scene .s3 { width: 100%; height: clamp(240px, 24vw, 310px); }
+.phead-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; margin-top: 30px; }
+.phead-stat { display: grid; gap: 2px; padding-right: 32px; border-right: 1px solid var(--line2); }
+.phead-stat:last-of-type { border-right: 0; padding-right: 0; }
+.phead-stat b { font: 600 clamp(1.9rem, 3vw, 2.6rem)/1 var(--font-display); letter-spacing: -.015em; }
+.phead-stat span { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.phead-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
+@media (max-width: 900px) { .phead-cta { margin-left: 0; width: 100%; } .phead-stat { padding-right: 24px; } }
+.phead-stat:nth-last-child(2) { border-right: 0; padding-right: 0; }
+.phead-cta { flex-basis: 100%; margin-left: 0; }
+.phead-meta { row-gap: 22px; }
+/* stage scene (AV performance) */
+.s3 .spot { mix-blend-mode: screen; transform-box: view-box; animation: s3sway 5.5s ease-in-out var(--d, 0s) infinite alternate; }
+[data-theme='light'] .s3 .spot { mix-blend-mode: multiply; opacity: .55; }
+.s3 .lamp { fill: var(--text); }
+.s3 .cone { fill: color-mix(in srgb, var(--text) 30%, var(--surface)); stroke: var(--line2); }
+.s3 .head { fill: color-mix(in srgb, var(--text) 55%, transparent); animation: s3bob 1.6s ease-in-out var(--d, 0s) infinite alternate; transform-box: fill-box; }
+.s3 .truss .ft, .s3 .truss .fl, .s3 .truss .fr { fill: color-mix(in srgb, var(--text) 40%, var(--surface)); stroke: none; }
+@keyframes s3sway { from { transform: rotate(calc(var(--t, 3deg) * -1)); } to { transform: rotate(var(--t, 3deg)); } }
+@keyframes s3bob { from { transform: translateY(0); } to { transform: translateY(-2.5px); } }
+/* AI scene: chip, traces with moving data, agent panels */
+.s3 .trace { fill: none; stroke: color-mix(in srgb, var(--accent-text) 45%, var(--line2)); stroke-width: 1.6; stroke-linejoin: round; }
+.s3 .flow { fill: none; stroke: var(--accent-text); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 6 26; animation: s3flow 1.8s linear var(--d, 0s) infinite; }
+.s3 .flow.link { stroke-width: 1.4; stroke-dasharray: 3 6; opacity: .7; animation-duration: 1.2s; }
+.s3 .pad { fill: var(--surface); stroke: var(--accent-text); stroke-width: 1.6; }
+.s3 .avatar { fill: var(--c); stroke: var(--surface); stroke-width: 2; }
+.s3 .bar { fill: color-mix(in srgb, var(--text) 55%, transparent); }
+.s3 .bar.dim { fill: color-mix(in srgb, var(--text) 25%, transparent); }
+.s3 .bub { fill: var(--c); fill-opacity: .9; animation: s3tw 2.4s ease-in-out var(--d, 0s) infinite alternate; }
+.s3 .agent .fr, .s3 .agent .fl { fill: color-mix(in srgb, var(--c) 8%, var(--surface)); }
+.s3 .chip { filter: drop-shadow(0 0 16px color-mix(in srgb, #8b5cf6 40%, transparent)); }
+@keyframes s3flow { to { stroke-dashoffset: -64; } }
+.s3-ai .core { fill: #fff; }
+/* interactive room and visual arts gallery */
+.s3 .wallp .fr, .s3 .wallp .fl { fill: color-mix(in srgb, var(--c) 9%, var(--surface)); }
+.s3 .wallp .ft { fill: color-mix(in srgb, var(--c) 30%, var(--surface2)); }
+.s3 .wave { fill: none; stroke: var(--c); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: s3tw 2.8s ease-in-out var(--d, 0s) infinite alternate; }
+.s3 .wave.thin { stroke-width: 1.5; }
+.s3 .tile { fill: var(--c); fill-opacity: calc(var(--o, .5) * .85); animation: s3tile 2.6s ease-in-out var(--d, 0s) infinite alternate; }
+.s3 .cone-fov { opacity: .8; }
+.s3 .canvas { fill: var(--surface); stroke: color-mix(in srgb, var(--text) 35%, var(--line2)); stroke-width: 2.4; }
+.s3 .orb { fill: var(--c); fill-opacity: .22; stroke: var(--c); stroke-width: 1.4; animation: s3tw 3s ease-in-out var(--d, 0s) infinite alternate; }
+.s3 .facet { fill: var(--c); fill-opacity: var(--o, .6); stroke: color-mix(in srgb, var(--c) 60%, #fff); stroke-width: 1; stroke-linejoin: round; }
+.s3 .orbit { fill: none; stroke: var(--accent-text); stroke-width: 1.4; stroke-dasharray: 4 7; animation: s3flow 3s linear infinite; }
+.s3 .halo2 { fill: #22d3ee; opacity: .12; filter: blur(14px); }
+.s3 .fig .ft, .s3 .fig .fl, .s3 .fig .fr { fill: color-mix(in srgb, var(--text) 70%, var(--surface)); stroke: none; }
+.s3 .fig .fr { fill: color-mix(in srgb, var(--text) 50%, var(--surface)); }
+.s3 .head2 { fill: color-mix(in srgb, var(--text) 80%, var(--surface)); }
+.s3 .arm { stroke: color-mix(in srgb, var(--text) 70%, var(--surface)); stroke-width: 4; stroke-linecap: round; }
+.s3 .touch { fill: #22d3ee; animation: s3tw 1.2s ease-in-out infinite alternate; }
+@keyframes s3tile { from { fill-opacity: calc(var(--o, .5) * .35); } to { fill-opacity: calc(var(--o, .5) * .95); } }
