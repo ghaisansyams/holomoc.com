@@ -11,10 +11,11 @@ class Admin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::user()->role == 0) {
+        $user = Auth::user();
+        if ($user && (int) $user->role === 0 && (int) $user->status === 1) {
             return $next($request);
-        } else {
-            return back();
         }
+
+        abort(403, 'Administrator access only.');
     }
 }

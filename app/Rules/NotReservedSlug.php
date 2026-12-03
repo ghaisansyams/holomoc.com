@@ -22,6 +22,21 @@ class NotReservedSlug implements ValidationRule
         'profile',
         'logout',
         'google',
+        'clients',
+        'art',
+        'admin',
+        'article',
+        'game',
+        'equipment',
+        'digital-product',
+        'history',
+        'cms-preview',
+        'game-checkout',
+        'game-rent',
+        'digital-product-checkout',
+        'storage',
+        'lang',
+        'vendor',
     ];
 
     public function validate(string $attribute, mixed $value, Closure $fail): void
