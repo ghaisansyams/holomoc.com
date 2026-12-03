@@ -22,3 +22,6 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+/public/art
+/public/revamp/clients/.DS_Store
