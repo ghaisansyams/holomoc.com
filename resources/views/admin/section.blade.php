@@ -69,6 +69,11 @@
                         <input type="text" class="form-control" name="name" placeholder="Enter section name">
                         <div class="invalid-feedback"></div>
                     </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Description <small class="text-muted">(shown at the top of the section page)</small></label>
+                        <textarea class="form-control" name="description" rows="3" maxlength="1000"></textarea>
+                        <div class="invalid-feedback"></div>
+                    </div>
 
                     <div class="form-group mb-3">
                         <label class="form-label">Icon (1:1 Ratio) *</label>
@@ -106,6 +111,11 @@
                     <div class="form-group mb-3">
                         <label class="form-label">Name *</label>
                         <input type="text" class="form-control" name="name" placeholder="Enter section name">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Description <small class="text-muted">(shown at the top of the section page)</small></label>
+                        <textarea class="form-control" name="description" rows="3" maxlength="1000"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
 
@@ -367,6 +377,7 @@
             method: 'GET',
             success: function (data) {
                 $('#editForm [name="name"]').val(data.name);
+                $('#editForm [name="description"]').val(data.description || '');
                 
                 if (data.icon_url) {
                     $('#editIconImage').attr('src', data.icon_url);

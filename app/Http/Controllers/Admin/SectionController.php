@@ -72,6 +72,7 @@ class SectionController extends Controller
         try {
             $validator = Validator::make($request->all(), [
                 'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
+                'description' => 'nullable|string|max:1000',
                 'icon' => 'required|image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
             ]);
 
@@ -95,6 +96,7 @@ class SectionController extends Controller
             Section::create([
                 'name' => $request->name,
                 'icon' => $iconPath,
+                'description' => $request->description ?: null,
                 'slug' => $this->generateUniqueSlug(Section::class, $request->name),
             ]);
 
@@ -131,6 +133,7 @@ class SectionController extends Controller
 
             $validator = Validator::make($request->all(), [
                 'name' => ['required', 'string', 'max:255', new NotReservedSlug()],
+                'description' => 'nullable|string|max:1000',
                 'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
             ]);
 
@@ -151,6 +154,7 @@ class SectionController extends Controller
 
             $section->update([
                 'name' => $request->name,
+                'description' => $request->description ?: null,
                 'slug' => $this->generateUniqueSlug(
                     Section::class,
                     $request->name,
