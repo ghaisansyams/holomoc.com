@@ -71,6 +71,19 @@
             <label>Name *</label>
             <input type="text" class="form-control" name="name">
           </div>
+          <div class="form-group">
+            <label>Parent category <small class="text-muted">(optional, same section)</small></label>
+            <select class="form-select" name="parent_id">
+              <option value="">None (top level)</option>
+              @foreach ($parents as $pc)
+                <option value="{{ $pc->id }}">{{ $pc->section->name }} / {{ $pc->name }}</option>
+              @endforeach
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Description <small class="text-muted">(shown at the top of the category page)</small></label>
+            <textarea class="form-control" name="description" rows="3" maxlength="1000"></textarea>
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn" data-bs-dismiss="modal">Close</button>
@@ -106,6 +119,19 @@
           <div class="form-group">
             <label>Name *</label>
             <input type="text" class="form-control" name="name">
+          </div>
+          <div class="form-group">
+            <label>Parent category <small class="text-muted">(optional, same section)</small></label>
+            <select class="form-select" name="parent_id">
+              <option value="">None (top level)</option>
+              @foreach ($parents as $pc)
+                <option value="{{ $pc->id }}">{{ $pc->section->name }} / {{ $pc->name }}</option>
+              @endforeach
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Description <small class="text-muted">(shown at the top of the category page)</small></label>
+            <textarea class="form-control" name="description" rows="3" maxlength="1000"></textarea>
           </div>
         </div>
         <div class="modal-footer">
@@ -232,6 +258,8 @@
         success: function (data) {
           $('#editForm [name="section_id"]').val(data.section_id).trigger('change');
           $('#editForm [name="name"]').val(data.name);
+          $('#editForm [name="parent_id"]').val(data.parent_id || '');
+          $('#editForm [name="description"]').val(data.description || '');
 
           $('#editForm').attr('data-bs-id', id);
           $('#editModal').modal('show');
