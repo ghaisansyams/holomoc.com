@@ -1,0 +1,196 @@
+{
+ "note": "Draft translations prepared for the client to review. Edit them in the admin under Translations.",
+ "sections": {
+  "ai-solutions": {
+   "name": "Solusi AI"
+  },
+  "display-content": {
+   "name": "Layar & Konten"
+  },
+  "interactive-media": {
+   "name": "Media Interaktif"
+  },
+  "other-works": {
+   "name": "Karya Lainnya"
+  }
+ },
+ "categories": {
+  "ai-agents": {
+   "name": "Agen AI"
+  },
+  "ai-integration": {
+   "name": "Integrasi AI"
+  },
+  "immersive-projection-1": {
+   "name": "Proyeksi Imersif"
+  },
+  "interactive-projection": {
+   "name": "Proyeksi Interaktif"
+  },
+  "3d-visualization": {
+   "name": "Visualisasi 3D"
+  },
+  "content-production": {
+   "name": "Produksi Konten"
+  },
+  "av-performance": {
+   "name": "Pertunjukan AV"
+  },
+  "interactive-visual-arts": {
+   "name": "Seni Visual Interaktif"
+  },
+  "simulation-experiences": {
+   "name": "Pengalaman Simulasi"
+  },
+  "hardware-software-works": {
+   "name": "Karya Perangkat Keras & Lunak"
+  }
+ },
+ "products": {
+  "smart-retail-smart-fitting-room": {
+   "id": {
+    "summary": "Smart Fitting Room meningkatkan pengalaman mencoba dan berbelanja pakaian."
+   }
+  },
+  "smart-home-system-holozero": {
+   "id": {
+    "summary": "HoloZero adalah AI yang mengintegrasikan fungsi perangkat agar Anda dapat mengendalikan semua yang ada di ruangan."
+   }
+  },
+  "ai-medical-assistant": {
+   "id": {
+    "summary": "AI yang terintegrasi dengan Sistem Manajemen Rumah Sakit untuk mengoptimalkan alur kerja dan melayani pasien di bagian administrasi."
+   }
+  },
+  "immersive-room": {
+   "id": {
+    "summary": "Ubah museum, galeri, dan pameran menjadi lingkungan imersif tempat pengunjung tidak sekadar mengamati, tetapi masuk ke dalam cerita. Dengan proyeksi berskala besar, Holomoc menghidupkan isi pameran dengan cara yang lebih menarik dan berkesan."
+   }
+  },
+  "dome-projection-mapping": {
+   "id": {
+    "summary": "Teknologi proyeksi yang dirancang untuk permukaan berbentuk kubah atau melengkung."
+   }
+  },
+  "interactive-floor-mapping": {
+   "id": {
+    "summary": "Proyeksi interaktif di lantai yang merespons gerakan atau interaksi penonton."
+   }
+  },
+  "led-display-installation-custom-contents": {
+   "id": {
+    "summary": "Solusi layar LED berdampak tinggi untuk promosi, informasi, visual langsung, dan pengalaman digital berskala besar."
+   }
+  },
+  "interactive-kiosk-for-pos-directory": {
+   "id": {
+    "summary": "Kiosk swalayan untuk pemesanan, pembayaran, direktori, penunjuk arah, registrasi, dan informasi pelanggan."
+   }
+  },
+  "touch-sensor-display": {
+   "id": {
+    "summary": "Layar interaktif yang memungkinkan pengguna berinteraksi langsung dengan konten digital."
+   }
+  },
+  "digital-signage": {
+   "id": {
+    "summary": "Layar digital dinamis untuk menyampaikan pesan merek, promosi, dan konten visual."
+   }
+  },
+  "information-display": {
+   "id": {
+    "summary": "Layar digital yang dirancang untuk menampilkan informasi dengan jelas dan terstruktur."
+   }
+  },
+  "3d-kitchen-configurator": {
+   "id": {
+    "summary": "Konfigurator 3D interaktif untuk menyesuaikan tata letak dapur, material, finishing, dan komponennya."
+   }
+  },
+  "3d-car-configurator": {
+   "id": {
+    "summary": "Konfigurator 3D interaktif yang memungkinkan pengguna menyesuaikan mobil dengan memilih model, warna, material, dan fitur."
+   }
+  },
+  "holobox-showcase-static-or-interactive": {
+   "id": {
+    "summary": "Layar hologram berbentuk kotak untuk menampilkan visual 3D dalam format yang terkontrol dan terfokus."
+   }
+  },
+  "custom-content-cms-for-existing-display": {
+   "id": {
+    "summary": "Tingkatkan layar yang sudah ada dengan konten khusus, perangkat lunak interaktif, dan solusi CMS yang lebih mudah dikelola dan lebih menarik dipakai."
+   }
+  },
+  "live-performance-visuals": {
+   "id": {
+    "summary": "Visual langsung khusus untuk konser, DJ set, festival, dan pertunjukan, diselaraskan dengan musik, energi panggung, dan alur cerita acara."
+   }
+  },
+  "padel-simulator-vr": {
+   "id": {
+    "summary": "Pengalaman padel virtual yang imersif untuk hiburan, keterlibatan olahraga, latihan, dan aktivasi interaktif."
+   }
+  },
+  "golf-simulator": {
+   "id": {
+    "summary": "Pengalaman golf dalam ruangan dengan pelacakan ayunan yang realistis, lapangan virtual, tantangan keterampilan, dan permainan kompetitif."
+   }
+  },
+  "racing-simulator": {
+   "id": {
+    "summary": "Pengalaman balap yang imersif dengan kontrol realistis, lintasan virtual, permainan kompetitif, dan branding yang dapat disesuaikan."
+   }
+  },
+  "holo-x-console": {
+   "id": {
+    "summary": "Konsol game gerak yang ringkas dengan teknologi pendeteksi gerakan dan pustaka game aktif tanpa controller yang terus bertambah."
+   }
+  },
+  "holo-wall": {
+   "id": {
+    "summary": "Sistem game dinding aktif tempat pemain memakai bola sungguhan dan gerakan untuk bermain olahraga interaktif, tantangan, dan game multipemain."
+   }
+  },
+  "custom-made-activation-games": {
+   "id": {
+    "summary": "Game interaktif buatan khusus yang disesuaikan dengan tujuan kampanye dan profil audiens sebuah merek."
+   }
+  },
+  "ai-customer-service-agent": {
+   "en_summary": "Ona is an agentic AI customer support and CRM assistant that manages customer communication, resolves issues, automates ticketing, updates the CRM and optimizes the customer lifecycle in real time, autonomously, 24/7.",
+   "id": {
+    "summary": "Ona adalah Agentic AI Customer Support & CRM Assistant yang mengelola komunikasi pelanggan, menyelesaikan masalah, mengotomatisasi ticketing, memperbarui CRM, dan mengoptimalkan customer lifecycle secara real-time dan otonom 24/7."
+   },
+   "original_summary": "Ona adalah Agentic AI Customer Support & CRM Assistant yang mengelola komunikasi pelanggan, menyelesaikan masalah, mengotomatisasi ticketing, memperbarui CRM, dan mengoptimalkan customer lifecycle secara real-time dan otonom 24/7."
+  },
+  "ai-marketing-agent": {
+   "en_summary": "Ray is an agentic AI digital marketing assistant that automates campaigns, content production, reporting and analytics, helping teams work faster, in a structured, data driven and efficient way without excessive manual coordination.",
+   "id": {
+    "summary": "Ray adalah Agentic AI Digital Marketing Assistant yang mengotomatisasi campaign, produksi konten, reporting, & analytics, membantu tim bekerja lebih cepat, terstruktur, berbasis data, dan efisien tanpa koordinasi manual berlebihan."
+   },
+   "original_summary": "Ray adalah Agentic AI Digital Marketing Assistant yang mengotomatisasi campaign, produksi konten, reporting, & analytics, membantu tim bekerja lebih cepat, terstruktur, berbasis data, dan efisien tanpa koordinasi manual berlebihan."
+  },
+  "ai-legal-agent": {
+   "en_summary": "Rea is an AI legal compliance assistant that helps companies manage legal documents, contracts and risks automatically, reducing legal administration while improving control and business compliance.",
+   "id": {
+    "summary": "Rea adalah AI Legal Compliance Assistant yang membantu perusahaan mengelola dokumen hukum, kontrak, dan risiko secara otomatis, mengurangi beban administrasi legal sekaligus meningkatkan kontrol dan kepatuhan bisnis."
+   },
+   "original_summary": "Rea adalah AI Legal Compliance Assistant yang membantu perusahaan mengelola dokumen hukum, kontrak, dan risiko secara otomatis, mengurangi beban administrasi legal sekaligus meningkatkan kontrol dan kepatuhan bisnis."
+  },
+  "ai-finance-agent": {
+   "en_summary": "Eva is an AI finance assistant that automates invoices, payments, expenses, budgets and financial reports. It works 24/7 to reduce administrative work and help the finance team focus on business growth.",
+   "id": {
+    "summary": "Eva adalah AI Finance Assistant yang mengotomatisasi invoice, pembayaran, pengeluaran, budget, dan laporan keuangan. Bekerja 24/7 untuk mengurangi pekerjaan administratif dan membantu tim Finance fokus pada pertumbuhan bisnis."
+   },
+   "original_summary": "Eva adalah AI Finance Assistant yang mengotomatisasi invoice, pembayaran, pengeluaran, budget, dan laporan keuangan. Bekerja 24/7 untuk mengurangi pekerjaan administratif dan membantu tim Finance fokus pada pertumbuhan bisnis."
+  },
+  "ai-admin-agent": {
+   "en_summary": "Ola is an AI admin assistant that automates documentation, reporting, onboarding and daily company administration. It works 24/7 to improve operational efficiency and reduce repetitive administrative work.",
+   "id": {
+    "summary": "Ola adalah AI Admin Assistant yang mengotomatisasi dokumentasi, pelaporan, onboarding, dan administrasi harian perusahaan. Bekerja 24/7 untuk meningkatkan efisiensi operasional dan mengurangi pekerjaan administratif repetitif."
+   },
+   "original_summary": "Ola adalah AI Admin Assistant yang mengotomatisasi dokumentasi, pelaporan, onboarding, dan administrasi harian perusahaan. Bekerja 24/7 untuk meningkatkan efisiensi operasional dan mengurangi pekerjaan administratif repetitif."
+  }
+ }
+}
