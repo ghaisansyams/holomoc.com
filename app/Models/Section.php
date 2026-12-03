@@ -8,7 +8,11 @@ class Section extends Model
 {
     protected $table = 'sections';
     protected $primaryKey = 'id';
+    use \App\Models\Concerns\Translatable;
+
+    protected $translatable = ['name', 'description'];
     protected $guarded = [];
+    protected $casts = ['translations' => 'array'];
 
     public function categories()
     {
