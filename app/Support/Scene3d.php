@@ -24,6 +24,27 @@ class Scene3d
         'interactive-visual-arts' => 'art',
     ];
 
+    /**
+     * Scene for a section, read from the words in its slug so renamed or new sections still get a fitting
+     * visual (production uses slugs like "projection", "holographic-display", "games-activation", "vr-ar-xr-mr").
+     */
+    public static function sectionKind(?string $slug): string
+    {
+        $words = preg_split('/[^a-z0-9]+/', strtolower((string) $slug), -1, PREG_SPLIT_NO_EMPTY);
+        $has = fn (string ...$w) => (bool) array_intersect($w, $words);
+
+        return match (true) {
+            $has('ai', 'agent', 'agents') => 'ai',
+            $has('holo', 'holographic', 'hologram', 'holobox') => 'holo',
+            $has('vr', 'ar', 'xr', 'mr', 'virtual', 'reality', 'metaverse') => 'vr',
+            $has('game', 'games', 'gaming', 'activation', 'arcade', 'simulation', 'simulator') => 'games',
+            $has('projection', 'mapping', 'projector') => 'projection',
+            $has('display', 'displays', 'signage', 'content', 'video', 'screen', 'led') => 'display',
+            $has('interactive', 'media', 'installation') => 'interactive',
+            default => 'other',
+        };
+    }
+
     public static function kindFor(string $sectionKind, ?string $categorySlug = null): string
     {
         return self::CATEGORY_SCENES[$categorySlug] ?? $sectionKind;
@@ -39,12 +60,18 @@ class Scene3d
             'interactive' => $scene->interactive(),
             'stage' => $scene->stage(),
             'art' => $scene->art(),
+            'holo' => $scene->holo(),
+            'vr' => $scene->vr(),
+            'games' => $scene->games(),
             default => $scene->blocks(),
         };
 
         $box = match ($kind) {
             'stage' => '77 13 379 346',
             'art' => '77 10 370 324',
+            'holo' => '77 82 370 252',
+            'vr' => '77 24 370 310',
+            'games' => '77 7 370 327',
             'ai' => '70 23 380 320',
             'projection' => '16 24 408 312',
             'display' => '174 2 297 299',
@@ -229,6 +256,170 @@ class Scene3d
 
         // a visitor looking at the work
         $out .= $this->person(6.9, 2.6, false);
+
+        return $out;
+    }
+
+    /** Holographic display: a holobox with a figure floating inside and a hologram fan beside it. */
+    private function holo(): string
+    {
+        $this->s = 24;
+        $this->ox = 262;
+        $this->oy = 118;
+        $out = $this->box(0, 0, -.2, 8.4, 8.4, .2, self::BLUE, 'ground');
+
+        // hologram fan on a stand, behind and to the left
+        $out .= $this->box(1.15, 5.95, 0, .2, .2, 2.7, self::VIOLET, 'truss');
+        [$fx, $fy] = $this->p(1.25, 6.05, 3.55);
+        $disc = [];
+        for ($t = 0; $t <= 6.3; $t += .2) {
+            $disc[] = $this->p(1.25 + cos($t) * 1.05, 6.05, 3.55 + sin($t) * 1.05);
+        }
+        $out .= '<polygon class="fan" points="' . $this->pts($disc) . '"/>';
+        foreach ([0, 1] as $set) {
+            $blades = '';
+            for ($k = 0; $k < 3; $k++) {
+                $t = $k * 2.094 + $set * 1.047;
+                [$bx, $by] = $this->p(1.25 + cos($t) * .98, 6.05, 3.55 + sin($t) * .98);
+                $blades .= '<line x1="' . round($fx, 1) . '" y1="' . round($fy, 1) . '" x2="' . round($bx, 1) . '" y2="' . round($by, 1) . '"/>';
+            }
+            $out .= '<g class="blade" style="--d:' . ($set * .35) . 's">' . $blades . '</g>';
+        }
+        $out .= '<circle class="halo" cx="' . round($fx, 1) . '" cy="' . round($fy, 1) . '" r="16"/><circle class="core" cx="' . round($fx, 1) . '" cy="' . round($fy, 1) . '" r="4"/>';
+
+        // holobox: plinth, the figure, then the glass case around it
+        [$rx, $ry] = $this->p(4.2, 4.2, .02);
+        $out .= '<ellipse class="ring" cx="' . round($rx, 1) . '" cy="' . round($ry, 1) . '" rx="' . round(1.2247 * 1.9 * $this->s, 1) . '" ry="' . round(.7071 * 1.9 * $this->s, 1) . '" style="--d:0s"/>';
+        $out .= $this->box(3.0, 3.0, 0, 2.4, 2.4, .55, self::VIOLET, 'plinth');
+        $out .= '<g class="holo-in">' . $this->box(4.0, 4.0, .75, .42, .42, 1.55, self::CYAN, 'holofig');
+        [$hx, $hy] = $this->p(4.21, 4.21, 2.62);
+        $out .= '<circle class="holohead" cx="' . round($hx, 1) . '" cy="' . round($hy, 1) . '" r="7"/>';
+        [$sx, $sy] = $this->p(4.0, 4.2, 2.05);
+        [$tx, $ty] = $this->p(4.9, 3.6, 2.45);
+        $out .= '<line class="holoarm" x1="' . round($sx, 1) . '" y1="' . round($sy, 1) . '" x2="' . round($tx, 1) . '" y2="' . round($ty, 1) . '"/></g>';
+        $out .= $this->box(3.1, 3.1, .55, 2.2, 2.2, 3.5, self::CYAN, 'glass');
+        for ($c = .85; $c < 3.9; $c += .38) {
+            [$x1, $y1] = $this->p(5.31, 3.25, $c);
+            [$x2, $y2] = $this->p(5.31, 5.15, $c);
+            $out .= '<line class="scan" x1="' . round($x1, 1) . '" y1="' . round($y1, 1) . '" x2="' . round($x2, 1) . '" y2="' . round($y2, 1) . '" style="--d:' . round($c * .4, 2) . 's"/>';
+        }
+        for ($i = 0; $i < 16; $i++) {
+            [$x, $y] = $this->p(3.3 + (($i * 37) % 19) / 10, 3.3 + (($i * 53) % 19) / 10, .9 + (($i * 29) % 30) / 10);
+            $out .= '<circle class="spark" cx="' . round($x, 1) . '" cy="' . round($y, 1) . '" r="' . (1.1 + ($i % 3) * .5) . '" style="--d:' . ($i * .25) . 's"/>';
+        }
+
+        return $out;
+    }
+
+    /** VR, AR, XR, MR: a player in a headset on a tracked play area, tracking stations, virtual objects around them. */
+    private function vr(): string
+    {
+        $this->s = 24;
+        $this->ox = 262;
+        $this->oy = 118;
+        $out = $this->box(0, 0, -.2, 8.4, 8.4, .2, self::BLUE, 'ground');
+
+        // play area mat with its grid
+        $mat = [$this->p(1.4, 1.4, .01), $this->p(7, 1.4, .01), $this->p(7, 7, .01), $this->p(1.4, 7, .01)];
+        $out .= $this->poly($mat, 'mat');
+        for ($k = 1; $k < 7; $k++) {
+            $u = 1.4 + $k * .8;
+            [$x1, $y1] = $this->p($u, 1.4, .01);
+            [$x2, $y2] = $this->p($u, 7, .01);
+            [$x3, $y3] = $this->p(1.4, $u, .01);
+            [$x4, $y4] = $this->p(7, $u, .01);
+            $out .= '<line class="grid" x1="' . round($x1, 1) . '" y1="' . round($y1, 1) . '" x2="' . round($x2, 1) . '" y2="' . round($y2, 1) . '"/>';
+            $out .= '<line class="grid" x1="' . round($x3, 1) . '" y1="' . round($y3, 1) . '" x2="' . round($x4, 1) . '" y2="' . round($y4, 1) . '"/>';
+        }
+
+        // tracking stations on poles, sweeping the play area
+        [$cx, $cy] = $this->p(4.2, 4.2, .02);
+        foreach ([[.6, .6], [.6, 7.4], [7.4, .6]] as $i => [$a, $b]) {
+            $out .= $this->box($a - .1, $b - .1, 0, .2, .2, 3.6, self::VIOLET, 'truss');
+            $out .= $this->box($a - .22, $b - .22, 3.6, .44, .44, .3, self::CYAN, 'sensor');
+            [$sx, $sy] = $this->p($a, $b, 3.7);
+            $out .= '<polygon class="sweep" points="' . $this->pts([[$sx, $sy], [$cx - 46, $cy], [$cx + 46, $cy]]) . '" style="--d:' . ($i * .8) . 's"/>';
+        }
+
+        // a virtual cube and a planet floating in the room
+        $out .= '<g class="lyr" style="--d:.4s">' . $this->box(5.6, 1.7, 2.0, .95, .95, .95, self::CYAN, 'wire') . '</g>';
+        [$px, $py] = $this->p(1.9, 5.4, 3.0);
+        $out .= '<g class="lyr" style="--d:1.2s"><circle class="planet" cx="' . round($px, 1) . '" cy="' . round($py, 1) . '" r="17"/><ellipse class="orbit" cx="' . round($px, 1) . '" cy="' . round($py, 1) . '" rx="30" ry="9"/></g>';
+
+        // the player: headset visor and two controllers
+        $a = 4.2;
+        $b = 4.2;
+        $out .= $this->person($a, $b, false);
+        $visor = [$this->p($a + .26, $b - .2, 1.94), $this->p($a + .26, $b + .2, 1.94), $this->p($a + .26, $b + .2, 1.74), $this->p($a + .26, $b - .2, 1.74)];
+        $out .= $this->poly($visor, 'visor');
+        foreach ([[[$a, $b - .22, 1.4], [$a + .8, $b - .75, 1.7]], [[$a, $b + .22, 1.4], [$a + .75, $b + .7, 1.3]]] as [$from, $to]) {
+            [$x1, $y1] = $this->p(...$from);
+            [$x2, $y2] = $this->p(...$to);
+            $out .= '<line class="arm" x1="' . round($x1, 1) . '" y1="' . round($y1, 1) . '" x2="' . round($x2, 1) . '" y2="' . round($y2, 1) . '"/><circle class="touch" cx="' . round($x2, 1) . '" cy="' . round($y2, 1) . '" r="3.2"/>';
+        }
+        for ($i = 0; $i < 14; $i++) {
+            [$x, $y] = $this->p(1.6 + (($i * 41) % 55) / 10, 1.6 + (($i * 23) % 55) / 10, 1.5 + (($i * 31) % 25) / 10);
+            $out .= '<circle class="spark" cx="' . round($x, 1) . '" cy="' . round($y, 1) . '" r="' . (1.1 + ($i % 3) * .5) . '" style="--d:' . ($i * .3) . 's"/>';
+        }
+
+        return $out;
+    }
+
+    /** Games and activation: a branded game wall, a button podium with a player, a live scoreboard and prizes. */
+    private function games(): string
+    {
+        $this->s = 24;
+        $this->ox = 262;
+        $this->oy = 118;
+        $out = $this->box(0, 0, -.2, 8.4, 8.4, .2, self::BLUE, 'ground');
+        $out .= $this->box(0, 0, 0, .22, 8.4, 4.2, self::VIOLET, 'wallp');
+        $out .= $this->box(0, 0, 0, 8.4, .22, 4.2, self::BLUE, 'wallp');
+
+        // game screen on the left hand wall: platforms, coins and a pixel hero
+        $f = fn ($u0, $u1, $v0, $v1) => [$this->p(.24, $u0, $v1), $this->p(.24, $u1, $v1), $this->p(.24, $u1, $v0), $this->p(.24, $u0, $v0)];
+        $out .= $this->poly($f(.8, 7.6, .9, 3.9), 'canvas');
+        foreach ([[1.2, 3.0, 1.3], [3.6, 5.2, 2.1], [5.6, 7.2, 1.6], [2.2, 3.4, 2.9]] as $i => [$u0, $u1, $v]) {
+            $out .= $this->poly($f($u0, $u1, $v - .16, $v), 'plat', '--c:' . [self::VIOLET, self::BLUE, self::CYAN, self::VIOLET][$i]);
+            [$x, $y] = $this->p(.25, ($u0 + $u1) / 2, $v + .38);
+            $out .= '<circle class="coin" cx="' . round($x, 1) . '" cy="' . round($y, 1) . '" r="3.6" style="--d:' . ($i * .4) . 's"/>';
+        }
+        $out .= '<g class="hop">';
+        foreach ([[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2], [-1, 1], [2, 1]] as [$du, $dv]) {
+            $u = 4.0 + $du * .16;
+            $v = 2.3 + $dv * .16;
+            $out .= $this->poly($f($u, $u + .15, $v, $v + .15), 'pix');
+        }
+        $out .= '</g>';
+
+        // scoreboard on the right hand wall
+        $out .= $this->cells('L', .24, 1.0, 7.4, 2.6, 3.9, 10, 2, 1);
+
+        // LED floor around the podium
+        for ($a = 3; $a < 8; $a++) {
+            for ($b = 2; $b < 7; $b++) {
+                $d = hypot($a + .5 - 5.1, $b + .5 - 4.3);
+                if ($d > 2.6) continue;
+                $q = [$this->p($a + .08, $b + .08, .01), $this->p($a + .92, $b + .08, .01), $this->p($a + .92, $b + .92, .01), $this->p($a + .08, $b + .92, .01)];
+                $out .= $this->poly($q, 'tile', '--c:' . ($d < 1.2 ? self::CYAN : self::VIOLET) . ';--o:' . round(1 - $d / 2.8, 2) . ';--d:' . round($d * .3, 2) . 's');
+            }
+        }
+
+        // prizes stacked at the back
+        $out .= $this->box(6.4, .9, 0, .8, .8, .8, self::CYAN, 'gift');
+        $out .= $this->box(6.55, 1.05, .8, .5, .5, .5, self::VIOLET, 'gift');
+        $out .= $this->box(7.3, 1.1, 0, .6, .6, .6, self::BLUE, 'gift');
+
+        // button podium and the player hitting it
+        $out .= $this->box(4.5, 3.6, 0, 1.1, 1.4, 1.15, self::VIOLET, 'plinth');
+        foreach ([[5.05, 3.95, self::CYAN], [5.05, 4.65, self::BLUE]] as $i => [$a, $b, $col]) {
+            [$x, $y] = $this->p($a, $b, 1.15);
+            $out .= '<ellipse class="press" cx="' . round($x, 1) . '" cy="' . round($y - 2, 1) . '" rx="9" ry="5.2" style="--c:' . $col . ';--d:' . ($i * .5) . 's"/>';
+        }
+        $out .= $this->person(6.6, 4.3, true);
+        for ($i = 0; $i < 16; $i++) {
+            [$x, $y] = $this->p(3.2 + (($i * 37) % 40) / 10, 2.2 + (($i * 53) % 40) / 10, 2.2 + (($i * 29) % 20) / 10);
+            $out .= '<rect class="confetti" x="' . round($x, 1) . '" y="' . round($y, 1) . '" width="3" height="6" style="--c:' . [self::VIOLET, self::BLUE, self::CYAN][$i % 3] . ';--d:' . ($i * .2) . 's"/>';
+        }
 
         return $out;
     }
