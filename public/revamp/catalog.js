@@ -54,10 +54,8 @@
   applyRail(wantRail);
   $('#collapseBtn')?.addEventListener('click', () => { const on = !root.classList.contains('is-rail'); applyRail(on); store.set('holomoc.rail', on); });
 
-  $$('.nv[data-acc]').forEach((btn) => {
+  $$('[data-acc]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      // Collapsed rail: the icon is a link to the section page.
-      if (root.classList.contains('is-rail') && innerWidth >= 1024) { location.href = btn.dataset.href; return; }
       const li = btn.closest('li');
       const open = !li.classList.contains('is-open');
       li.classList.toggle('is-open', open);
