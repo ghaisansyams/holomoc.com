@@ -7,7 +7,7 @@
 @section('content')
 @php
     $photo = $category->image ? ['src' => \App\Support\Cms::img($category->image), 'name' => $category->name] : null;
-    $kind = \App\Support\Scene3d::kindFor(Art::kindFor($section->slug), $category->slug);
+    $kind = \App\Support\Scene3d::kindFor(\App\Support\Scene3d::sectionKind($section->slug), $category->slug);
 @endphp
 <header class="phead has-photo">
     <div class="wrap">
