@@ -2,13 +2,23 @@
     @if (isset($n['heading']))
         <li class="grp" role="presentation">{{ $n['heading'] }}</li>
     @elseif (!empty($n['children']))
-        <li class="{{ $n['open'] || $n['active'] ? 'is-open' : '' }}">
-            <button class="nv {{ $n['open'] || $n['active'] ? 'is-active' : '' }}" data-acc data-href="{{ $n['href'] }}" aria-expanded="{{ $n['open'] || $n['active'] ? 'true' : 'false' }}" title="{{ $n['label'] }}">
-                {{ \App\Support\Icon::svg($n['icon'] ?: 'layers') }}<span class="lbl">{{ $n['label'] }}</span><span class="chev">{{ \App\Support\Icon::svg('chevron', 16) }}</span>
+        @php
+            $isOpen = $n['open'] || $n['active'];
+            $subId = 'sub-' . \Illuminate\Support\Str::slug($n['label']) . '-' . $loop->index;
+            // A category named like its section would list the same name twice: the section link above already covers it.
+            $kids = array_values(array_filter($n['children'], fn ($c) => mb_strtolower(trim($c['label'])) !== mb_strtolower(trim($n['label']))));
+        @endphp
+        <li class="has-sub {{ $isOpen ? 'is-open' : '' }}">
+            <a class="nv {{ $n['active'] ? 'is-active' : '' }}" href="{{ $n['href'] }}" title="{{ $n['label'] }}">
+                {{ \App\Support\Icon::svg($n['icon'] ?: 'layers') }}<span class="lbl">{{ $n['label'] }}</span>
+            </a>
+            @if ($kids)
+            <button type="button" class="acc-t" data-acc aria-expanded="{{ $isOpen ? 'true' : 'false' }}" aria-controls="{{ $subId }}" aria-label="{{ __('Show categories of :name', ['name' => $n['label']]) }}">
+                <span class="chev">{{ \App\Support\Icon::svg('chevron', 16) }}</span>
             </button>
-            <div class="sub"><div>
-                <a href="{{ $n['href'] }}" class="{{ $n['active'] ? 'is-active' : '' }}">{{ __('All :name', ['name' => $n['label']]) }}</a>
-                @foreach ($n['children'] as $c)
+            @endif
+            <div class="sub" id="{{ $subId }}"><div>
+                @foreach ($kids as $c)
                     <a href="{{ $c['href'] }}" class="{{ $c['active'] ? 'is-active' : '' }}" @if ($c['external']) target="_blank" rel="noopener" @endif>{{ $c['label'] }}@if (!empty($c['count']))<span class="count">{{ $c['count'] }}</span>@endif</a>
                     @foreach ($c['children'] ?? [] as $g)
                         <a href="{{ $g['href'] }}" class="{{ $g['active'] ? 'is-active' : '' }}" style="padding-left:62px">{{ $g['label'] }}</a>
