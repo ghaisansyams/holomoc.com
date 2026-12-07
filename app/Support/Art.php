@@ -20,11 +20,11 @@ class Art
 
     public static function kindFor(?string $sectionSlug): string
     {
-        return match ($sectionSlug) {
-            'ai-solutions' => 'ai',
-            'projection-mapping' => 'projection',
-            'display-content' => 'display',
-            'interactive-media' => 'interactive',
+        return match (Scene3d::sectionKind($sectionSlug)) {
+            'ai' => 'ai',
+            'projection' => 'projection',
+            'display', 'holo' => 'display',
+            'interactive', 'vr', 'games' => 'interactive',
             default => 'other',
         };
     }
