@@ -174,3 +174,31 @@ html:not(.js) .svx-panel[hidden] { display: flex; }
 .s3 .arm { stroke: color-mix(in srgb, var(--text) 70%, var(--surface)); stroke-width: 4; stroke-linecap: round; }
 .s3 .touch { fill: #22d3ee; animation: s3tw 1.2s ease-in-out infinite alternate; }
 @keyframes s3tile { from { fill-opacity: calc(var(--o, .5) * .35); } to { fill-opacity: calc(var(--o, .5) * .95); } }
+
+/* holographic display, VR and games scenes */
+.s3 .fan { fill: color-mix(in srgb, #22d3ee 10%, transparent); stroke: color-mix(in srgb, #22d3ee 60%, var(--line2)); stroke-width: 1.4; }
+.s3 .blade line { stroke: #22d3ee; stroke-width: 2.4; stroke-linecap: round; }
+.s3 .blade { animation: s3blade .7s steps(1) var(--d, 0s) infinite; }
+.s3 .glass .ft, .s3 .glass .fl, .s3 .glass .fr { fill: color-mix(in srgb, #22d3ee 7%, transparent); stroke: color-mix(in srgb, #22d3ee 65%, transparent); stroke-width: 1.2; }
+.s3 .glass .ft { fill: color-mix(in srgb, #22d3ee 22%, transparent); }
+.s3 .holofig .ft, .s3 .holofig .fl, .s3 .holofig .fr { fill: #22d3ee; fill-opacity: .5; stroke: #67e8f9; stroke-width: .8; }
+.s3 .holohead { fill: #22d3ee; fill-opacity: .6; stroke: #67e8f9; }
+.s3 .holoarm { stroke: #22d3ee; stroke-opacity: .7; stroke-width: 4; stroke-linecap: round; }
+.s3 .holo-in { animation: s3holo 2.4s ease-in-out infinite alternate; }
+.s3 .scan { stroke: #22d3ee; stroke-width: 1; stroke-opacity: .35; animation: s3tw 2s ease-in-out var(--d, 0s) infinite alternate; }
+.s3 .mat { fill: color-mix(in srgb, #3b82f6 14%, var(--surface)); stroke: color-mix(in srgb, #3b82f6 55%, var(--line2)); stroke-width: 1.4; }
+.s3 .grid { stroke: color-mix(in srgb, #3b82f6 35%, var(--line)); stroke-width: 1; }
+.s3 .sweep { fill: #22d3ee; fill-opacity: .1; animation: s3sweep 3s ease-in-out var(--d, 0s) infinite alternate; }
+.s3 .visor { fill: #22d3ee; stroke: #67e8f9; stroke-width: 1; }
+.s3 .wire .ft, .s3 .wire .fl, .s3 .wire .fr { fill: color-mix(in srgb, #22d3ee 8%, transparent); stroke: #22d3ee; stroke-width: 1.4; stroke-dasharray: 4 3; }
+.s3 .planet { fill: #8b5cf6; fill-opacity: .75; stroke: #c4b5fd; stroke-width: 1.2; }
+.s3 .plat { fill: var(--c); fill-opacity: .85; }
+.s3 .coin { fill: #fbbf24; animation: s3tw 1.4s ease-in-out var(--d, 0s) infinite alternate; }
+.s3 .pix { fill: #22d3ee; }
+.s3 .hop { animation: s3float .5s ease-in-out infinite alternate; }
+.s3 .press { fill: var(--c); stroke: color-mix(in srgb, var(--c) 50%, #fff); stroke-width: 1.2; animation: s3tw .9s ease-in-out var(--d, 0s) infinite alternate; }
+.s3 .confetti { fill: var(--c); transform-box: fill-box; transform-origin: center; animation: s3conf 2.2s ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes s3blade { 0% { opacity: 1; } 50% { opacity: .15; } }
+@keyframes s3holo { from { opacity: .55; } to { opacity: 1; } }
+@keyframes s3conf { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-6px) rotate(70deg); } }
+@keyframes s3sweep { from { fill-opacity: .04; } to { fill-opacity: .16; } }
