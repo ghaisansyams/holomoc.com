@@ -39,6 +39,12 @@ return [
         'key' => env('TINYMCE_API_KEY'),
     ],
 
+    // Chat assistant (bottom right). No key = the chat button is not shown at all.
+    'groq' => [
+        'key' => env('GROQ_API_KEY'),
+        'model' => env('GROQ_MODEL', 'openai/gpt-oss-120b'),
+    ],
+
     'google' => [
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),

@@ -2,7 +2,7 @@
 
 return [
     'tagline' => 'Immersive AI Integrator',
-    'lede' => 'Integrating AI into everyday experiences to solve real-world challenges and create smarter, more autonomous, and efficient solutions.',
+    'lede' => 'Holomoc integrates immersive media, artificial intelligence, software and hardware to create intelligent experiences, environments and systems.',
     'about' => 'Holomoc is a creative technology company specializing in immersive media, interactive experiences, and digital visualization. Holomoc Indonesia integrates design, technology, and storytelling to create impactful and engaging spatial experiences for museums, exhibitions, brand activations, education, and entertainment. Leveraging technologies such as projection mapping, interactive displays, AR/VR, real-time engines, and integrated multimedia systems, Holomoc delivers end-to-end solutions, from concept development and content creation to technical implementation and on-site execution.',
     'founded' => 2007,
 
@@ -16,19 +16,21 @@ return [
     'stats' => [
         ['value' => '19', 'suffix' => ' yrs', 'label' => 'Building immersive media since 2007'],
         ['value' => '29', 'suffix' => '+', 'label' => 'Brands & institutions served'],
-        ['value' => '8', 'suffix' => '', 'label' => 'Capabilities, one integrator'],
+        ['value' => '9', 'suffix' => '', 'label' => 'Capabilities, one integrator'],
         ['value' => '1', 'suffix' => ' team', 'label' => 'Concept to execution on site'],
     ],
 
+    // What Holomoc offers: one entry per line of the catalog menu.
     'services' => [
-        ['icon' => 'layers', 'title' => 'Smart Space & AV Integration', 'text' => 'End-to-end audio-visual system integration for smart offices, command centers, meeting rooms, and experiential venues.'],
-        ['icon' => 'touch', 'title' => 'Interactive Information Display', 'text' => 'Modern wayfinding or product info displays that are more engaging than static screens.'],
-        ['icon' => 'headset', 'title' => 'AR / VR / Mixed Reality Solutions', 'text' => 'Custom AR, VR, and MR applications for marketing, education, simulation, and experiential installations.'],
-        ['icon' => 'rocket', 'title' => 'Immersive Product Launch Experience', 'text' => 'We turn product launches into memorable visual experiences that capture attention and increase social media impact.'],
-        ['icon' => 'cpu', 'title' => 'Custom Hardware & Interactive Installations', 'text' => 'We design, customize, and install interactive hardware, kiosks, sensors, and multimedia installations.'],
-        ['icon' => 'cube', 'title' => '3D Product Display Experience', 'text' => 'Showcase your product in a visually striking way that draws attention and sparks curiosity.'],
-        ['icon' => 'gamepad', 'title' => 'Interactive Games & Gamification', 'text' => 'Games and gamified experiences for large displays, motion sensors, and multi-user environments, ready for brand activations.'],
-        ['icon' => 'projector', 'title' => 'Immersive Projection Mapping & LED Systems', 'text' => 'Interactive LED walls and projection mapping for events, exhibitions, stadiums, and public spaces.'],
+        ['icon' => 'chat', 'title' => 'AI Agents', 'text' => 'AI assistants for admin, finance, legal, digital marketing and customer service work.'],
+        ['icon' => 'cpu', 'title' => 'AI Integration', 'text' => 'AI built into the places you already run, such as health assistants and smart home systems.'],
+        ['icon' => 'projector', 'title' => 'Projection Mapping (Object & Stage)', 'text' => 'Projection mapped onto objects and stages, turning them into moving visual surfaces.'],
+        ['icon' => 'layers', 'title' => 'Immersive Projection Mapping', 'text' => 'Domes and rooms wrapped in synchronized visuals that surround the audience.'],
+        ['icon' => 'touch', 'title' => 'Interactive Projection Mapping', 'text' => 'Floor and wall projections that respond to the movement of visitors.'],
+        ['icon' => 'rocket', 'title' => 'DJ Performance Visuals', 'text' => 'Live visuals that move with the music during DJ performances and stage shows.'],
+        ['icon' => 'touch', 'title' => 'Interactive Kiosk', 'text' => 'Kiosks, touch displays, LED displays and digital signage for information and directories.'],
+        ['icon' => 'monitor', 'title' => 'Command Centre', 'text' => 'Display and system integration for command centers and control rooms.'],
+        ['icon' => 'cube', 'title' => '3D Viz', 'text' => '3D configurators, 3D models and 3D animation that show a product from every angle.'],
     ],
 
     'process' => [
@@ -60,5 +62,33 @@ return [
         'event' => 'Event / Exhibition',
         'museum' => 'Museum / Public space',
         'office' => 'Office / Corporate',
+    ],
+
+    // One short hook line under each section banner, picked by the kind of section (see Scene3d::sectionKind).
+    'hooks' => [
+        'ai' => 'Intelligent agents that work alongside your team.',
+        'projection' => 'Turn any surface into a canvas.',
+        'display' => 'Screens that people stop for.',
+        'interactive' => 'Experiences that respond to every move.',
+        'holo' => 'Light that appears to float in the room.',
+        'vr' => 'Step inside and stay a while.',
+        'games' => 'Play that brings the crowd to your booth.',
+        'other' => 'Made around your space and your story.',
+    ],
+
+    // One English source. Every other language is translated automatically in the visitor's browser,
+    // so the admin only ever edits English. Set HOLOMOC_AUTO_TRANSLATE=false to bring back the old per language editing.
+    'auto_translate' => env('HOLOMOC_AUTO_TRANSLATE', true),
+    'languages' => [
+        ['code' => 'en', 'short' => 'EN', 'name' => 'English', 'flag' => 'gb.svg'],
+        ['code' => 'id', 'short' => 'ID', 'name' => 'Bahasa Indonesia', 'flag' => 'id.svg'],
+        ['code' => 'zh-CN', 'short' => 'ZH', 'name' => '中文', 'flag' => 'cn.svg'],
+        ['code' => 'ja', 'short' => 'JA', 'name' => '日本語', 'flag' => 'jp.svg'],
+        ['code' => 'ko', 'short' => 'KO', 'name' => '한국어', 'flag' => 'kr.svg'],
+        ['code' => 'ar', 'short' => 'AR', 'name' => 'العربية', 'flag' => 'sa.png'],
+        ['code' => 'fr', 'short' => 'FR', 'name' => 'Français', 'flag' => 'fr.svg'],
+        ['code' => 'de', 'short' => 'DE', 'name' => 'Deutsch', 'flag' => 'de.svg'],
+        ['code' => 'es', 'short' => 'ES', 'name' => 'Español', 'flag' => 'es.svg'],
+        ['code' => 'ru', 'short' => 'RU', 'name' => 'Русский', 'flag' => 'ru.svg'],
     ],
 ];
