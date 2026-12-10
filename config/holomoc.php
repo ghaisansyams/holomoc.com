@@ -6,11 +6,11 @@ return [
     'about' => 'Holomoc is a creative technology company specializing in immersive media, interactive experiences, and digital visualization. Holomoc Indonesia integrates design, technology, and storytelling to create impactful and engaging spatial experiences for museums, exhibitions, brand activations, education, and entertainment. Leveraging technologies such as projection mapping, interactive displays, AR/VR, real-time engines, and integrated multimedia systems, Holomoc delivers end-to-end solutions, from concept development and content creation to technical implementation and on-site execution.',
     'founded' => 2007,
 
+    // The cards under the hero: one per catalog section shown in the sidebar.
     'pillars' => [
+        ['key' => 'ai', 'title' => 'AI Solutions', 'text' => 'AI agents and AI built into the systems and spaces you already run.', 'icon' => 'chat', 'href' => 'ai-solutions'],
         ['key' => 'projection', 'title' => 'Projection Mapping', 'text' => 'Facades, domes, floors and sets turned into living canvases.', 'icon' => 'projector', 'href' => 'projection-mapping'],
-        ['key' => 'display', 'title' => 'Display', 'text' => 'Video walls, kiosks and touch displays that people actually use.', 'icon' => 'monitor', 'href' => 'display-content'],
-        ['key' => 'interactive', 'title' => 'Games & Simulator', 'text' => 'Gamified activations and simulators for crowds of any size.', 'icon' => 'gamepad', 'href' => 'interactive-media'],
-        ['key' => 'other', 'title' => 'VR Solutions', 'text' => 'AR, VR and mixed reality for training, retail and entertainment.', 'icon' => 'headset', 'href' => 'other-works'],
+        ['key' => 'display', 'title' => 'Display & Content', 'text' => 'Interactive kiosks, command centres and 3D visuals that people actually use.', 'icon' => 'monitor', 'href' => 'display-content'],
     ],
 
     'stats' => [
