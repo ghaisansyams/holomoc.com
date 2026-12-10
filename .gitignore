@@ -25,3 +25,6 @@ Thumbs.db
 
 /public/art
 /public/revamp/clients/.DS_Store
+
+# browser test output
+/.playwright-cli
