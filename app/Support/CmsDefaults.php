@@ -76,7 +76,7 @@ class CmsDefaults
 
     /**
      * About Us page: About Us, What we are, Our Journey, Vision & Mission, Our Team, Our Future Initiatives.
-     * Company text comes from the brochure, Hololabs from hololabs.id. Journey years 2011 to 2023, vision, mission and team are samples.
+     * Company text comes from the brochure. Journey years 2011 to 2023, vision, mission, team and future initiatives are samples.
      */
     public static function about(): array
     {
@@ -99,6 +99,8 @@ class CmsDefaults
             'statement' => __('Holomoc is an immersive technology integrator. We design immersive media experiences that turn physical spaces into living environments.'),
             'story' => __('Our work blends technology, creativity and human interaction: projection mapping, interactive systems, holographic displays and spatial media that capture attention and communicate meaning.')
                 . "\n\n" . __('From concept and creative development to system design, implementation and revitalization, we deliver end to end solutions tailored to brands, institutions and public spaces.'),
+            'since_from' => (string) $year,
+            'since_to' => __('Until now'),
             'founder' => 'Chandra Kirana',
             'categories' => [
                 $cat('gamepad', 'Event & Activation', 'Interactive, game based experiences that drive engagement, participation and brand recall.'),
@@ -118,17 +120,14 @@ class CmsDefaults
                 $stop($year + 20, __('A new vision and Hololabs'), __('Next year: a new vision for Holomoc, together with Hololabs.')),
             ],
             'vm_title' => __('Vision & Mission'),
+            'vm_heading' => __('Where we are headed.'),
             'vision' => __('To be the technology integrator people think of first when a space needs to come alive.'),
             'mission' => __('Listen to the space and the audience. Design experiences that are useful and memorable. Build them to last.'),
             'team_title' => __('Our Team'),
             'team_intro' => __('We are proud of the people behind Holomoc.'),
-            'team' => array_map(fn ($n) => ['image' => '', 'name' => $n], ['Chandra Kirana', 'Azem', 'Aldefa Athallah', 'Nizam Malvino', 'Nadya', 'Pak Boy']),
+            'team' => array_map(fn ($n) => ['image' => '', 'name' => $n, 'quote' => __('Write a short motto here.')], ['Chandra Kirana', 'Azem', 'Aldefa Athallah', 'Nizam Malvino', 'Nadya', 'Pak Boy']),
             'future_title' => __('Our Future Initiatives'),
-            'lab_name' => 'Hololabs',
-            'lab_text' => __('A space to experience the technology itself: shows with seat and food packages that can be booked online.'),
-            'lab_image' => '/revamp/journey/hololabs.jpg',
-            'lab_url' => 'https://hololabs.id',
-            'lab_items' => ['Video Projection Mapping', 'Metahuman AI Assistant', 'AI Command Center', 'Holo-Zero', 'Holo-Medis', '3D Printing', 'Interactive DJ Visual Performance'],
+            'future' => array_map(fn ($i) => ['image' => "/revamp/future/{$i}.jpg", 'title' => __('Initiative') . ' 0' . $i, 'text' => $lorem], range(1, 6)),
         ];
     }
 

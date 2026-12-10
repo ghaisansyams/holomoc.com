@@ -81,17 +81,17 @@ class Schemas
             ['k' => 'facts', 't' => 'list', 'l' => 'Key facts', 'tk' => 'text', 'max' => 4, 'f' => [$txt('title', 'Value'), $txt('text', 'Label')], 'd' => ['title' => '', 'text' => '']],
             $txt('what_title', 'What we are: title'), $area('statement', 'Statement'),
             ['k' => 'story', 't' => 'textarea', 'l' => 'About the company', 'h' => 'Leave an empty line between paragraphs.'],
+            $txt('since_from', 'Since (year)'), $txt('since_to', 'Until'),
             $txt('founder', 'Founder name'),
             ['k' => 'categories', 't' => 'list', 'l' => 'Areas of work', 'tk' => 'title', 'max' => 8, 'f' => [['k' => 'icon', 't' => 'icon', 'l' => 'Icon'], $txt('title', 'Title'), $area('text', 'Text')], 'd' => ['icon' => 'grid', 'title' => '', 'text' => '']],
             $txt('journey_title', 'Journey title'),
             ['k' => 'journey', 't' => 'list', 'l' => 'Journey (scrolls sideways)', 'tk' => 'year', 'max' => 12, 'f' => [$txt('year', 'Year'), $img('image', 'Photo'), $txt('title', 'Title'), $area('text', 'Text')], 'd' => ['year' => '', 'image' => '', 'title' => '', 'text' => '']],
-            $txt('vm_title', 'Vision and mission title'), $area('vision', 'Vision'),
-            ['k' => 'mission', 't' => 'textarea', 'l' => 'Mission', 'h' => 'Each sentence becomes its own point.'],
+            $txt('vm_title', 'Vision and mission label'), $txt('vm_heading', 'Vision and mission heading'), $area('vision', 'Vision'),
+            $area('mission', 'Mission'),
             $txt('team_title', 'Team title'), $txt('team_intro', 'Line above the team'),
-            ['k' => 'team', 't' => 'list', 'l' => 'Team members', 'tk' => 'name', 'max' => 30, 'f' => [$img('image', 'Photo'), $txt('name', 'Name')], 'd' => ['image' => '', 'name' => '']],
-            $txt('future_title', 'Future initiatives title'), $txt('lab_name', 'Initiative name'), $area('lab_text', 'Initiative text'), $img('lab_image', 'Initiative photo'),
-            ['k' => 'lab_url', 't' => 'url', 'l' => 'Initiative link'],
-            ['k' => 'lab_items', 't' => 'lines', 'l' => 'What is inside', 'h' => 'One per line.'],
+            ['k' => 'team', 't' => 'list', 'l' => 'Team members', 'tk' => 'name', 'max' => 30, 'f' => [$img('image', 'Photo'), $txt('name', 'Name'), $txt('quote', 'Motto')], 'd' => ['image' => '', 'name' => '', 'quote' => '']],
+            $txt('future_title', 'Future initiatives title'),
+            ['k' => 'future', 't' => 'list', 'l' => 'Future initiatives (carousel)', 'tk' => 'title', 'max' => 12, 'f' => [$img('image', 'Photo'), $txt('title', 'Title'), $area('text', 'Subtitle')], 'd' => ['image' => '', 'title' => '', 'text' => '']],
         ];
     }
 
