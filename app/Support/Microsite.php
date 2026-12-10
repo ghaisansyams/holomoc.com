@@ -17,7 +17,7 @@ class Microsite
     public static function layouts(): array
     {
         return [
-            'hero' => ['stack' => 'Image below', 'overlay' => 'Image behind text', 'split' => 'Text and image side by side'],
+            'hero' => ['stack' => 'Text left, image right', 'overlay' => 'Image behind text', 'split' => 'Text left, image right (wider text)'],
             'story' => ['default' => 'Text then steps', 'split' => 'Image beside text'],
             'features' => ['grid3' => 'Three columns', 'grid2' => 'Two columns', 'list' => 'Numbered list'],
             'usecases' => ['grid2' => 'Two columns', 'grid3' => 'Three columns'],
@@ -58,6 +58,8 @@ class Microsite
                 ['k' => 'title', 't' => 'text', 'l' => 'Headline', 'h' => 'Empty = product name.'],
                 ['k' => 'tagline', 't' => 'text', 'l' => 'Hook / tagline'],
                 ['k' => 'text', 't' => 'textarea', 'l' => 'Supporting text', 'h' => 'Empty = product summary.'],
+                ['k' => 'hook', 't' => 'text', 'l' => 'Second hook (left column)', 'h' => 'A short punchy line under the supporting text. Empty = placeholder text.'],
+                ['k' => 'points', 't' => 'lines', 'l' => 'Quick points (left column)', 'h' => 'One per line, shown as a checklist. Empty = placeholder points.'],
                 ['k' => 'cta_label', 't' => 'text', 'l' => 'Button label'],
                 ['k' => 'image', 't' => 'media', 'l' => 'Key visual', 'h' => 'Empty = first product image.'],
                 ['k' => 'video_url', 't' => 'url', 'l' => 'Video (YouTube / Vimeo / MP4)', 'h' => 'Optional. Adds a play button on the key visual.'],
@@ -83,7 +85,7 @@ class Microsite
             'usecases' => ['label' => 'Applications & use cases', 'icon' => 'compass', 'fields' => [
                 ['k' => 'layout', 't' => 'select', 'l' => 'Layout', 'o' => self::layouts()['usecases']],
                 $title, $lede,
-                ['k' => 'items', 't' => 'list', 'l' => 'Use cases', 'tk' => 'title', 'f' => [['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'tag', 't' => 'text', 'l' => 'Tag (venue / audience)'], ['k' => 'text', 't' => 'textarea', 'l' => 'Description'], ['k' => 'image', 't' => 'media', 'l' => 'Image']], 'd' => ['title' => '', 'tag' => '', 'text' => '', 'image' => '']],
+                ['k' => 'items', 't' => 'list', 'l' => 'Use cases', 'tk' => 'title', 'f' => [['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'tag', 't' => 'text', 'l' => 'Tag (venue / audience)'], ['k' => 'text', 't' => 'textarea', 'l' => 'Description'], ['k' => 'extra', 't' => 'textarea', 'l' => 'Extra text', 'h' => 'Second paragraph beside the image. Empty = placeholder text.'], ['k' => 'image', 't' => 'media', 'l' => 'Image']], 'd' => ['title' => '', 'tag' => '', 'text' => '', 'extra' => '', 'image' => '']],
             ]],
             'options' => ['label' => 'Custom & config', 'icon' => 'sliders', 'fields' => [
                 $title, $lede,
@@ -106,6 +108,7 @@ class Microsite
             'gallery' => ['label' => 'Gallery', 'icon' => 'film', 'fields' => [
                 ['k' => 'layout', 't' => 'select', 'l' => 'Layout', 'o' => self::layouts()['gallery']],
                 $title, $lede,
+                ['k' => 'extra', 't' => 'textarea', 'l' => 'Extra text (left column)', 'h' => 'Shown beside the images. Empty = placeholder text.'],
                 ['k' => 'items', 't' => 'list', 'l' => 'Images', 'tk' => 'caption', 'f' => [['k' => 'image', 't' => 'media', 'l' => 'Image'], ['k' => 'caption', 't' => 'text', 'l' => 'Caption']], 'd' => ['image' => '', 'caption' => '']],
                 ['k' => 'video_url', 't' => 'url', 'l' => 'Video (YouTube / Vimeo / MP4)'],
             ]],

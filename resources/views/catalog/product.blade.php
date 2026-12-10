@@ -22,7 +22,7 @@
 @section('title', $product->seo_title ?: $product->name)
 @section('description', $product->seo_description ?: $product->summary)
 @section('og_image', $product->og_image ? Cms::img($product->og_image) : $thumb)
-@section('crumbs')<a href="{{ route('index') }}" class="hide-m">{{ __('Home') }}</a><span class="sep hide-m">/</span><a href="{{ route('sections', $section->slug) }}" class="hide-m">{{ $section->name }}</a><span class="sep hide-m">/</span><a href="{{ route('products', [$section->slug, $category->slug]) }}" class="hide-m">{{ $category->name }}</a><span class="sep hide-m">/</span><b>{{ $product->name }}</b>@endsection
+@section('crumbs')<a href="{{ route('index') }}" class="hide-m">{{ __('Home') }}</a><span class="sep hide-m">/</span><a href="{{ route('sections', $section->slug) }}" class="hide-m">{{ $section->name }}</a><span class="sep hide-m">/</span>@if (\App\Models\Product::live()->where('category_id', $category->id)->count() > 1)<a href="{{ route('products', [$section->slug, $category->slug]) }}" class="hide-m">{{ $category->name }}</a>@else<span class="hide-m">{{ $category->name }}</span>@endif<span class="sep hide-m">/</span><b>{{ $product->name }}</b>@endsection
 
 @section('content')
 <div class="wrap ms-top">
