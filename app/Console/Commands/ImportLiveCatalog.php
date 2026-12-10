@@ -26,6 +26,23 @@ class ImportLiveCatalog extends Command
     protected $description = 'Import the real holomoc.com catalog snapshot';
 
     /** Finder tags are editorial, so they are guessed per category and editable in the CMS. */
+    /** Titles chosen for the new site that differ from the old one, so a re-import keeps them. */
+    private const TITLES = [
+        'ai-admin-agent' => 'Ola - AI Admin Agent',
+        'ai-finance-agent' => 'Eva - AI Finance Agent',
+        'ai-legal-agent' => 'Rea - AI Legal Agent',
+        'ai-marketing-agent' => 'Ray - AI Digital Marketing Agent',
+        'ai-customer-service-agent' => 'Ona - AI Customer Service Agent',
+        'ai-medical-assistant' => 'HoloMedis AI Health Assistant',
+        'smart-home-system-holozero' => 'HoloZero Smart System',
+        '3d-car-configurator' => '3D Configurators',
+        '3d-kitchen-configurator' => '3D Models',
+        'holobox-showcase-static-or-interactive' => '3D Animation',
+    ];
+
+    /** Taken off the website for now; published again from the admin when wanted. */
+    private const HIDDEN = ['smart-retail-smart-fitting-room'];
+
     private const TAGS = [
         'ai-agents' => [['operate'], ['office']],
         'ai-integration' => [['operate', 'sell'], ['mall', 'office']],
@@ -58,9 +75,9 @@ class ImportLiveCatalog extends Command
         // Navigation as it appears on holomoc.com, including categories that have no product yet.
         $structure = [
             'ai-solutions' => ['AI Solutions', ['ai-agents' => 'AI Agents', 'ai-integration' => 'AI Integration']],
-            'projection-mapping' => ['Projection Mapping', ['projection-mapping-1' => 'Projection Mapping', 'immersive-projection-1' => 'Immersive Projection', 'interactive-projection' => 'Interactive Projection']],
-            'display-content' => ['Display & Content', ['digital-signage' => 'Digital Signage', 'video-wall' => 'Video Wall', '3d-visualization' => '3D Visualization', 'content-production' => 'Content Production']],
-            'interactive-media' => ['Interactive Media', ['av-performance' => 'AV Performance', 'interactive-visual-arts' => 'Interactive Visual Arts']],
+            'projection-mapping' => ['Projection Mapping', ['projection-mapping-1' => 'Projection Mapping (Object & Stage)', 'immersive-projection-1' => 'Immersive Projection Mapping', 'interactive-projection' => 'Interactive Projection Mapping', 'av-performance' => 'DJ Performance Visuals']],
+            'display-content' => ['Display & Content', ['digital-signage' => 'Interactive Kiosk', 'video-wall' => 'Command Centre', '3d-visualization' => '3D Viz', 'content-production' => 'Content Production']],
+            'interactive-media' => ['Interactive Media', ['interactive-visual-arts' => 'Interactive Visual Arts']],
             'other-works' => ['Other Works', ['simulation-experiences' => 'Simulation Experiences', 'hardware-software-works' => 'Hardware & Software Works']],
         ];
         $so = 0;
@@ -68,7 +85,8 @@ class ImportLiveCatalog extends Command
             $section = Section::updateOrCreate(['slug' => $slug], ['name' => $name, 'order' => ++$so, 'status' => 1]);
             $co = 0;
             foreach ($cats as $cslug => $cname) {
-                Category::updateOrCreate(['section_id' => $section->id, 'slug' => $cslug], ['name' => $cname, 'order' => ++$co, 'status' => 1]);
+                // Content Production was taken off the menu: kept in the database, not shown.
+                Category::updateOrCreate(['section_id' => $section->id, 'slug' => $cslug], ['name' => $cname, 'order' => ++$co, 'status' => $cslug === 'content-production' ? 0 : 1]);
             }
         }
 
@@ -76,14 +94,15 @@ class ImportLiveCatalog extends Command
         foreach ($groups as $products) {
             foreach ($products as $p) {
                 $s = $p['category']['section'];
-                $section = Section::where('slug', $s['slug'])->firstOrFail();
                 $c = $p['category'];
+                // AV Performance moved to Projection Mapping; the old site still lists it under Interactive Media.
+                $section = Section::where('slug', $c['slug'] === 'av-performance' ? 'projection-mapping' : $s['slug'])->firstOrFail();
                 $cat = Category::where('section_id', $section->id)->where('slug', $c['slug'])->firstOrFail();
                 [$goal, $venue] = self::TAGS[$c['slug']] ?? [[], []];
 
                 $product = Product::updateOrCreate(['slug' => $p['slug']], [
-                    'category_id' => $cat->id, 'name' => str_replace(' - ', ': ', $p['name']), 'summary' => $p['summary'],
-                    'description' => $p['description'], 'status' => 1, 'publish_status' => 'published', 'published_at' => now(),
+                    'category_id' => $cat->id, 'name' => self::TITLES[$p['slug']] ?? str_replace(' - ', ': ', $p['name']), 'summary' => $p['summary'],
+                    'description' => $p['description'], 'status' => 1, 'publish_status' => $cat->status && !in_array($p['slug'], self::HIDDEN, true) ? 'published' : 'draft', 'published_at' => now(),
                     'tags' => ['goal' => $goal, 'venue' => $venue],
                 ]);
 
