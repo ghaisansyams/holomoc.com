@@ -13,15 +13,11 @@
     <div class="wrap">
         <h1 class="rv d1">{{ $section->name }}</h1>
         @if ($section->description)<p class="lede rv d2">{{ $section->description }}</p>@endif
-        <div class="cat-tabs rv d3">
-            @foreach ($top as $c)
-                <a class="chip" href="#cat-{{ $c->slug }}">{{ $c->name }}</a>
-            @endforeach
-        </div>
-        @include('catalog.partials.phead-meta', [
-            'stats' => [['n' => $products->count(), 'label' => $products->count() === 1 ? __('Solution') : __('Solutions')], ['n' => $top->count(), 'label' => __('Categories')]],
-            'primary' => ['href' => route('inquiry'), 'label' => __('Request a quote')],
-            'secondary' => $top->isNotEmpty() ? ['href' => '#cat-' . $top->first()->slug, 'label' => __('Browse the catalog')] : null,
+        @include('catalog.partials.phead-info', [
+            'hook' => \App\Support\Catalog::hook($section->slug),
+            'tiles' => \App\Support\Catalog::tiles($top, $products, fn ($c) => '#cat-' . $c->slug),
+            'primary' => ['href' => route('all-products'), 'label' => __('Browse the catalog')],
+            'secondary' => null,
         ])
         @include('catalog.partials.phead-photo', ['photo' => $photo, 'kind' => $kind])
     </div>

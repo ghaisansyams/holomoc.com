@@ -14,9 +14,11 @@
         <span class="eyebrow rv">{{ $section->name }}</span>
         <h1 class="rv d1">{{ $category->name }}</h1>
         @if ($category->description)<p class="lede rv d2">{{ $category->description }}</p>@endif
-        @include('catalog.partials.phead-meta', [
-            'stats' => [['n' => $products->count(), 'label' => $products->count() === 1 ? __('Solution') : __('Solutions')]],
-            'primary' => ['href' => route('inquiry'), 'label' => __('Request a quote')],
+        @php $others = $section->categories()->where('status', 1)->where('id', '!=', $category->id)->orderBy('order')->get(); $otherProducts = $others->isEmpty() ? collect() : \App\Models\Product::live()->with('images')->whereIn('category_id', $others->pluck('id'))->get(); @endphp
+        @include('catalog.partials.phead-info', [
+            'hook' => \App\Support\Catalog::hook($section->slug),
+            'tiles' => \App\Support\Catalog::tiles($others, $otherProducts, fn ($c) => route('products', [$section->slug, $c->slug])),
+            'primary' => ['href' => route('all-products'), 'label' => __('Browse the catalog')],
             'secondary' => ['href' => route('sections', $section->slug), 'label' => $section->name],
         ])
         @include('catalog.partials.phead-photo', ['photo' => $photo, 'kind' => $kind])
