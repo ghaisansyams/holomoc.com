@@ -164,6 +164,32 @@
       const l = getList();
       if (!l.some((x) => x.slug === pre)) { l.push({ slug: pre, name: form.dataset.productName, art: form.dataset.productArt, url: '', note: '' }); store.set(KEY, l); }
     }
+    /* services dropdown: each choice becomes a coloured chip inside the field, added to the right in the order picked */
+    const ms = form.querySelector('[data-ms]');
+    if (ms) {
+      const empty = ms.querySelector('[data-ms-empty]');
+      const chips = ms.querySelector('[data-ms-chips]');
+      const boxes = $$('input[type=checkbox]', ms);
+      let order = [];
+      const paint = () => {
+        order = order.filter((i) => boxes[i].checked);
+        boxes.forEach((b, i) => { if (b.checked && !order.includes(i)) order.push(i); });
+        empty.hidden = order.length > 0;
+        chips.innerHTML = order.map((i) => `<span class="svc-chip c${i % 10}" data-ms-off="${i}" title="${esc(chips.dataset.remove)}">${esc(boxes[i].nextElementSibling.textContent)}${I.x}</span>`).join('');
+      };
+      ms.addEventListener('change', paint);
+      chips.addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-ms-off]');
+        if (!chip) return;
+        e.preventDefault();                       // removing a chip must not open or close the list
+        e.stopPropagation();
+        boxes[+chip.dataset.msOff].checked = false;
+        paint();
+      });
+      document.addEventListener('click', (e) => { if (ms.open && !ms.contains(e.target)) ms.open = false; });
+      ms.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ms.open) { ms.open = false; ms.querySelector('summary').focus(); } });
+      paint();
+    }
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = form.querySelector('[type=submit]');
@@ -171,6 +197,8 @@
       const fd = new FormData(form);
       const items = getList();
       let msg = (fd.get('message') || '').toString().trim();
+      const services = fd.getAll('services[]');
+      if (msg && services.length) msg += '\n\nAsking about:\n' + services.map((x) => '- ' + x).join('\n');
       if (items.length) {
         msg += '\n\nSolutions of interest:\n' + items.map((x, i) => `${i + 1}. ${x.name}${x.note ? ' (' + x.note + ')' : ''}`).join('\n');
       }
@@ -193,7 +221,7 @@
     });
   }
 
-  /* ---------- search (⌘K) ---------- */
+  /* ---------- search (⌘S on Mac, Ctrl S on Windows and Linux) ---------- */
   const dlg = $('#search');
   if (dlg) {
     const data = window.__SEARCH || [];
@@ -209,9 +237,14 @@
     };
     const mark = () => $$('.s-item', list).forEach((el, i) => { el.setAttribute('aria-selected', i === sel); if (i === sel) el.scrollIntoView({ block: 'nearest' }); });
     const open = () => { closeAll(); dlg.showModal(); input.value = ''; draw(); input.focus(); };
+    // The label follows the visitor's keyboard: Command on a Mac, Ctrl everywhere else.
+    const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+    const keyLabel = isMac ? '⌘S' : 'Ctrl S';
+    $$('[data-search-kbd]').forEach((k) => { k.textContent = keyLabel; });
+    $$('[data-search-hint]').forEach((h) => { h.textContent = h.textContent.replace('⌘S', keyLabel); });
     $$('[data-open-search]').forEach((b) => b.addEventListener('click', open));
     document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : open(); }
+      if ((isMac ? e.metaKey : e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 's') { e.preventDefault(); dlg.open ? dlg.close() : open(); }
       else if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && !dlg.open) { e.preventDefault(); open(); }
     });
     input.addEventListener('input', draw);
@@ -321,6 +354,94 @@
       });
     });
   });
+
+  /* ---------- all products: section tabs and live search ---------- */
+  (() => {
+    const root = $('[data-allp]');
+    if (!root) return;
+    const items = $$('.allp-item', root);
+    const tabs = $$('[data-sectab]', root);
+    const q = $('[data-allp-q]', root);
+    const out = $('[data-allp-count]', root);
+    const none = $('[data-allp-empty]', root);
+    let sec = 'all';
+    const apply = () => {
+      const term = q.value.trim().toLowerCase();
+      let n = 0;
+      items.forEach((el) => {
+        const ok = (sec === 'all' || el.dataset.sec === sec) && (!term || el.dataset.q.includes(term));
+        el.hidden = !ok;
+        if (ok) n++;
+      });
+      out.textContent = n;
+      none.hidden = n > 0;
+    };
+    const pick = (slug) => {
+      sec = tabs.some((t) => t.dataset.sectab === slug) ? slug : 'all';
+      tabs.forEach((t) => t.setAttribute('aria-pressed', t.dataset.sectab === sec ? 'true' : 'false'));
+      apply();
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      pick(t.dataset.sectab);
+      history.replaceState(null, '', sec === 'all' ? location.pathname : '#' + sec);
+    }));
+    q.addEventListener('input', apply);
+    pick(location.hash.slice(1));
+  })();
+
+  /* ---------- language: one English source, the other nine languages translated automatically in the browser ---------- */
+  (() => {
+    const box = $('[data-langsel]');
+    if (!box) return;
+    const btn = $('[data-langsel-btn]', box);
+    const menu = $('.langsel-m', box);
+    const opts = $$('[data-lang]', box);
+    const host = location.hostname;
+    const named = host.indexOf('.') > 0 && !/^[\d.]+$/.test(host);
+    const current = () => { const m = document.cookie.match(/(?:^|; )googtrans=([^;]*)/); return m ? (decodeURIComponent(m[1]).split('/')[2] || 'en') : 'en'; };
+    const write = (v, days) => {
+      const exp = days ? '; max-age=' + days * 86400 : '; max-age=0';
+      document.cookie = 'googtrans=' + v + '; path=/' + exp;
+      if (named) document.cookie = 'googtrans=' + v + '; path=/; domain=.' + host.replace(/^www\./, '') + exp;
+    };
+    const show = (code) => {
+      const cur = opts.find((o) => o.dataset.lang === code) || opts[0];
+      opts.forEach((o) => o.setAttribute('aria-selected', o === cur ? 'true' : 'false'));
+      $('[data-langsel-flag]', box).src = cur.dataset.flag;
+      $('[data-langsel-code]', box).textContent = cur.dataset.short;
+    };
+    const engine = () => window.holoLang;
+    const toggle = (open) => {
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) (menu.querySelector('[aria-selected="true"]') || opts[0]).focus();
+    };
+    show(current());
+    /* warm the translator while the menu is open, so picking a language answers at once */
+    const warm = () => engine() && engine().load();
+    (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => setTimeout(warm, 800));
+    btn.addEventListener('pointerenter', warm);
+    btn.addEventListener('focus', warm);
+    btn.addEventListener('click', () => { warm(); toggle(menu.hidden); });
+    opts.forEach((o) => o.addEventListener('click', () => {
+      const c = o.dataset.lang;
+      toggle(false);
+      if (c === current()) return;
+      if (c === 'en') { write('', 0); location.reload(); return; }
+      write('/en/' + c, 365);
+      show(c);
+      if (engine()) engine().apply(c, (ok) => { if (!ok) location.reload(); });
+      else location.reload();
+    }));
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) { toggle(false); btn.focus(); }
+      const i = opts.indexOf(document.activeElement);
+      if (i < 0) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); opts[(i + 1) % opts.length].focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); opts[(i - 1 + opts.length) % opts.length].focus(); }
+    });
+    document.addEventListener('click', (e) => { if (!menu.hidden && !box.contains(e.target)) toggle(false); });
+  })();
 
   render();
 })();
