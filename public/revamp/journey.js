@@ -25,13 +25,75 @@
   draw();
 })();
 
-/* Our Journey: when the section reaches the top of the screen the page holds there, and every swipe or scroll gesture
-   moves exactly one year, however hard it is. Past the last year (or before the first) the page carries on.
-   With reduced motion or on a very short screen nothing is held: the years are swiped sideways instead. */
+/* What we are: the logo turns in 3D as the page scrolls past it. */
+(() => {
+  const stage = document.querySelector('[data-turn]');
+  if (!stage || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let queued = false;
+  const draw = () => {
+    queued = false;
+    const r = stage.parentElement.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+    stage.style.setProperty('--ry', ((p - 0.5) * 86).toFixed(2) + 'deg');
+    stage.style.setProperty('--rx', ((0.5 - p) * 30).toFixed(2) + 'deg');
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  draw();
+})();
+
+/* Future initiatives: the gallery moves with a swipe, a trackpad, a mouse drag, the arrow buttons or the arrow keys. */
+(() => {
+  const root = document.querySelector('[data-carousel]');
+  if (!root) return;
+  const track = root.querySelector('[data-carousel-track]');
+  const prev = root.querySelector('[data-carousel-prev]');
+  const next = root.querySelector('[data-carousel-next]');
+  const bar = root.querySelector('[data-carousel-bar]');
+  const step = () => {
+    const items = track.children;
+    return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : track.clientWidth;
+  };
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max - 2;
+    bar.style.width = Math.min(100, track.clientWidth / track.scrollWidth * 100) + '%';
+    bar.style.transform = 'translateX(' + (track.scrollLeft / track.clientWidth * 100) + '%)';
+  };
+  const go = (direction) => track.scrollBy({ left: direction * step(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  track.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    go(e.key === 'ArrowRight' ? 1 : -1);
+  });
+  /* drag with a mouse (touch screens already swipe by themselves) */
+  let from = null;
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    from = { x: e.clientX, left: track.scrollLeft };
+    track.classList.add('is-drag');
+    track.setPointerCapture(e.pointerId);
+  });
+  track.addEventListener('pointermove', (e) => { if (from) track.scrollLeft = from.left - (e.clientX - from.x); });
+  const drop = () => { from = null; track.classList.remove('is-drag'); };
+  track.addEventListener('pointerup', drop);
+  track.addEventListener('pointercancel', drop);
+  addEventListener('resize', update);
+  addEventListener('load', update);
+  update();
+})();
+
+/* Our Journey: the section stays on screen while the page scrolls and the timeline moves sideways with it.
+   Nothing blocks the scroll; it is just heavy: each year takes most of a screen of scrolling and the cards trail behind softly.
+   With reduced motion or on a very short screen the years are swiped sideways instead. */
 (() => {
   const root = document.querySelector('[data-journey]');
   if (!root) return;
-  const html = document.documentElement;
   const pin = root.querySelector('.jn-pin');
   const view = root.querySelector('[data-journey-view]');
   const track = root.querySelector('[data-journey-track]');
@@ -39,103 +101,74 @@
   const stops = [...track.children];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const last = stops.length - 1;
-  let top = 0, index = 0, locked = false, stepped = false, prevY = scrollY;
-  let ready = true, steppedAt = 0, quiet = 0, wheel = 0, from = null;
+  const WEIGHT = 0.85;      // screens of scrolling per year: higher is heavier
+  const SOFT = 0.075;       // how fast the cards catch up with the scroll: lower is heavier
+  let top = 0, distance = 1, offsets = [], x = 0, progress = 0, current = -1, running = false, pinned = false;
 
-  const start = () => Math.round(root.getBoundingClientRect().top + scrollY - top);
-  const jump = (y) => scrollTo({ top: y, behavior: 'instant' });
-
-  const show = (i) => {
-    index = Math.min(last, Math.max(0, i));
-    stops.forEach((s, n) => {
-      s.classList.toggle('is-past', n < index);
-      s.classList.toggle('is-now', n === index);
-    });
-    bar.style.transform = 'scaleX(' + (last ? index / last : 1) + ')';
-    if (!stepped) return;
-    const card = stops[index];
-    const max = Math.max(0, track.scrollWidth - view.clientWidth);
-    const x = Math.min(max, Math.max(0, card.offsetLeft - track.offsetLeft + card.offsetWidth / 2 - view.clientWidth / 2));
-    track.style.transform = 'translate3d(' + -x + 'px, 0, 0)';
-  };
-
-  const hold = (i) => {
-    locked = true;
-    from = null;                 // a finger already moving does not count as the next step
-    ready = false; wheel = 0; steppedAt = Date.now();
-    clearTimeout(quiet); quiet = setTimeout(() => { ready = true; }, 260);
-    html.classList.add('jn-locked');
-    jump(start());
-    show(i);
-  };
-  const release = (direction) => {
-    locked = false;
-    html.classList.remove('jn-locked');
-    const y = direction > 0 ? start() + root.offsetHeight : Math.max(0, start() - innerHeight * 0.9);
-    prevY = start();
-    scrollTo({ top: y, behavior: 'smooth' });
-  };
-  const step = (direction) => {
-    steppedAt = Date.now();
-    const next = index + direction;
-    if (next < 0 || next > last) release(direction); else show(next);
-  };
-
-  /* catch the section as it passes the top, from above or from below, however fast the page is moving */
-  addEventListener('scroll', () => {
-    const y = scrollY;
-    if (locked) { if (Math.abs(y - start()) > 1) jump(start()); return; }
-    if (stepped) {
-      const s = start();
-      if (prevY < s - 1 && y >= s - 1) { prevY = s; hold(0); return; }
-      if (prevY > s + 1 && y <= s + 1) { prevY = s; hold(last); return; }
+  const target = () => {
+    if (!pinned) {
+      const max = view.scrollWidth - view.clientWidth;
+      return max > 0 ? view.scrollLeft / max : 0;
     }
-    prevY = y;
-  }, { passive: true });
+    return Math.min(1, Math.max(0, (top - root.getBoundingClientRect().top) / distance));
+  };
+  const mark = (index) => {
+    if (index === current) return;
+    current = index;
+    stops.forEach((s, i) => {
+      s.classList.toggle('is-past', i < index);
+      s.classList.toggle('is-now', i === index);
+    });
+  };
+  /* where the track sits for a given progress: gliding from one centred card to the next */
+  const place = (p) => {
+    const at = p * last, i = Math.min(last - 1, Math.floor(at));
+    return last > 0 ? offsets[i] + (offsets[i + 1] - offsets[i]) * (at - i) : 0;
+  };
 
-  const elsewhere = (e) => e.target.closest && e.target.closest('.hc, .side, .drawer, dialog, [role="dialog"]');
+  const frame = () => {
+    const goal = target();
+    progress = pinned ? progress + (goal - progress) * SOFT : goal;
+    if (Math.abs(goal - progress) < 0.0004) progress = goal;
+    mark(Math.round(progress * last));
+    bar.style.transform = 'scaleX(' + progress + ')';
+    if (pinned) {
+      x = place(progress);
+      track.style.transform = 'translate3d(' + -x + 'px, 0, 0)';
+    }
+    if (progress !== goal) requestAnimationFrame(frame); else running = false;
+  };
+  const ask = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
 
-  addEventListener('wheel', (e) => {
-    if (!locked || elsewhere(e)) return;
-    e.preventDefault();
-    clearTimeout(quiet);
-    quiet = setTimeout(() => { ready = true; wheel = 0; }, 180);       // one trackpad flick = one step
-    if (!ready && Date.now() - steppedAt > 1100) ready = true;          // a wheel that keeps turning still moves on
-    if (!ready) return;
-    wheel += Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-    if (Math.abs(wheel) < 12) return;
-    const direction = Math.sign(wheel);
-    ready = false; wheel = 0;
-    step(direction);
-  }, { passive: false });
+  const measure = () => {
+    root.classList.remove('is-pinned');
+    root.style.height = '';
+    track.style.transform = '';
+    const header = document.querySelector('.topbar');
+    top = header ? header.offsetHeight : 0;
+    root.style.setProperty('--jn-top', top + 'px');
+    root.style.setProperty('--jn-h', (innerHeight - top) + 'px');
+    pinned = !still.matches && innerHeight >= 520 && last > 0;
+    if (pinned) {
+      root.classList.add('is-pinned');
+      // pin only if one screen can hold the whole card, otherwise the text would be cut off
+      if (pin.scrollHeight > pin.clientHeight + 4) { pinned = false; root.classList.remove('is-pinned'); }
+    }
+    if (pinned) {
+      view.scrollLeft = 0;
+      const max = Math.max(0, track.scrollWidth - view.clientWidth);
+      offsets = stops.map((c) => Math.min(max, Math.max(0, c.offsetLeft - track.offsetLeft + c.offsetWidth / 2 - view.clientWidth / 2)));
+      distance = Math.round(last * innerHeight * WEIGHT);
+      root.style.height = (pin.offsetHeight + distance) + 'px';
+      progress = target();
+    }
+    current = -1;
+    running = false;
+    ask();
+  };
 
-  addEventListener('touchstart', (e) => {
-    from = locked && !elsewhere(e) ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
-  }, { passive: true });
-  addEventListener('touchmove', (e) => { if (locked && !elsewhere(e) && e.cancelable) e.preventDefault(); }, { passive: false });
-  addEventListener('touchend', (e) => {
-    if (!locked || !from) return;
-    const dx = from.x - e.changedTouches[0].clientX, dy = from.y - e.changedTouches[0].clientY;
-    const d = Math.abs(dy) > Math.abs(dx) ? dy : dx;
-    from = null;
-    if (Math.abs(d) > 30 && Date.now() - steppedAt > 320) step(Math.sign(d));
-  }, { passive: true });
-
-  addEventListener('keydown', (e) => {
-    if (!locked || elsewhere(e) || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-    if (e.key === 'Escape') { release(1); return; }
-    const direction = ['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key) ? 1 : ['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key) ? -1 : 0;
-    if (!direction || (e.key === ' ' && e.target.tagName === 'BUTTON')) return;
-    e.preventDefault();
-    if (!e.repeat) step(direction);
-  });
-
-  /* swiping sideways when the page is not held */
-  view.addEventListener('scroll', () => {
-    if (stepped) { view.scrollLeft = 0; return; }
-    const max = view.scrollWidth - view.clientWidth;
-    show(max > 0 ? Math.round(view.scrollLeft / max * last) : 0);
-  }, { passive: true });
+  addEventListener('scroll', ask, { passive: true });
+  view.addEventListener('scroll', ask, { passive: true });
 
   /* tap or click a photo to see it large */
   const pop = root.querySelector('[data-journey-pop]');
@@ -148,19 +181,6 @@
     pop.addEventListener('click', (e) => { if (e.target === pop || e.target.closest('button')) pop.close(); });
   }
 
-  const measure = () => {
-    const header = document.querySelector('.topbar');
-    top = header ? header.offsetHeight : 0;
-    root.style.setProperty('--jn-top', top + 'px');
-    root.style.setProperty('--jn-h', (innerHeight - top) + 'px');
-    stepped = !still.matches && innerHeight >= 520;
-    root.classList.toggle('is-stepped', stepped);
-    if (stepped && pin.scrollHeight > pin.clientHeight + 4) { stepped = false; root.classList.remove('is-stepped'); }
-    if (!stepped) { track.style.transform = ''; if (locked) { locked = false; html.classList.remove('jn-locked'); } }
-    else view.scrollLeft = 0;
-    show(index);
-    if (locked) jump(start()); else prevY = scrollY;
-  };
   let width = innerWidth, height = innerHeight;
   addEventListener('resize', () => {
     // phones resize while scrolling (address bar): only a real change needs a new measure
