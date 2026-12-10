@@ -114,10 +114,14 @@ Route::get('/game/{slug}', ['App\Http\Controllers\GameController', 'gameDetail']
 Route::get('/equipments', ['App\Http\Controllers\EquipmentController', 'equipments'])->name('equipments');
 Route::get('/equipment/{slug}', ['App\Http\Controllers\EquipmentController', 'equipmentDetail'])->name('equipment-detail');
 
+Route::get('/all-products', ['App\Http\Controllers\CatalogController', 'allProducts'])->name('all-products');
+Route::get('/about-us', ['App\Http\Controllers\CatalogController', 'about'])->name('about');
 Route::get('/articles', ['App\Http\Controllers\CatalogController', 'articles'])->name('articles');
 Route::get('/article/{slug}', ['App\Http\Controllers\CatalogController', 'article'])->name('article-detail');
 Route::get('/lang/{locale}', ['App\Http\Controllers\CatalogController', 'lang'])->whereIn('locale', ['en', 'id'])->name('lang');
 Route::get('/cms-preview/{mode}', ['App\Http\Controllers\CatalogController', 'preview'])->whereIn('mode', ['on', 'off'])->middleware('auth')->name('cms-preview');
+
+Route::post('/chat', ['App\Http\Controllers\ChatController', 'send'])->middleware('throttle:8,1')->name('chat');
 
 Route::get('inquiry', ['App\Http\Controllers\CatalogController', 'inquiry'])->name('inquiry');
 Route::post('/inquiry/submit', ['App\Http\Controllers\IndexController', 'submit'])->name('inquiry-submit');

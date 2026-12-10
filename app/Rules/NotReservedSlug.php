@@ -36,6 +36,9 @@ class NotReservedSlug implements ValidationRule
         'digital-product-checkout',
         'storage',
         'lang',
+        'all-products',
+        'about-us',
+        'chat',
         'vendor',
     ];
 

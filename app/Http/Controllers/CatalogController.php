@@ -94,9 +94,14 @@ class CatalogController extends Controller
     public function category($section, $category)
     {
         $section = Section::where('slug', $section)->where('status', 1)->firstOrFail();
-        $category = Category::where('slug', $category)->where('section_id', $section->id)->where('status', 1)->firstOrFail();
+        $found = Category::where('slug', $category)->where('section_id', $section->id)->where('status', 1)->first();
+        if (!$found) return $this->moved($category);
+        $category = $found;
         $ids = Category::where('parent_id', $category->id)->where('status', 1)->pluck('id')->push($category->id);
         $products = $this->products()->whereIn('category_id', $ids)->with(['category.section', 'images'])->orderBy('name')->get();
+
+        // Only one product here: go straight to it. From two products on, the visitor chooses on the category page.
+        if ($products->count() === 1 && !Cms::previewing()) return redirect()->to($products->first()->url());
 
         return view('catalog.category', compact('section', 'category', 'products'));
     }
@@ -104,7 +109,9 @@ class CatalogController extends Controller
     public function productDetail($section, $category, $slug)
     {
         $section = Section::where('slug', $section)->firstOrFail();
-        $category = Category::where('slug', $category)->where('section_id', $section->id)->firstOrFail();
+        $found = Category::where('slug', $category)->where('section_id', $section->id)->first();
+        if (!$found) return $this->moved($category, $slug);
+        $category = $found;
         $product = $this->products()->where('slug', $slug)->where('category_id', $category->id)->with(['category.section', 'images'])->firstOrFail();
 
         $ms = Microsite::forProduct($product, Cms::previewing());
@@ -116,6 +123,33 @@ class CatalogController extends Controller
             ->limit(3)->get();
 
         return view('catalog.product', compact('section', 'category', 'product', 'ms', 'related'));
+    }
+
+    /** A category that was moved to another section: send old links to its new address. */
+    private function moved(string $category, ?string $product = null)
+    {
+        $now = Category::where('slug', $category)->where('status', 1)->whereHas('section', fn ($q) => $q->where('status', 1))->with('section')->get();
+        abort_unless($now->count() === 1, 404);
+        $section = $now->first()->section->slug;
+
+        return redirect()->route($product ? 'product-detail' : 'products', array_filter([$section, $category, $product]), 301);
+    }
+
+    /** Every published product from every section and category on one page, with a section filter and search. */
+    public function allProducts()
+    {
+        $products = $this->products()->with(['category.section', 'images'])->get()
+            ->filter(fn ($p) => $p->category?->section)
+            ->sort(fn ($a, $b) => [$a->category->section->order, $a->category->order, $a->name] <=> [$b->category->section->order, $b->category->order, $b->name])
+            ->values();
+
+        $sections = Section::where('status', 1)->orderBy('order')->get()
+            ->map(fn ($s) => (object) ['slug' => $s->slug, 'name' => $s->name, 'count' => $products->where('category.section_id', $s->id)->count()])
+            ->filter(fn ($s) => $s->count > 0)->values();
+
+        $categoryCount = $products->pluck('category_id')->unique()->count();
+
+        return view('catalog.all-products', compact('products', 'sections', 'categoryCount'));
     }
 
     public function articles(Request $request)
@@ -145,6 +179,11 @@ class CatalogController extends Controller
     {
         $s = Setting::where('status', 1)->latest()->first();
         abort_if($s && isset($s->show_articles) && !$s->show_articles, 404);
+    }
+
+    public function about()
+    {
+        return view('catalog.about', ['page' => Cms::doc('about')]);
     }
 
     public function clients()
