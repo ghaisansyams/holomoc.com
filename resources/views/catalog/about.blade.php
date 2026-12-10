@@ -2,7 +2,6 @@
 @php
     use App\Support\Cms; use App\Support\CmsDefaults; use App\Support\Icon;
     $sample = CmsDefaults::about();
-    $points = array_values(array_filter(array_map('trim', preg_split('/(?<=[.!?])\s+/', trim($page['mission'])))));
     $isLorem = fn ($t) => str_starts_with(trim((string) $t), 'Lorem ipsum');
 @endphp
 @section('title', __('About Us'))
@@ -27,13 +26,31 @@
     </div>
 </header>
 
-{{-- 2. What we are --}}
+{{-- 2. What we are: the logo on a card that turns in 3D with the scroll, the company beside it (the layout of spero.id) --}}
 <section class="sec">
     <div class="wrap">
         <span class="eyebrow" data-fade>{{ $page['what_title'] }}</span>
-        <p class="ab-statement" data-fade>{{ $page['statement'] }}</p>
-        <div class="ab-story" data-fade>
-            @foreach (preg_split('/\R{2,}/', trim($page['story'])) as $para)<p>{{ $para }}</p>@endforeach
+        <div class="wa">
+            <div class="wa-card" data-fade>
+                <div class="wa-stage" data-turn style="--mark: url('{{ asset('h.png') }}')" role="img" aria-label="Holomoc">
+                    <i class="wa-ring r1"></i><i class="wa-ring r2"></i><i class="wa-ring r3"></i>
+                    <div class="wa-mark">@for ($i = 11; $i >= 0; $i--)<i style="--i: {{ $i }}" @class(['is-face' => $i === 0])></i>@endfor</div>
+                    <div class="wa-name notranslate" translate="no">
+                        <img class="only-dark" src="{{ asset('revamp/holomoc-white.svg') }}" alt="" width="200" height="26">
+                        <img class="only-light" src="{{ asset('revamp/holomoc-ink.svg') }}" alt="" width="200" height="26">
+                        <small>{{ config('holomoc.tagline') }}</small>
+                    </div>
+                </div>
+            </div>
+            <div class="wa-copy" data-fade>
+                <div class="wa-word">
+                    <img class="only-dark" src="{{ asset('revamp/holomoc-white.svg') }}" alt="Holomoc" width="340" height="44">
+                    <img class="only-light" src="{{ asset('revamp/holomoc-ink.svg') }}" alt="Holomoc" width="340" height="44">
+                </div>
+                <p class="wa-lead">{{ $page['statement'] }}</p>
+                @foreach (preg_split('/\R{2,}/', trim($page['story'])) as $para)<p class="wa-text">{{ $para }}</p>@endforeach
+                <div class="wa-since" aria-label="{{ $page['since_from'] }} {{ $page['since_to'] }}"><b>{{ $page['since_from'] }}</b><i aria-hidden="true"></i><b>{{ $page['since_to'] }}</b></div>
+            </div>
         </div>
         <ul class="ab-areas">
             @foreach ($page['categories'] as $c)
@@ -74,18 +91,22 @@
 </section>
 @endif
 
-{{-- 4. Vision & Mission --}}
+{{-- 4. Vision & Mission: a large heading, then two numbered cards side by side (the layout of spero.id) --}}
 <section class="sec">
     <div class="wrap">
         <span class="eyebrow" data-fade>{{ $page['vm_title'] }}</span>
-        <div class="ab-vision" data-fade>
-            <h2>{{ __('Vision') }}@if ($page['vision'] === $sample['vision'])<span class="au-draft">{{ __('Sample text') }}</span>@endif</h2>
-            <p>{{ $page['vision'] }}</p>
+        <h2 class="vm-heading" data-fade>{{ $page['vm_heading'] }}</h2>
+        <div class="vm-grid">
+            @foreach (['vision' => __('Vision'), 'mission' => __('Mission')] as $key => $label)
+                <article class="vm-card {{ $loop->first ? 'is-first' : '' }}" data-fade>
+                    <span class="vm-no" aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                    <h3>{{ $label }}</h3>
+                    <i class="vm-rule" aria-hidden="true"></i>
+                    <p>{{ $page[$key] }}</p>
+                    @if ($page[$key] === $sample[$key])<span class="au-draft">{{ __('Sample text') }}</span>@endif
+                </article>
+            @endforeach
         </div>
-        <h2 class="ab-mhead" data-fade>{{ __('Mission') }}@if ($page['mission'] === $sample['mission'])<span class="au-draft">{{ __('Sample text') }}</span>@endif</h2>
-        <ol class="ab-mission">
-            @foreach ($points as $m)<li data-fade><span>{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><p>{{ $m }}</p></li>@endforeach
-        </ol>
     </div>
 </section>
 
@@ -94,12 +115,15 @@
 <section class="sec au-flush">
     <div class="wrap">
         <div class="sec-head" data-fade><span class="eyebrow">{{ $page['team_intro'] }}</span><h2 class="h-2">{{ $page['team_title'] }}</h2></div>
-        @php $n = count($page['team']); @endphp
-        <ul class="ab-team {{ $n === 7 ? '' : 'is-even' }}" style="--cols: {{ $n <= 4 ? $n : ($n % 3 === 0 ? 3 : 4) }}">
+        {{-- cards as on spero.id: a short accent line, a rounded photo, the name and a motto. No job titles. --}}
+        <ul class="tm-grid">
             @foreach ($page['team'] as $m)
                 <li data-fade>
-                    <img src="{{ Cms::img($m['image'] ?? '', asset('revamp/team-dummy.svg')) }}" alt="{{ $m['name'] }}" width="400" height="480" loading="lazy">
-                    <h3 class="notranslate" translate="no">{{ $m['name'] }}</h3>
+                    <article class="tm-card">
+                        <div class="tm-photo"><img src="{{ Cms::img($m['image'] ?? '', asset('revamp/team-dummy.svg')) }}" alt="{{ $m['name'] }}" width="124" height="124" loading="lazy"></div>
+                        <h3 class="notranslate" translate="no">{{ $m['name'] }}</h3>
+                        @if (!empty($m['quote']))<p class="tm-quote">{{ $m['quote'] }}</p>@endif
+                    </article>
                 </li>
             @endforeach
         </ul>
@@ -107,21 +131,33 @@
 </section>
 @endif
 
-{{-- 6. Our Future Initiatives --}}
+{{-- 6. Our Future Initiatives: a gallery to swipe or step through, each photo with its title and subtitle underneath --}}
+@if (!empty($page['future']))
 <section class="sec au-flush">
     <div class="wrap">
-        <div class="sec-head" data-fade><h2 class="h-2">{{ $page['future_title'] }}</h2></div>
-        <article class="ab-lab" data-fade>
-            <img src="{{ Cms::img($page['lab_image'], asset('revamp/hero/hero-warehouse.jpg')) }}" alt="{{ $page['lab_name'] }}" width="1600" height="900" loading="lazy">
-            <div class="ab-lab-body">
-                <h3 class="notranslate" translate="no">{{ $page['lab_name'] }}</h3>
-                <p>{{ $page['lab_text'] }}</p>
-                @if (!empty($page['lab_items']))<ul class="notranslate" translate="no">@foreach ($page['lab_items'] as $i)<li>{{ $i }}</li>@endforeach</ul>@endif
-                @if (!empty($page['lab_url']))<a class="btn btn-p" href="{{ $page['lab_url'] }}" target="_blank" rel="noopener">{{ __('Visit :name', ['name' => $page['lab_name']]) }} {{ Icon::svg('arrow', 18) }}</a>@endif
+        <div class="cr" data-carousel data-fade>
+            <div class="cr-head">
+                <h2 class="h-2">{{ $page['future_title'] }}@if ($page['future'] === $sample['future'])<span class="au-draft">{{ __('Sample text') }}</span>@endif</h2>
+                <div class="cr-nav">
+                    <button type="button" class="iconbtn cr-prev" data-carousel-prev aria-label="{{ __('Previous') }}">{{ Icon::svg('arrow', 18) }}</button>
+                    <button type="button" class="iconbtn" data-carousel-next aria-label="{{ __('Next') }}">{{ Icon::svg('arrow', 18) }}</button>
+                </div>
             </div>
-        </article>
+            <ul class="cr-track" data-carousel-track tabindex="0" aria-label="{{ $page['future_title'] }}">
+                @foreach ($page['future'] as $it)
+                    <li class="cr-item">
+                        <figure>
+                            <div class="cr-photo"><img src="{{ Cms::img($it['image'], asset('revamp/hero/hero-showroom.jpg')) }}" alt="{{ $it['title'] }}" width="960" height="640" loading="lazy" draggable="false"></div>
+                            <figcaption><h3>{{ $it['title'] }}</h3><p @if ($isLorem($it['text'])) class="notranslate" translate="no" @endif>{{ $it['text'] }}</p></figcaption>
+                        </figure>
+                    </li>
+                @endforeach
+            </ul>
+            <div class="cr-bar" aria-hidden="true"><i data-carousel-bar></i></div>
+        </div>
     </div>
 </section>
+@endif
 <div style="height:24px"></div>
 @endsection
 
