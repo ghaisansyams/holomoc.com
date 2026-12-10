@@ -14,12 +14,14 @@
         <span>Site content</span>
     </a>
 </li>
+@unless (config('holomoc.auto_translate'))
 <li class="sidebar-item {{ Route::is('admin.translations.*') ? 'active' : '' }}">
     <a href="{{ route('admin.translations.index') }}" class="sidebar-link" title="Translations">
         <i class="bi bi-translate"></i>
         <span>Translations</span>
     </a>
 </li>
+@endunless
 <li class="sidebar-item {{ Route::is('admin.media.*') ? 'active' : '' }}">
     <a href="{{ route('admin.media.index') }}" class="sidebar-link" title="Media library">
         <i class="bi bi-images"></i>

@@ -15,10 +15,10 @@
             @else<span class="dot"></span>Draft only @endif
         </p>
         @php $idRow = $idRows[$key . ':id'] ?? null; @endphp
-        <p class="small mb-3 text-muted">Indonesian version: @if ($idRow?->published)published @elseif ($idRow)draft only @else<em>not written yet, visitors see English</em>@endif</p>
+        @unless (config('holomoc.auto_translate'))<p class="small mb-3 text-muted">Indonesian version: @if ($idRow?->published)published @elseif ($idRow)draft only @else<em>not written yet, visitors see English</em>@endif</p>@endunless
         <div class="d-flex gap-2 mt-auto flex-wrap">
             <a class="btn btn-primary" href="{{ route('admin.cms.edit', $key) }}">Edit in English</a>
-            <a class="btn btn-outline-primary" href="{{ route('admin.cms.edit', [$key, 'lang' => 'id']) }}">Edit in Indonesian</a>
+        @unless (config('holomoc.auto_translate'))<a class="btn btn-outline-primary" href="{{ route('admin.cms.edit', [$key, 'lang' => 'id']) }}">Edit in Indonesian</a>@endunless
         </div>
     </div></div></div>
 @endforeach

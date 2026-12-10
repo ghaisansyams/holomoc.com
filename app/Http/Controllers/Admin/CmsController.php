@@ -19,12 +19,14 @@ class CmsController extends Controller
         'home' => ['Homepage', 'Hero, section order and visibility, featured products, services, contact call out.', '/'],
         'nav' => ['Navigation', 'The left sidebar: order, labels, icons, nesting, and where each item points.', '/'],
         'brand' => ['Site & brand', 'Logo, favicon, colours, fonts, footer, social links and SEO defaults.', '/'],
+        'about' => ['About Us page', 'Company profile, how we work, vision, mission and team.', '/about-us'],
         'contact' => ['Contact page', 'Headline, intro and "what happens next" steps of the Get In Touch page.', '/inquiry'],
     ];
 
     private function lang(Request $request): string
     {
         $l = $request->query('lang', 'en');
+        if (config('holomoc.auto_translate')) return 'en';
         return array_key_exists($l, SetLocale::LOCALES) ? $l : 'en';
     }
 
@@ -44,7 +46,7 @@ class CmsController extends Controller
         return view('admin.cms.editor', [
             'key' => $key,
             'lang' => $lang,
-            'langs' => SetLocale::LOCALES,
+            'langs' => config('holomoc.auto_translate') ? ['en' => 'English'] : SetLocale::LOCALES,
             'title' => self::DOCS[$key][0],
             'blurb' => self::DOCS[$key][1],
             'previewTo' => self::DOCS[$key][2],

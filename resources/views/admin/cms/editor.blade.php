@@ -6,11 +6,13 @@
     <h3>{{ $title }}</h3>
     <p class="text-subtitle text-muted">{{ $blurb }}</p>
 </div>
+@if (count($langs) > 1)
 <ul class="nav nav-pills mb-3">
     @foreach ($langs as $code => $label)
         <li class="nav-item"><a class="nav-link {{ $lang === $code ? 'active' : '' }}" href="{{ route('admin.cms.edit', [$key, 'lang' => $code]) }}">{{ $label }}</a></li>
     @endforeach
 </ul>
+@endif
 @if ($state['fallback'])
     <div class="alert alert-info py-2">No {{ $langs[$lang] }} version has been saved yet, so visitors currently see the English one. The fields below start from the built in {{ $langs[$lang] }} text. Edit and publish to create it.</div>
 @endif

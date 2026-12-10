@@ -18,6 +18,7 @@ class MicrositeController extends Controller
     private function lang(Request $request): string
     {
         $l = $request->query('lang', 'en');
+        if (config('holomoc.auto_translate')) return 'en';
         return array_key_exists($l, \App\Http\Middleware\SetLocale::LOCALES) ? $l : 'en';
     }
 
@@ -34,7 +35,7 @@ class MicrositeController extends Controller
 
         return view('admin.microsite', [
             'lang' => $lang,
-            'langs' => \App\Http\Middleware\SetLocale::LOCALES,
+            'langs' => config('holomoc.auto_translate') ? ['en' => 'English'] : \App\Http\Middleware\SetLocale::LOCALES,
             'product' => $product,
             'data' => ['blocks' => $ms['blocks']],
             'schema' => Microsite::schema(),

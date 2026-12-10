@@ -6,12 +6,16 @@
     <h3>{{ $product->name }}</h3>
     <p class="text-subtitle text-muted">{{ $product->category?->section?->name }} / {{ $product->category?->name }} · <a href="{{ route('admin.product.index') }}">back to products</a></p>
 </div>
+@if (count($langs) > 1)
 <ul class="nav nav-pills mb-3">
     @foreach ($langs as $code => $label)
         <li class="nav-item"><a class="nav-link {{ $lang === $code ? 'active' : '' }}" href="{{ route('admin.product.microsite', [$product, 'lang' => $code]) }}">{{ $label }}</a></li>
     @endforeach
+    @unless (config('holomoc.auto_translate'))
     <li class="nav-item ms-auto"><a class="btn btn-sm btn-outline-secondary" href="{{ route('admin.translations.index', ['tab' => 'products']) }}">Translate name, summary and SEO</a></li>
+    @endunless
 </ul>
+@endif
 @if ($lang !== 'en')
     <div class="alert alert-info py-2">You are editing the {{ $langs[$lang] }} sections of this page. Until you save here, {{ $langs[$lang] }} visitors see the English sections.</div>
 @endif

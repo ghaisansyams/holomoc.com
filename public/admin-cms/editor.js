@@ -209,7 +209,9 @@
     var count = el('span', 'badge bg-secondary ms-2', rows.length); head.firstChild.appendChild(count);
     var ul = el('div', 'cl-list');
     function title(row, i) {
-      var v = row[f.tk || 'title']; return (v && String(v).trim()) || (f.l ? f.l.replace(/s$/, '') : 'Item') + ' ' + (i + 1);
+      var v = row[f.tk || 'title'];
+      if (f.f === '@nav' && !(v && String(v).trim())) v = ((self.ctx.refs || {})[row.type] || {})[row.ref] || (row.type === 'sections' ? 'New sections (automatic)' : '');
+      return (v && String(v).trim()) || (f.l ? f.l.replace(/s$/, '') : 'Item') + ' ' + (i + 1);
     }
     function build() {
       ul.innerHTML = ''; count.textContent = rows.length;
@@ -220,6 +222,16 @@
         var tt = h.querySelector('.cl-t'); tt.textContent = title(row, i);
         var del = el('button', 'btn btn-sm btn-outline-danger', 'Remove'); del.type = 'button';
         del.addEventListener('click', function () { confirmDo('Remove "' + title(row, i) + '"?', function () { rows.splice(rows.indexOf(row), 1); build(); self.changed(); }); });
+        if (f.f === '@nav') {
+          var sw = el('label', 'form-check form-switch m-0 cb-on'); var cb = el('input', 'form-check-input'); cb.type = 'checkbox'; cb.checked = row.visible !== false;
+          r.classList.toggle('off', row.visible === false);
+          cb.addEventListener('change', function () {
+            row.visible = cb.checked; r.classList.toggle('off', !cb.checked);
+            if (built) { body.innerHTML = ''; self.renderFields(sub, row, body, depth + 1); }
+            self.changed();
+          });
+          sw.appendChild(cb); sw.appendChild(el('span', 'small', 'Visible')); h.appendChild(sw);
+        }
         h.appendChild(del);
         var body = el('div', 'cl-rb'); body.hidden = true;
         var built = false;
