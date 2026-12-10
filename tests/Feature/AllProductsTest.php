@@ -39,11 +39,13 @@ class AllProductsTest extends TestCase
             ->assertSee('data-sectab="display"', false)->assertSee('data-sectab="projection"', false);
     }
 
-    public function test_the_section_banner_button_opens_the_full_catalog(): void
+    public function test_there_is_no_browse_the_catalog_button_any_more(): void
     {
         $this->product('display', 'Kiosk');
 
-        $this->get('/display')->assertOk()->assertSee(route('all-products'), false)->assertSee('Browse the catalog');
+        $this->get('/display')->assertOk()->assertDontSee('Browse the catalog');
+        $this->get('/')->assertOk()->assertDontSee('Browse the catalog')->assertSee('Portfolio')->assertSee(route('portfolio'), false);
+        $this->get('/portfolio')->assertOk()->assertSee('Planetarium Jakarta');
     }
 
     public function test_the_all_products_address_cannot_be_taken_by_a_section(): void
