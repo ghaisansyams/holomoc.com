@@ -40,6 +40,77 @@
             if (rail && innerWidth >= 1024) r.classList.add('is-rail');
         })();
     </script>
+    @if (config('holomoc.auto_translate'))
+    <script>
+        /* Translation engine. Loads the translator at the top of the page, so the chosen language appears
+           without a visible English flash: the page is held back for a moment and revealed once translated. */
+        (function () {
+            var r = document.documentElement, LANGS = '{{ implode(',', array_column(config('holomoc.languages'), 'code')) }}';
+            var m = document.cookie.match(/(?:^|; )googtrans=([^;]*)/);
+            var code = m ? (decodeURIComponent(m[1]).split('/')[2] || 'en') : 'en';
+            var ready = false, started = false, queue = [], timer = null, hardStop = null, obs = null;
+
+            function reveal() {
+                clearTimeout(timer); clearTimeout(hardStop);
+                if (obs) { obs.disconnect(); obs = null; }
+                r.classList.remove('gt-wait');
+            }
+            function hold() {
+                r.classList.add('gt-wait');
+                clearTimeout(hardStop);
+                hardStop = setTimeout(reveal, 3500);
+                if (obs || !window.MutationObserver) return;
+                obs = new MutationObserver(function (list) {
+                    for (var i = 0; i < list.length; i++) {
+                        var rec = list[i], hit = rec.type === 'characterData';
+                        for (var j = 0; !hit && j < rec.addedNodes.length; j++) hit = rec.addedNodes[j].nodeName === 'FONT';
+                        if (hit) { clearTimeout(timer); timer = setTimeout(reveal, 280); break; }
+                    }
+                });
+                var attach = function () { obs && obs.observe(document.body, { childList: true, subtree: true, characterData: true }); };
+                if (document.body) attach(); else document.addEventListener('DOMContentLoaded', attach);
+            }
+            function load(cb) {
+                if (ready) { cb && cb(); return; }
+                if (cb) queue.push(cb);
+                if (started) return;
+                started = true;
+                window.googleTranslateElementInit = function () {
+                    var go = function () {
+                        new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: LANGS, autoDisplay: false }, 'google_translate_element');
+                        ready = true;
+                        var q = queue; queue = [];
+                        q.forEach(function (f) { f(); });
+                    };
+                    if (document.getElementById('google_translate_element')) go(); else document.addEventListener('DOMContentLoaded', go);
+                };
+                var s = document.createElement('script');
+                s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+                s.async = true;
+                s.onerror = reveal;
+                document.head.appendChild(s);
+            }
+            /* switch language in place, no page reload; done(false) when the translator could not be reached */
+            function apply(c, done) {
+                hold();
+                load(function () {
+                    var tries = 0, iv = setInterval(function () {
+                        var sel = document.querySelector('select.goog-te-combo');
+                        if (sel) {
+                            clearInterval(iv);
+                            if (sel.value !== c) { sel.value = c; sel.dispatchEvent(new Event('change')); }
+                            done && done(true);
+                        } else if (++tries > 60) { clearInterval(iv); reveal(); done && done(false); }
+                    }, 50);
+                });
+            }
+            window.holoLang = { load: load, apply: apply, code: code };
+            if (code !== 'en') { hold(); load(); }
+        })();
+    </script>
+    <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://translate.google.com" crossorigin>
+    @endif
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     @php $fontQ = $fontB === $fontD ? 'family=' . str_replace(' ', '+', $fontB) . ':opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700' : 'family=' . str_replace(' ', '+', $fontB) . ':wght@400;500;600&family=' . str_replace(' ', '+', $fontD) . ':wght@500;600;700'; @endphp
@@ -73,7 +144,7 @@
         </div>
 
         <button class="side-find" data-open-search aria-label="{{ __('Search solutions') }}">
-            {{ Icon::svg('search', 18) }}<span>{{ __('Search solutions') }}</span><kbd>⌘K</kbd>
+            {{ Icon::svg('search', 18) }}<span>{{ __('Search solutions') }}</span><kbd data-search-kbd>⌘S</kbd>
         </button>
 
         <nav aria-label="{{ __('Main') }}">
@@ -81,11 +152,6 @@
         </nav>
 
         <div class="side-foot">
-            <div class="cta-card">
-                <b>{{ __('Have a venue in mind?') }}</b>
-                <p>{{ __('Share the space and the goal and we will get back to you.') }}</p>
-                <a class="btn btn-p btn-s" href="{{ route('inquiry') }}" style="width:100%">{{ __('Request a quote') }}</a>
-            </div>
             <div class="foot-row">
                 <button class="nv" data-theme-toggle aria-label="{{ __('Toggle light and dark mode') }}" title="{{ __('Toggle theme') }}">
                     <span class="only-dark">{{ Icon::svg('sun') }}</span><span class="only-light">{{ Icon::svg('moon') }}</span>
@@ -99,18 +165,34 @@
     <div class="col">
         <header class="topbar">
             <button class="iconbtn menu-btn" id="menuBtn" aria-label="{{ __('Open menu') }}" aria-expanded="false" aria-controls="side">{{ Icon::svg('menu', 20) }}</button>
-            <nav class="crumbs" aria-label="{{ __('Breadcrumb') }}">@yield('crumbs')</nav>
+            @hasSection('crumbs')<nav class="crumbs" aria-label="{{ __('Breadcrumb') }}">@yield('crumbs')</nav>@endif
             <div class="top-right">
                 <button class="iconbtn" data-open-search aria-label="{{ __('Search') }}">{{ Icon::svg('search', 18) }}</button>
                 <button class="iconbtn" data-theme-toggle aria-label="{{ __('Toggle light and dark mode') }}">
                     <span class="only-dark">{{ Icon::svg('sun', 18) }}</span><span class="only-light">{{ Icon::svg('moon', 18) }}</span>
                 </button>
                 <button class="iconbtn" data-open-drawer aria-label="{{ __('Open shortlist') }}">{{ Icon::svg('bag', 18) }}<span class="badge-n" data-shortlist-count hidden>0</span></button>
+                @if (config('holomoc.auto_translate'))
+                <div class="langsel notranslate" translate="no" data-langsel>
+                    <button type="button" class="langsel-b" data-langsel-btn aria-haspopup="listbox" aria-expanded="false" aria-label="{{ __('Language') }}" title="{{ __('Language') }}">
+                        <img class="fl" src="{{ asset('revamp/flags/gb.svg') }}" alt="" width="22" height="16" data-langsel-flag>
+                        <span class="lc" data-langsel-code>EN</span>
+                        <span class="chv">{{ Icon::svg('chevron', 14) }}</span>
+                    </button>
+                    <ul class="langsel-m" role="listbox" aria-label="{{ __('Language') }}" hidden>
+                        @foreach (config('holomoc.languages') as $l)
+                            <li role="presentation"><button type="button" role="option" lang="{{ $l['code'] }}" data-lang="{{ $l['code'] }}" data-flag="{{ asset('revamp/flags/' . $l['flag']) }}" data-short="{{ $l['short'] }}" aria-selected="{{ $l['code'] === 'en' ? 'true' : 'false' }}"><img class="fl" src="{{ asset('revamp/flags/' . $l['flag']) }}" alt="" width="22" height="16" loading="lazy"><span>{{ $l['name'] }}</span></button></li>
+                        @endforeach
+                    </ul>
+                </div>
+                <div id="google_translate_element" class="notranslate" hidden></div>
+                @else
                 <div class="lang" role="group" aria-label="{{ __('Language') }}">
                     @foreach (\App\Http\Middleware\SetLocale::LOCALES as $code => $name)
                         <a href="{{ route('lang', $code) }}" lang="{{ $code }}" hreflang="{{ $code }}" title="{{ $name }}" @if (app()->getLocale() === $code) aria-current="true" @endif>{{ strtoupper($code) }}</a>
                     @endforeach
                 </div>
+                @endif
                 <a class="btn btn-p btn-s" href="{{ route('inquiry') }}">{{ __('Request a quote') }}</a>
             </div>
         </header>
@@ -188,12 +270,17 @@
 <dialog class="search" id="search" aria-label="{{ __('Search solutions') }}">
     <div class="s-in">{{ Icon::svg('search', 20) }}<input id="sq" type="search" placeholder="{{ __('Search solutions, e.g. kiosk, dome, AI agent') }}" autocomplete="off" aria-label="{{ __('Search') }}"><span class="kbd">esc</span></div>
     <div class="s-list" id="slist" role="listbox"></div>
-    <div class="s-foot"><span>{{ __('↑ ↓ navigate') }}</span><span>{{ __('↵ open') }}</span><span>{{ __('/ or ⌘K anywhere') }}</span></div>
+    <div class="s-foot"><span>{{ __('↑ ↓ navigate') }}</span><span>{{ __('↵ open') }}</span><span data-search-hint>{{ __('/ or :key anywhere', ['key' => '⌘S']) }}</span></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>window.__SEARCH = @json($searchIndex);
 window.__T = {!! \Illuminate\Support\Js::from($i18n) !!};</script>
+@if (config('services.groq.key'))
+    @include('catalog.partials.chat')
+    <link rel="stylesheet" href="{{ asset('revamp/chat.css') }}?v={{ filemtime(public_path('revamp/chat.css')) }}">
+    <script src="{{ asset('revamp/chat.js') }}?v={{ filemtime(public_path('revamp/chat.js')) }}" defer></script>
+@endif
 @stack('data')
 <script src="{{ asset('revamp/catalog.js') }}?v={{ filemtime(public_path('revamp/catalog.js')) }}" defer></script>
 <script src="{{ asset('revamp/cms.js') }}?v={{ filemtime(public_path('revamp/cms.js')) }}" defer></script>
