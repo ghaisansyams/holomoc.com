@@ -155,7 +155,7 @@
     const l = getList();
     quoteBox.innerHTML = l.length
       ? l.map((x) => `<div class="qitem"><img src="${esc(x.art)}" alt=""><div><b>${esc(x.name)}</b><small>${esc(x.note || T('Standard configuration'))}</small></div><button type="button" data-rm="${esc(x.slug)}" aria-label="${esc(T('Remove'))} ${esc(x.name)}">${I.x}</button></div>`).join('')
-      : '<p class="muted" style="font-size:14px">' + esc(T('No solutions selected yet.')) + ' <a href="/" style="color:var(--accent-text);text-decoration:underline">' + esc(T('Browse the catalog')) + '</a> ' + esc(T('and tap + to add some, or just describe your idea below.')) + '</p>';
+      : '<p class="muted" style="font-size:14px">' + esc(T('No solutions selected yet.')) + ' ' + esc(T('Tap + on a product to add it, or just describe your idea below.')) + '</p>';
   }
   const form = $('#inquiryForm');
   if (form) {

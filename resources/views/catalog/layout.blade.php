@@ -11,7 +11,7 @@
     $favicon = Cms::img($brand['favicon'] ?? '', asset('h.png'));
     $metaDesc = trim($__env->yieldContent('description')) ?: ($brand['seo']['description'] ?? '');
     $ogImage = trim($__env->yieldContent('og_image')) ?: Cms::img($brand['seo']['og_image'] ?? '', asset('img/holomoc-og.png'));
-    $i18n = collect(['Removed from shortlist', 'Added to shortlist', 'Add to shortlist', 'In shortlist', 'Remove from shortlist', 'Standard configuration', 'Remove', 'Your shortlist is empty. Tap the + on any solution to collect it here, then request one quote for everything.', 'No solutions selected yet.', 'Browse the catalog', 'and tap + to add some, or just describe your idea below.', 'Sending…', 'Send request', 'Could not send. Please try again.', 'Nothing found for', 'Try “kiosk”, “projection” or “AI”.', 'No exact match.', 'Tell us about your project', 'and we will shape one.', 'Solutions of interest'])->mapWithKeys(fn ($k) => [$k => __($k)])->all();
+    $i18n = collect(['Removed from shortlist', 'Added to shortlist', 'Add to shortlist', 'In shortlist', 'Remove from shortlist', 'Standard configuration', 'Remove', 'Your shortlist is empty. Tap the + on any solution to collect it here, then request one quote for everything.', 'No solutions selected yet.', 'Tap + on a product to add it, or just describe your idea below.', 'and tap + to add some, or just describe your idea below.', 'Sending…', 'Send request', 'Could not send. Please try again.', 'Nothing found for', 'Try “kiosk”, “projection” or “AI”.', 'No exact match.', 'Tell us about your project', 'and we will shape one.', 'Solutions of interest'])->mapWithKeys(fn ($k) => [$k => __($k)])->all();
 @endphp
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" data-page="{{ $pageType }}">

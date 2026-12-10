@@ -15,7 +15,7 @@
         @if ($section->description)<p class="lede rv d2">{{ $section->description }}</p>@endif
         @include('catalog.partials.phead-info', [
             'hook' => \App\Support\Catalog::hook($section->slug),
-            'primary' => ['href' => route('all-products'), 'label' => __('Browse the catalog')],
+            'primary' => null,
             'secondary' => null,
         ])
         @include('catalog.partials.phead-photo', ['photo' => $photo, 'kind' => $kind])

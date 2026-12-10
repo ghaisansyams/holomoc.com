@@ -2,7 +2,7 @@
     $phone = preg_replace('/[^0-9]/', '', $contact->phone_number ?? '');
     // Ready answers: no AI call, so they never use the quota.
     $ready = [
-        ['q' => __('What does Holomoc do?'), 'a' => __('We build immersive media, projection mapping, interactive displays, games, simulators and AI solutions, from concept to installation.'), 'links' => [['name' => __('Browse the catalog'), 'url' => route('all-products')]]],
+        ['q' => __('What does Holomoc do?'), 'a' => __('We build immersive media, projection mapping, interactive displays, games, simulators and AI solutions, from concept to installation.'), 'links' => [['name' => __('All products'), 'url' => route('all-products')]]],
         ['q' => __('Where is the studio?'), 'a' => $contact->address ?? __('Ask us on WhatsApp.'), 'links' => []],
         ['q' => __('How do I get a quote?'), 'a' => __('Add products to your shortlist or send us your brief with the Request a quote form.'), 'links' => [['name' => __('Request a quote'), 'url' => route('inquiry')]]],
     ];
