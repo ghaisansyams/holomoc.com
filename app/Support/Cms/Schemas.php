@@ -18,6 +18,7 @@ class Schemas
             'nav' => [['k' => 'items', 't' => 'list', 'l' => 'Menu items', 'f' => '@nav', 'tk' => 'label', 'd' => ['type' => 'url', 'label' => 'New item', 'icon' => 'arrow-ur', 'ref' => '', 'href' => '/', 'visible' => true, 'children_auto' => true, 'children' => []]]],
             'brand' => self::brand(),
             'contact' => self::contact(),
+            'about' => self::about(),
             default => [],
         };
     }
@@ -58,13 +59,39 @@ class Schemas
                 ['k' => 'eyebrow', 't' => 'text', 'l' => 'Eyebrow'],
                 ['k' => 'title', 't' => 'text', 'l' => 'Headline', 'h' => 'Wrap a word in {braces} to give it the gradient accent.'],
                 ['k' => 'lede', 't' => 'textarea', 'l' => 'Description'],
-                ['k' => 'image', 't' => 'media', 'l' => 'Hero image', 'h' => 'Empty = generated artwork.'],
+                ['k' => 'images', 't' => 'list', 'l' => 'Hero images (one is picked at random on every visit)', 'tk' => 'image', 'max' => 8, 'f' => [['k' => 'image', 't' => 'media', 'l' => 'Image']], 'd' => ['image' => ''], 'h' => 'Empty = the three Holomoc photos that ship with the site.'],
+                ['k' => 'image', 't' => 'media', 'l' => 'Single hero image', 'h' => 'Optional. When set (and the list above is empty), this one image is always used.'],
                 ['k' => 'video_url', 't' => 'url', 'l' => 'Hero video (MP4 / WebM URL)', 'h' => 'Optional. Plays muted behind the headline.'],
                 ['k' => 'cta_primary', 't' => 'group', 'l' => 'Primary button', 'f' => [['k' => 'label', 't' => 'text', 'l' => 'Label'], ['k' => 'href', 't' => 'url', 'l' => 'Link']]],
                 ['k' => 'cta_secondary', 't' => 'group', 'l' => 'Secondary button', 'f' => [['k' => 'label', 't' => 'text', 'l' => 'Label'], ['k' => 'href', 't' => 'url', 'l' => 'Link']]],
                 ['k' => 'chips', 't' => 'lines', 'l' => 'Small tags under the buttons', 'h' => 'One per line.'],
             ]],
             ['k' => 'blocks', 't' => 'blocks', 'l' => 'Homepage sections', 'on' => 'visible', 'fixed' => true, 'types' => $types, 'common' => []],
+        ];
+    }
+
+    public static function about(): array
+    {
+        $txt = fn (string $k, string $l) => ['k' => $k, 't' => 'text', 'l' => $l];
+        $area = fn (string $k, string $l) => ['k' => $k, 't' => 'textarea', 'l' => $l];
+        $img = fn (string $k, string $l) => ['k' => $k, 't' => 'media', 'l' => $l];
+
+        return [
+            $txt('eyebrow', 'Eyebrow'), $txt('title', 'Headline'), $area('lede', 'Intro text'), $img('image', 'Header photo'),
+            ['k' => 'facts', 't' => 'list', 'l' => 'Key facts', 'tk' => 'text', 'max' => 4, 'f' => [$txt('title', 'Value'), $txt('text', 'Label')], 'd' => ['title' => '', 'text' => '']],
+            $txt('what_title', 'What we are: title'), $area('statement', 'Statement'),
+            ['k' => 'story', 't' => 'textarea', 'l' => 'About the company', 'h' => 'Leave an empty line between paragraphs.'],
+            $txt('founder', 'Founder name'),
+            ['k' => 'categories', 't' => 'list', 'l' => 'Areas of work', 'tk' => 'title', 'max' => 8, 'f' => [['k' => 'icon', 't' => 'icon', 'l' => 'Icon'], $txt('title', 'Title'), $area('text', 'Text')], 'd' => ['icon' => 'grid', 'title' => '', 'text' => '']],
+            $txt('journey_title', 'Journey title'),
+            ['k' => 'journey', 't' => 'list', 'l' => 'Journey (scrolls sideways)', 'tk' => 'year', 'max' => 12, 'f' => [$txt('year', 'Year'), $img('image', 'Photo'), $txt('title', 'Title'), $area('text', 'Text')], 'd' => ['year' => '', 'image' => '', 'title' => '', 'text' => '']],
+            $txt('vm_title', 'Vision and mission title'), $area('vision', 'Vision'),
+            ['k' => 'mission', 't' => 'textarea', 'l' => 'Mission', 'h' => 'Each sentence becomes its own point.'],
+            $txt('team_title', 'Team title'), $txt('team_intro', 'Line above the team'),
+            ['k' => 'team', 't' => 'list', 'l' => 'Team members', 'tk' => 'name', 'max' => 30, 'f' => [$img('image', 'Photo'), $txt('name', 'Name')], 'd' => ['image' => '', 'name' => '']],
+            $txt('future_title', 'Future initiatives title'), $txt('lab_name', 'Initiative name'), $area('lab_text', 'Initiative text'), $img('lab_image', 'Initiative photo'),
+            ['k' => 'lab_url', 't' => 'url', 'l' => 'Initiative link'],
+            ['k' => 'lab_items', 't' => 'lines', 'l' => 'What is inside', 'h' => 'One per line.'],
         ];
     }
 
