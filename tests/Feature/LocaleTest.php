@@ -19,6 +19,7 @@ class LocaleTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        config(['holomoc.auto_translate' => false]);
         Setting::create(['email' => 'hi@example.com', 'phone_number' => '62800000000', 'address' => 'Jakarta', 'bank' => 'b', 'account_name' => 'n', 'account_number' => '1', 'description_summary' => 'Summary', 'status' => 1]);
     }
 

@@ -1,4 +1,8 @@
 {
+  "Photos": "Foto",
+  "Photo": "Foto",
+  "View full size": "Lihat ukuran penuh",
+  "Ask about this setup": "Tanya tentang konsep ini",
   "Show categories of :name": "Tampilkan kategori :name",
   "Social media": "Media sosial",
   "Toggle light and dark mode": "Ganti mode terang dan gelap",
@@ -35,7 +39,7 @@
   "Search solutions, e.g. kiosk, dome, AI agent": "Cari solusi, mis. kiosk, dome, agen AI",
   "↑ ↓ navigate": "↑ ↓ pilih",
   "↵ open": "↵ buka",
-  "/ or ⌘K anywhere": "/ atau ⌘K di mana saja",
+  "/ or :key anywhere": "/ atau :key di mana saja",
   "Our Clients": "Klien Kami",
   "Home": "Beranda",
   "Our clients": "Klien kami",
@@ -108,10 +112,11 @@
   "All :name": "Semua :name",
   "Explore": "Lihat",
   "Read": "Baca",
-  "Creative technology since :year": "Teknologi kreatif sejak :year",
+  "Innovating Creative technology since :year": "Berinovasi teknologi kreatif sejak :year",
   "Immersive {AI} Integrator": "Integrator {AI} Imersif",
   "Explore the catalog": "Jelajahi katalog",
   "Find my solution": "Cari solusi saya",
+  "Download brochure": "Unduh brosur",
   "Concept to execution on site": "Dari konsep hingga eksekusi di lokasi",
   "Jakarta, Indonesia": "Jakarta, Indonesia",
   "Featured solutions": "Solusi unggulan",
@@ -212,7 +217,7 @@
   "Send us the space and the date and we will come back with next steps.": "Kirimkan ruang dan tanggalnya, kami akan kembali dengan langkah selanjutnya.",
   "Gallery": "Galeri",
   "Immersive AI Integrator": "Integrator AI Imersif",
-  "Integrating AI into everyday experiences to solve real-world challenges and create smarter, more autonomous, and efficient solutions.": "Menghadirkan AI ke dalam pengalaman setiap hari untuk menjawab tantangan dunia nyata dan menciptakan solusi yang lebih cerdas, lebih mandiri, dan efisien.",
+  "Holomoc integrates immersive media, artificial intelligence, software and hardware to create intelligent experiences, environments and systems.": "Holomoc mengintegrasikan media imersif, kecerdasan buatan, perangkat lunak dan perangkat keras untuk menciptakan pengalaman, lingkungan, dan sistem yang cerdas.",
   "Holomoc is a creative technology company specializing in immersive media, interactive experiences, and digital visualization. Holomoc Indonesia integrates design, technology, and storytelling to create impactful and engaging spatial experiences for museums, exhibitions, brand activations, education, and entertainment. Leveraging technologies such as projection mapping, interactive displays, AR/VR, real-time engines, and integrated multimedia systems, Holomoc delivers end-to-end solutions, from concept development and content creation to technical implementation and on-site execution.": "Holomoc adalah perusahaan teknologi kreatif yang berfokus pada media imersif, pengalaman interaktif, dan visualisasi digital. Holomoc Indonesia memadukan desain, teknologi, dan penceritaan untuk menciptakan pengalaman ruang yang berdampak dan menarik bagi museum, pameran, aktivasi merek, pendidikan, dan hiburan. Dengan teknologi seperti projection mapping, layar interaktif, AR/VR, mesin real time, dan sistem multimedia terpadu, Holomoc menghadirkan solusi menyeluruh, dari pengembangan konsep dan pembuatan konten hingga implementasi teknis dan eksekusi di lokasi.",
   "Projection Mapping": "Projection Mapping",
   "Facades, domes, floors and sets turned into living canvases.": "Fasad, kubah, lantai, dan set panggung diubah menjadi kanvas hidup.",
@@ -276,5 +281,6 @@
   "Try “kiosk”, “projection” or “AI”.": "Coba “kiosk”, “projection”, atau “AI”.",
   "No exact match.": "Tidak ada yang persis cocok.",
   "Tell us about your project": "Ceritakan tentang proyek Anda",
-  "and we will shape one.": "dan kami akan merancangkannya."
+  "and we will shape one.": "dan kami akan merancangkannya.",
+  "Integrating AI into everyday experiences to solve real-world challenges and create smarter, more autonomous, and efficient solutions.": "Mengintegrasikan AI ke dalam keseharian untuk menyelesaikan tantangan nyata dan menciptakan solusi yang lebih cerdas, lebih otonom, dan efisien."
 }

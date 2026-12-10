@@ -122,6 +122,25 @@ class Cms
     }
 
     /** Public URL for a stored media path, an absolute URL, or a site-relative asset. */
+    /**
+     * Hero background pool: the images the client picked, else the one image they uploaded, else the three Holomoc
+     * photos that ship with the site (showroom, warehouse at night, mezzanine). One of them is shown per visit.
+     *
+     * @return string[]
+     */
+    public static function heroPool(array $hero): array
+    {
+        $pool = array_values(array_filter(array_map(fn ($r) => is_array($r) ? (string) ($r['image'] ?? '') : '', (array) ($hero['images'] ?? []))));
+        if (!$pool && !empty($hero['image'])) $pool = [(string) $hero['image']];
+        if (!$pool) {
+            foreach (['hero-showroom.jpg', 'hero-warehouse.jpg', 'hero-mezzanine.jpg'] as $f) {
+                if (is_file(public_path('revamp/hero/' . $f))) $pool[] = '/revamp/hero/' . $f;
+            }
+        }
+
+        return $pool;
+    }
+
     public static function img(?string $path, ?string $fallback = null): ?string
     {
         if (!$path) return $fallback;

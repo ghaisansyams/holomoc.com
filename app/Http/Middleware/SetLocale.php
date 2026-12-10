@@ -25,6 +25,11 @@ class SetLocale
             $locale = 'en';
         }
 
+        // With automatic translation the server always renders the one English source; the browser translates it.
+        if (config('holomoc.auto_translate')) {
+            $locale = 'en';
+        }
+
         App::setLocale($locale);
         Carbon::setLocale($locale);
 
