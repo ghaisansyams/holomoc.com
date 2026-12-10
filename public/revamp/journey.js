@@ -51,6 +51,7 @@
   const prev = root.querySelector('[data-carousel-prev]');
   const next = root.querySelector('[data-carousel-next]');
   const bar = root.querySelector('[data-carousel-bar]');
+  const count = root.querySelector('[data-carousel-count]');
   const step = () => {
     const items = track.children;
     return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : track.clientWidth;
@@ -59,8 +60,15 @@
     const max = track.scrollWidth - track.clientWidth;
     prev.disabled = track.scrollLeft <= 2;
     next.disabled = track.scrollLeft >= max - 2;
-    bar.style.width = Math.min(100, track.clientWidth / track.scrollWidth * 100) + '%';
-    bar.style.transform = 'translateX(' + (track.scrollLeft / track.clientWidth * 100) + '%)';
+    if (bar) {
+      bar.style.width = Math.min(100, track.clientWidth / track.scrollWidth * 100) + '%';
+      bar.style.transform = 'translateX(' + (track.scrollLeft / track.clientWidth * 100) + '%)';
+    }
+    if (count) {
+      const n = [...track.children].filter((c) => !c.classList.contains('pf-end')).length;
+      const at = track.scrollLeft >= max - 2 && max > 0 ? n : Math.min(n, Math.round(track.scrollLeft / step()) + 1);
+      count.textContent = String(at).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+    }
   };
   const go = (direction) => track.scrollBy({ left: direction * step(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   prev.addEventListener('click', () => go(-1));
@@ -74,7 +82,7 @@
   /* drag with a mouse (touch screens already swipe by themselves) */
   let from = null;
   track.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button, a')) return;
     from = { x: e.clientX, left: track.scrollLeft };
     track.classList.add('is-drag');
     track.setPointerCapture(e.pointerId);
@@ -86,6 +94,15 @@
   addEventListener('resize', update);
   addEventListener('load', update);
   update();
+  const pop = root.querySelector('[data-zoom-pop]');
+  if (pop && pop.showModal) {
+    root.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
+      pop.querySelector('img').src = b.dataset.src;
+      pop.querySelector('p').textContent = b.dataset.caption;
+      pop.showModal();
+    }));
+    pop.addEventListener('click', (e) => { if (e.target === pop || e.target.closest('button')) pop.close(); });
+  }
 })();
 
 /* Our Journey: the section stays on screen while the page scrolls and the timeline moves sideways with it.
