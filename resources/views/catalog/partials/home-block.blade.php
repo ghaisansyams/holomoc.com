@@ -10,7 +10,7 @@
 @if (!empty($b['items']))
 <section class="sec" style="padding-block:0 clamp(40px,6vw,72px)"><div class="wrap">
     {!! $head() !!}
-    <div class="grid g4 pillars">
+    <div class="grid {{ count($b['items']) === 3 ? 'g3' : 'g4' }} pillars">
         @foreach ($b['items'] as $i => $pl)
             <a href="{{ $pl['href'] ?: '#' }}" class="card lift holo-b pillar rv d{{ $i % 4 }}">
                 <span class="pi">{{ Icon::svg($pl['icon'] ?: 'grid', 22) }}</span>
@@ -43,6 +43,102 @@
         <div class="empty">{{ __('Nothing is published here yet.') }}</div>
     @endif
 </div></section>
+@break
+
+@case('whatwedo')
+@php
+    // the sub menus of the catalog sections shown in the sidebar, with a line about each
+    $works = collect($nav ?? [])->filter(fn ($n) => !isset($n['heading']) && !empty($n['all']))
+        ->flatMap(fn ($section) => collect($section['children'])->map(fn ($c) => $c + ['slug' => explode('/', trim((string) parse_url($c['href'], PHP_URL_PATH), '/'))[1] ?? '']));
+    $about = [
+        'ai-agents' => __('AI assistants for admin, finance, legal, marketing and customer service work.'),
+        'ai-integration' => __('AI built into the systems and spaces you already run.'),
+        'projection-mapping-1' => __('Projection mapped onto objects and stages, turned into moving surfaces.'),
+        'immersive-projection-1' => __('Domes and rooms wrapped in visuals that surround the audience.'),
+        'interactive-projection' => __('Floor and wall projections that respond to the movement of visitors.'),
+        'av-performance' => __('Live visuals that move with the music on stage.'),
+        'digital-signage' => __('Kiosks, touch displays and signage for information and directories.'),
+        'video-wall' => __('Display and system integration for command and control rooms.'),
+        '3d-visualization' => __('3D configurators, models and animation that show a product from every angle.'),
+    ];
+@endphp
+@if ($works->isNotEmpty())
+<section class="sec"><div class="wrap">
+    <div class="wd-head">
+        <div>
+            @if ($b['eyebrow'])<span class="eyebrow">{{ $b['eyebrow'] }}</span>@endif
+            <h2 class="wd-title">@foreach (preg_split('/(?<=\.)\s+/', $b['title']) as $line)<span>{{ $line }}</span> @endforeach</h2>
+            @if ($b['text'])<p class="lede">{{ $b['text'] }}</p>@endif
+        </div>
+        <a class="wd-all" href="{{ route('all-products') }}">{{ $b['button'] ?? __('Our services') }} {{ Icon::svg('arrow-ur', 18) }}</a>
+    </div>
+    <div class="wd-grid">
+        @foreach ($works as $w)
+            <a class="wd-card rv d{{ $loop->index % 3 }}" href="{{ $w['href'] }}">
+                <span class="wd-pic">@include('catalog.partials.work-art', ['slug' => $w['slug']])</span>
+                <span class="wd-body">
+                    <span class="wd-name">{{ $w['label'] }}</span>
+                    <span class="wd-text">{{ $about[$w['slug']] ?? '' }}</span>
+                    <span class="wd-foot"><span class="wd-no">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><span class="wd-go">{{ Icon::svg('arrow-ur', 18) }}</span></span>
+                </span>
+            </a>
+        @endforeach
+    </div>
+    {{-- same destination as "Browse the catalog": every product on one page --}}
+    <div class="wd-more"><a class="btn btn-p" href="{{ route('all-products') }}">{{ __('See all') }} {{ Icon::svg('arrow', 18) }}</a></div>
+</div></section>
+@endif
+@break
+
+@case('portfolio')
+@php $folio = \App\Support\Cms::doc('portfolio'); $best = array_slice($folio['items'], 0, 3); @endphp
+@if ($best)
+<section class="sec"><div class="wrap">
+    <div class="pf" data-carousel>
+        <div class="pf-head">
+            <h2 class="pf-title">{{ $b['title'] }}</h2>
+            @if ($b['text'])<p class="pf-sub">{{ $b['text'] }}</p>@endif
+        </div>
+        <div class="pf-tools">
+            <span class="pf-hint"><i aria-hidden="true"></i>{{ __('Drag or scroll sideways') }}</span>
+            <span class="pf-count notranslate" data-carousel-count aria-live="polite">01 / {{ str_pad((string) count($best), 2, '0', STR_PAD_LEFT) }}</span>
+            <button type="button" class="pf-arrow is-prev" data-carousel-prev aria-label="{{ __('Previous') }}">{{ Icon::svg('arrow', 18) }}</button>
+            <button type="button" class="pf-arrow" data-carousel-next aria-label="{{ __('Next') }}">{{ Icon::svg('arrow', 18) }}</button>
+        </div>
+        <ul class="pf-track" data-carousel-track tabindex="0" aria-label="{{ $b['title'] }}">
+            @foreach ($best as $w)
+                <li class="pf-card">
+                    <div class="pf-copy">
+                        <p class="pf-meta"><b>{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }} / {{ str_pad((string) count($best), 2, '0', STR_PAD_LEFT) }}</b><i aria-hidden="true"></i>{{ $w['tag'] }}</p>
+                        <h3>{{ $w['title'] }}</h3>
+                        <p class="pf-text">{{ $w['text'] }}</p>
+                        <p class="pf-client"><span>{{ __('Client') }}</span><b class="notranslate" translate="no">{{ $w['client'] }}</b></p>
+                        <button type="button" class="pf-open" data-zoom data-src="{{ \App\Support\Cms::img($w['image']) }}" data-caption="{{ $w['title'] }}">{{ __('Open picture') }} {{ Icon::svg('arrow-ur', 17) }}</button>
+                    </div>
+                    <figure class="pf-window">
+                        <span class="pf-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <img src="{{ \App\Support\Cms::img($w['image']) }}" alt="{{ $w['title'] }}" width="960" height="720" loading="lazy" draggable="false">
+                        @if (!empty($w['illustration']))<figcaption>{{ __('Illustration') }}</figcaption>@endif
+                    </figure>
+                </li>
+            @endforeach
+            <li class="pf-end">
+                <p class="pf-showing">{{ __('Showing :shown of :total projects', ['shown' => count($best), 'total' => count($folio['items'])]) }}</p>
+                <h3>{{ __('Want to see the rest?') }}</h3>
+                <p>{{ __('Every project Holomoc has to show, in one place.') }}</p>
+                <a class="btn btn-p" href="{{ route('portfolio') }}">{{ __('View all projects') }} {{ Icon::svg('arrow-ur', 18) }}</a>
+            </li>
+        </ul>
+        <dialog class="jn-pop" data-zoom-pop aria-label="{{ __('Picture') }}">
+            <img alt=""><p></p>
+            <button type="button" class="iconbtn" aria-label="{{ __('Close') }}">{{ Icon::svg('x', 18) }}</button>
+        </dialog>
+    </div>
+</div></section>
+@push('data')
+<script src="{{ asset('revamp/journey.js') }}?v={{ filemtime(public_path('revamp/journey.js')) }}" defer></script>
+@endpush
+@endif
 @break
 
 @case('categories')
@@ -114,7 +210,6 @@
                 <h2 class="h-2">{{ $b['title'] }}</h2>
                 @if ($b['text'])<p class="muted">{{ $b['text'] }}</p>@endif
             </div>
-            <a class="btn btn-g btn-s" href="{{ route('clients') }}">{{ __('See all clients') }} {{ Icon::svg('arrow', 16) }}</a>
         </div>
     </div>
     @php $logos = collect(config('holomoc.clients')); @endphp
