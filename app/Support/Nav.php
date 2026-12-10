@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 /** Turns the CMS navigation document into render-ready nodes for the left sidebar. */
 class Nav
 {
-    public const PAGES = ['articles' => 'Articles', 'clients' => 'Our Clients', 'inquiry' => 'Get In Touch', 'login' => 'Login', 'index' => 'Home'];
+    public const PAGES = ['about' => 'About Us', 'articles' => 'Articles', 'clients' => 'Our Clients', 'inquiry' => 'Get In Touch', 'login' => 'Login', 'index' => 'Home'];
 
     public static function build(): array
     {
@@ -18,10 +18,15 @@ class Nav
         $sections = Section::with(['categories' => fn ($q) => $q->where('status', 1)->withCount(['products' => fn ($p) => $p->live()])->orderBy('order')])
             ->where('status', 1)->orderBy('order')->get();
 
+        $items = Cms::doc('nav')['items'] ?? [];
+        // A section with its own menu row (shown or hidden) is not repeated by the "all sections" row.
+        $own = collect($items)->where('type', 'section')->pluck('ref')->all();
+        $others = $sections->reject(fn ($s) => in_array($s->slug, $own, true))->values();
+
         $nodes = [];
-        foreach (Cms::doc('nav')['items'] ?? [] as $item) {
+        foreach ($items as $item) {
             if (!($item['visible'] ?? true)) continue;
-            foreach (self::expand($item, $sections) as $n) $nodes[] = $n;
+            foreach (self::expand($item, ($item['type'] ?? '') === 'sections' ? $others : $sections) as $n) $nodes[] = $n;
         }
 
         return self::mark($nodes, $path);
@@ -73,9 +78,16 @@ class Nav
         $top = $cats->filter(fn ($c) => !$c->parent_id || !$cats->contains('id', $c->parent_id));
         $tree = $top->map(function ($c) use ($s, $cats) {
             $sub = $cats->where('parent_id', $c->id)->values();
-            return self::node($c->name, null, route('products', [$s->slug, $c->slug]),
+            $total = $c->products_count + $sub->sum('products_count');
+            $node = self::node($c->name, null, route('products', [$s->slug, $c->slug]),
                 $sub->map(fn ($g) => self::node($g->name, null, route('products', [$s->slug, $g->slug]), [], $g->products_count))->all(),
-                $c->products_count + $sub->sum('products_count'));
+                $total);
+            // Exactly one product: the menu opens its page directly.
+            if ($total === 1 && ($p = Product::live()->with('category.section')->whereIn('category_id', $sub->pluck('id')->push($c->id))->first())) {
+                $node['also'] = trim((string) parse_url($node['href'], PHP_URL_PATH), '/');
+                $node['href'] = $p->url();
+            }
+            return $node;
         })->values()->all();
         $children = $kids ?: ($auto ? $tree : []);
         $label = trim($item['label'] ?? '') ?: $s->name;
@@ -95,7 +107,7 @@ class Nav
             $p = trim((string) parse_url($n['href'], PHP_URL_PATH), '/');
             $n['children'] = self::mark($n['children'], $path);
             $childActive = collect($n['children'])->contains(fn ($c) => !empty($c['active']) || !empty($c['open']));
-            $n['active'] = $n['external'] ? false : ($p === $path);
+            $n['active'] = $n['external'] ? false : ($p === $path || (!empty($n['also']) && str_starts_with($path, $n['also'] . '/')));
             $n['open'] = !$n['external'] && ($childActive || ($p !== '' && str_starts_with($path, $p . '/')));
         }
         return $nodes;

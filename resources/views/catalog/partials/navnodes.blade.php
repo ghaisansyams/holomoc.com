@@ -19,7 +19,7 @@
             @endif
             <div class="sub" id="{{ $subId }}"><div>
                 @foreach ($kids as $c)
-                    <a href="{{ $c['href'] }}" class="{{ $c['active'] ? 'is-active' : '' }}" @if ($c['external']) target="_blank" rel="noopener" @endif>{{ $c['label'] }}@if (!empty($c['count']))<span class="count">{{ $c['count'] }}</span>@endif</a>
+                    <a href="{{ $c['href'] }}" class="{{ $c['active'] ? 'is-active' : '' }}" @if ($c['external']) target="_blank" rel="noopener" @endif>@php [$main, $extra] = array_pad(explode(' (', $c['label'], 2), 2, null); @endphp<span>{{ $main }}@if ($extra !== null)<br>({{ $extra }}@endif</span>@if (!empty($c['count']))<span class="count">{{ $c['count'] }}</span>@endif</a>
                     @foreach ($c['children'] ?? [] as $g)
                         <a href="{{ $g['href'] }}" class="{{ $g['active'] ? 'is-active' : '' }}" style="padding-left:62px">{{ $g['label'] }}</a>
                     @endforeach
