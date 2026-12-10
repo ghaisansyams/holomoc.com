@@ -38,6 +38,7 @@ class NotReservedSlug implements ValidationRule
         'lang',
         'all-products',
         'about-us',
+        'portfolio',
         'chat',
         'vendor',
     ];

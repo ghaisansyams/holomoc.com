@@ -115,6 +115,7 @@ Route::get('/equipments', ['App\Http\Controllers\EquipmentController', 'equipmen
 Route::get('/equipment/{slug}', ['App\Http\Controllers\EquipmentController', 'equipmentDetail'])->name('equipment-detail');
 
 Route::get('/all-products', ['App\Http\Controllers\CatalogController', 'allProducts'])->name('all-products');
+Route::get('/portfolio', ['App\Http\Controllers\CatalogController', 'portfolio'])->name('portfolio');
 Route::get('/about-us', ['App\Http\Controllers\CatalogController', 'about'])->name('about');
 Route::get('/articles', ['App\Http\Controllers\CatalogController', 'articles'])->name('articles');
 Route::get('/article/{slug}', ['App\Http\Controllers\CatalogController', 'article'])->name('article-detail');

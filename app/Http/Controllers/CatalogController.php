@@ -186,6 +186,11 @@ class CatalogController extends Controller
         return view('catalog.about', ['page' => Cms::doc('about')]);
     }
 
+    public function portfolio()
+    {
+        return view('catalog.portfolio', ['page' => Cms::doc('portfolio')]);
+    }
+
     public function clients()
     {
         return view('catalog.clients');
