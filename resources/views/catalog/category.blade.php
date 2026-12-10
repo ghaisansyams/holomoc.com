@@ -14,10 +14,8 @@
         <span class="eyebrow rv">{{ $section->name }}</span>
         <h1 class="rv d1">{{ $category->name }}</h1>
         @if ($category->description)<p class="lede rv d2">{{ $category->description }}</p>@endif
-        @php $others = $section->categories()->where('status', 1)->where('id', '!=', $category->id)->orderBy('order')->get(); $otherProducts = $others->isEmpty() ? collect() : \App\Models\Product::live()->with('images')->whereIn('category_id', $others->pluck('id'))->get(); @endphp
         @include('catalog.partials.phead-info', [
             'hook' => \App\Support\Catalog::hook($section->slug),
-            'tiles' => \App\Support\Catalog::tiles($others, $otherProducts, fn ($c) => route('products', [$section->slug, $c->slug])),
             'primary' => ['href' => route('all-products'), 'label' => __('Browse the catalog')],
             'secondary' => ['href' => route('sections', $section->slug), 'label' => $section->name],
         ])
@@ -26,15 +24,7 @@
 </header>
 
 <div class="wrap" style="padding-top:20px">
-    <div class="filters" data-filter-bar role="group" aria-label="Filter by goal">
-        <span class="muted" style="font-size:13px;margin-right:6px">{{ __('Goal') }}</span>
-        <button class="chip" data-f="all" aria-pressed="true">{{ __('All') }}</button>
-        @foreach (config('holomoc.goals') as $k => $label)
-            <button class="chip" data-f="{{ $k }}" aria-pressed="false">{{ __($label) }}</button>
-        @endforeach
-    </div>
     <div class="grid g3">@foreach ($products as $p) @include('catalog.partials.pcard', ['p' => $p]) @endforeach</div>
-    <div class="empty" id="emptyFilter" hidden>{{ __('No product here matches that goal yet.') }} <a href="{{ route('inquiry') }}" style="color:var(--accent-text);text-decoration:underline">{{ __('Ask us for a custom build') }}</a>.</div>
     @if ($products->isEmpty())<div class="empty">{{ __('No products are published in this category yet.') }}</div>@endif
 
     @php $siblings = $section->categories()->where('status', 1)->where('id', '!=', $category->id)->orderBy('order')->get(); @endphp
