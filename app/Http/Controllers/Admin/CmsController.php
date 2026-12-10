@@ -20,6 +20,7 @@ class CmsController extends Controller
         'nav' => ['Navigation', 'The left sidebar: order, labels, icons, nesting, and where each item points.', '/'],
         'brand' => ['Site & brand', 'Logo, favicon, colours, fonts, footer, social links and SEO defaults.', '/'],
         'about' => ['About Us page', 'Company profile, how we work, vision, mission and team.', '/about-us'],
+        'portfolio' => ['Portfolio', 'Projects on the Portfolio page; the first three also show on the homepage.', '/portfolio'],
         'contact' => ['Contact page', 'Headline, intro and "what happens next" steps of the Get In Touch page.', '/inquiry'],
     ];
 

@@ -19,6 +19,7 @@ class Schemas
             'brand' => self::brand(),
             'contact' => self::contact(),
             'about' => self::about(),
+            'portfolio' => self::portfolio(),
             default => [],
         };
     }
@@ -45,6 +46,8 @@ class Schemas
             'pillars' => ['label' => 'Entry cards', 'icon' => 'grid', 'fields' => [['k' => 'items', 't' => 'list', 'l' => 'Cards', 'tk' => 'title', 'max' => 8, 'f' => [$icon, ['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'text', 't' => 'textarea', 'l' => 'Text'], ['k' => 'href', 't' => 'url', 'l' => 'Link']], 'd' => ['icon' => 'grid', 'title' => '', 'text' => '', 'href' => '/']]]],
             'stats' => ['label' => 'Key numbers', 'icon' => 'chart', 'fields' => [['k' => 'items', 't' => 'list', 'l' => 'Numbers', 'tk' => 'label', 'max' => 6, 'f' => [['k' => 'value', 't' => 'text', 'l' => 'Value'], ['k' => 'suffix', 't' => 'text', 'l' => 'Suffix'], ['k' => 'label', 't' => 'text', 'l' => 'Label']], 'd' => ['value' => '', 'suffix' => '', 'label' => '']]]],
             'featured' => ['label' => 'Featured solutions', 'icon' => 'grid', 'fields' => array_merge($head, [['k' => 'products', 't' => 'products', 'l' => 'Products', 'h' => 'Leave empty to show products marked "Featured", then the newest.']])],
+            'portfolio' => ['label' => 'Portfolio (first three projects)', 'icon' => 'film', 'fields' => [['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'text', 't' => 'textarea', 'l' => 'Text']]],
+            'whatwedo' => ['label' => 'What we do (one card per catalog sub menu)', 'icon' => 'grid', 'fields' => array_merge($head, [['k' => 'button', 't' => 'text', 'l' => 'Link label']])],
             'categories' => ['label' => 'Explore categories', 'icon' => 'grid', 'fields' => $head],
             'finder' => ['label' => 'Solution finder', 'icon' => 'compass', 'fields' => $head],
             'services' => ['label' => 'What we do', 'icon' => 'layers', 'fields' => array_merge($head, [['k' => 'items', 't' => 'list', 'l' => 'Services', 'tk' => 'title', 'max' => 12, 'f' => [$icon, ['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'text', 't' => 'textarea', 'l' => 'Text']], 'd' => ['icon' => 'layers', 'title' => '', 'text' => '']]])],
@@ -92,6 +95,20 @@ class Schemas
             ['k' => 'team', 't' => 'list', 'l' => 'Team members', 'tk' => 'name', 'max' => 30, 'f' => [$img('image', 'Photo'), $txt('name', 'Name'), $txt('quote', 'Motto')], 'd' => ['image' => '', 'name' => '', 'quote' => '']],
             $txt('future_title', 'Future initiatives title'),
             ['k' => 'future', 't' => 'list', 'l' => 'Future initiatives (carousel)', 'tk' => 'title', 'max' => 12, 'f' => [$img('image', 'Photo'), $txt('title', 'Title'), $area('text', 'Subtitle')], 'd' => ['image' => '', 'title' => '', 'text' => '']],
+        ];
+    }
+
+    public static function portfolio(): array
+    {
+        $txt = fn (string $k, string $l) => ['k' => $k, 't' => 'text', 'l' => $l];
+
+        return [
+            $txt('title', 'Page title'),
+            ['k' => 'lede', 't' => 'textarea', 'l' => 'Intro text'],
+            ['k' => 'items', 't' => 'list', 'l' => 'Projects (the first three show on the homepage)', 'tk' => 'title', 'max' => 40, 'f' => [
+                ['k' => 'image', 't' => 'media', 'l' => 'Photo'], $txt('tag', 'Type of work'), $txt('title', 'Title'), $txt('client', 'Client'),
+                ['k' => 'text', 't' => 'textarea', 'l' => 'Description'], ['k' => 'illustration', 't' => 'toggle', 'l' => 'The picture is an illustration, not a photo of this project'],
+            ], 'd' => ['image' => '', 'tag' => '', 'title' => '', 'client' => '', 'text' => '', 'illustration' => false]],
         ];
     }
 

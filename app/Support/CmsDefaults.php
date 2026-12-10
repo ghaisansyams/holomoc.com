@@ -16,6 +16,7 @@ class CmsDefaults
             'brand' => self::brand(),
             'contact' => self::contact(),
             'about' => self::about(),
+            'portfolio' => self::portfolio(),
             default => [],
         };
     }
@@ -45,9 +46,9 @@ class CmsDefaults
             'blocks' => [
                 ['type' => 'pillars', 'visible' => true, 'eyebrow' => '', 'title' => '', 'text' => '', 'items' => array_map(fn ($p) => ['title' => __($p['title']), 'text' => __($p['text']), 'icon' => $p['icon'], 'href' => '/' . $p['href']], $c['pillars'])],
                 ['type' => 'stats', 'visible' => true, 'items' => $tx($c['stats'], ['label', 'suffix'])],
-                ['type' => 'featured', 'visible' => true, 'eyebrow' => __('Featured solutions'), 'title' => __('Ready to deploy products, each with its own microsite.'), 'text' => __('Open any solution to see how it works, what it needs and how to start, then add it to your shortlist.'), 'products' => []],
-                ['type' => 'categories', 'visible' => true, 'eyebrow' => __('Browse the catalog'), 'title' => __('Five ways to start.'), 'text' => ''],
-                ['type' => 'finder', 'visible' => true, 'eyebrow' => __('Solution finder'), 'title' => __('Tell us the goal. We will shortlist the fit.'), 'text' => ''],
+                ['type' => 'whatwedo', 'visible' => true, 'eyebrow' => __('What we do'), 'title' => __('From idea to installation. And everything behind it.'), 'text' => '', 'button' => __('Our services')],
+                ['type' => 'portfolio', 'visible' => true, 'title' => __('Portfolio'), 'text' => __('Selected works, from planetarium domes to airport wayfinding.')],
+                ['type' => 'finder', 'visible' => true, 'eyebrow' => __('What We Offer'), 'title' => __('Tell us the goal. We will shortlist the fit.'), 'text' => ''],
                 ['type' => 'services', 'visible' => true, 'eyebrow' => __('What we do'), 'title' => __('One integrator for the whole experience.'), 'text' => \Illuminate\Support\Str::limit(__($c['about']), 235), 'items' => $tx($c['services'], ['title', 'text'])],
                 ['type' => 'projects', 'visible' => false, 'eyebrow' => __('Featured projects'), 'title' => __('Other works from the studio.'), 'text' => '', 'products' => []],
                 ['type' => 'clients', 'visible' => true, 'eyebrow' => __('Our clients'), 'title' => __('Trusted by brands and institutions.'), 'text' => ''],
@@ -128,6 +129,34 @@ class CmsDefaults
             'team' => array_map(fn ($n) => ['image' => '', 'name' => $n, 'quote' => __('Write a short motto here.')], ['Chandra Kirana', 'Azem', 'Aldefa Athallah', 'Nizam Malvino', 'Nadya', 'Pak Boy']),
             'future_title' => __('Our Future Initiatives'),
             'future' => array_map(fn ($i) => ['image' => "/revamp/future/{$i}.jpg", 'title' => __('Initiative') . ' 0' . $i, 'text' => $lorem], range(1, 6)),
+        ];
+    }
+
+    /**
+     * Portfolio: the "Our Best Works" list of the Holomoc brochure. The first three are shown on the homepage.
+     * Only the planetarium photo is of the project itself; the other pictures are brochure illustrations and say so.
+     */
+    public static function portfolio(): array
+    {
+        $work = fn (string $tag, string $title, string $client, string $text, string $image, bool $illustration = true) => [
+            'tag' => __($tag), 'title' => __($title), 'client' => $client, 'text' => __($text),
+            'image' => '/revamp/portfolio/' . $image, 'illustration' => $illustration,
+        ];
+
+        return [
+            'title' => __('Portfolio'),
+            'lede' => __('Selected works from Holomoc, from planetarium domes to airport wayfinding.'),
+            'items' => [
+                $work('Projection Mapping', 'Planetarium Dome Projection & Content', 'Planetarium Jakarta', 'Dome projection and the content shown on it, for Planetarium Jakarta.', 'planetarium-dome.jpg', false),
+                $work('Wayfinding', 'Airport FIDS & Wayfinding', 'Angkasa Pura II', 'Flight information displays and wayfinding at Soekarno Hatta International Airport.', 'wayfinding.jpg'),
+                $work('Interactive', 'Customer Experience Interactive Room', 'Nestle', 'An interactive room built around the customer experience.', 'interactive-room.jpg'),
+                $work('Projection Mapping', 'Virtual DJ Gear & Car Projection Mapping', 'Mercedes Benz', 'Virtual DJ gear and projection mapping on a car.', 'car-projection.jpg'),
+                $work('Projection Mapping', 'All New Kia Picanto Car Projection Mapping', 'KIA', 'Projection mapping on the all new Kia Picanto.', 'car-wall.jpg'),
+                $work('Stage Mapping', 'Stage Mapping at IBM Launch Event', 'IBM', 'Mapped visuals on stage for an IBM launch event.', 'stage-mapping.jpg'),
+                $work('Brand Activation', 'Animation & Projection Mapping for Brand Activation', 'Aqua', 'Animation and projection mapping for a brand activation.', 'brand-activation.jpg'),
+                $work('Exhibition', 'Interactive Exhibition Installation', 'Tropenmuseum Netherlands', 'An interactive installation for a museum exhibition.', 'exhibition.jpg'),
+                $work('Simulator', 'Driving Simulator at GIIAS', 'Daihatsu & Honda', 'A driving simulator experience for visitors of the GIIAS motor show.', 'driving-simulator.jpg'),
+            ],
         ];
     }
 
