@@ -149,7 +149,7 @@ class CatalogController extends Controller
 
         $categoryCount = $products->pluck('category_id')->unique()->count();
 
-        return view('catalog.all-products', compact('products', 'sections', 'categoryCount'));
+        return view('catalog.all-products', compact('products', 'sections', 'categoryCount') + ['page' => Cms::doc('pages')]);
     }
 
     public function articles(Request $request)
@@ -161,7 +161,7 @@ class CatalogController extends Controller
             ->latest()->paginate(12)->withQueryString();
         $tags = \App\Models\Tag::whereHas('articles', fn ($q) => $q->live())->orderBy('name')->get();
 
-        return view('catalog.articles', compact('articles', 'tags', 'tag'));
+        return view('catalog.articles', compact('articles', 'tags', 'tag') + ['page' => Cms::doc('pages')]);
     }
 
     public function article(string $slug)
@@ -193,7 +193,7 @@ class CatalogController extends Controller
 
     public function clients()
     {
-        return view('catalog.clients');
+        return view('catalog.clients', ['page' => Cms::doc('clients')]);
     }
 
     public function inquiry(Request $request)

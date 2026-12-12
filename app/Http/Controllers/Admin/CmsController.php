@@ -21,6 +21,8 @@ class CmsController extends Controller
         'brand' => ['Site & brand', 'Logo, favicon, colours, fonts, footer, social links and SEO defaults.', '/'],
         'about' => ['About Us page', 'Company profile, how we work, vision, mission and team.', '/about-us'],
         'portfolio' => ['Portfolio', 'Projects on the Portfolio page; the first three also show on the homepage.', '/portfolio'],
+        'clients' => ['Our Clients', 'Headline, key numbers, client logos (also on the homepage) and the closing call out.', '/clients'],
+        'pages' => ['Catalog pages', 'Headlines and intro text of the All products and Articles pages.', '/all-products'],
         'contact' => ['Contact page', 'Headline, intro and "what happens next" steps of the Get In Touch page.', '/inquiry'],
     ];
 

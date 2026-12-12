@@ -7,9 +7,9 @@
 @section('content')
 <header class="phead has-photo">
     <div class="wrap">
-        <span class="eyebrow rv">{{ __('Catalog') }}</span>
-        <h1 class="rv d1">{{ __('All products') }}</h1>
-        <p class="lede rv d2">{{ __('Every solution from every category, in one place. Filter by section or search by name.') }}</p>
+        <span class="eyebrow rv">{{ $page['products_eyebrow'] }}</span>
+        <h1 class="rv d1">{{ $page['products_title'] }}</h1>
+        <p class="lede rv d2">{{ $page['products_lede'] }}</p>
         @include('catalog.partials.phead-meta', [
             'stats' => [['n' => $products->count(), 'label' => $products->count() === 1 ? __('Solution') : __('Solutions')], ['n' => $sections->count(), 'label' => __('Sections')], ['n' => $categoryCount, 'label' => __('Categories')]],
             'primary' => ['href' => route('inquiry'), 'label' => __('Request a quote')],
@@ -47,5 +47,5 @@
 </div>
 
 <div style="height:56px"></div>
-@include('catalog.partials.cta', ['title' => __('Need something that is not on the shelf?'), 'text' => __('Every installation here started as a custom brief. Share yours and we will scope it.')])
+@include('catalog.partials.cta', ['title' => $page['products_cta_title'], 'text' => $page['products_cta_text']])
 @endsection

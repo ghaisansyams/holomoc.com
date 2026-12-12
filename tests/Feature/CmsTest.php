@@ -64,6 +64,29 @@ class CmsTest extends TestCase
         $this->get('/')->assertOk()->assertSee('Draft', false)->assertSee('headline', false);
     }
 
+    public function test_clients_and_catalog_pages_are_editable_from_the_cms(): void
+    {
+        $this->actingAs($this->admin());
+
+        $clients = Cms::editable('clients');
+        $clients['title'] = 'Names we are proud of';
+        $clients['items'][0]['name'] = 'Edited Client Name';
+        $this->postJson('/admin/cms/clients/save', ['data' => $clients])->assertOk();
+        $this->postJson('/admin/cms/clients/publish')->assertOk();
+
+        $pages = Cms::editable('pages');
+        $pages['products_title'] = 'Every solution we make';
+        $pages['articles_title'] = 'Our latest notes';
+        $this->postJson('/admin/cms/pages/save', ['data' => $pages])->assertOk();
+        $this->postJson('/admin/cms/pages/publish')->assertOk();
+        auth()->logout();
+
+        $this->get('/clients')->assertOk()->assertSee('Names we are proud of')->assertSee('Edited Client Name');
+        $this->get('/')->assertOk()->assertSee('Edited Client Name');
+        $this->get('/all-products')->assertOk()->assertSee('Every solution we make');
+        $this->get('/articles')->assertOk()->assertSee('Our latest notes');
+    }
+
     public function test_discard_restores_the_published_version(): void
     {
         $this->actingAs($this->admin());

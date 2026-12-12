@@ -5,9 +5,9 @@
 
 @section('content')
 <header class="phead"><div class="wrap">
-    <span class="eyebrow rv">{{ __('Articles') }}</span>
-    <h1 class="rv d1">{{ __('Notes from the studio.') }}</h1>
-    <p class="lede rv d2">{{ __('Stories, explainers and behind the scenes looks at immersive media, AI and interactive experiences.') }}</p>
+    <span class="eyebrow rv">{{ $page['articles_eyebrow'] }}</span>
+    <h1 class="rv d1">{{ $page['articles_title'] }}</h1>
+    <p class="lede rv d2">{{ $page['articles_lede'] }}</p>
 </div></header>
 <div class="wrap" style="padding-top:20px">
     @if ($tags->isNotEmpty())
