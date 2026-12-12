@@ -657,14 +657,13 @@
     <script src="{{ asset('vendor/mazer/dist/assets/compiled/js/app.js') }}"></script>
     <script src="{{ asset('vendor/mazer/dist/assets/extensions/jquery/jquery.min.js') }}"></script>
     <script src="{{ asset('vendor/mazer/dist/assets/extensions/sweetalert2/sweetalert2.min.js') }}"></script>
-    <script src="{{ asset('vendor/mazer/dist/assets/static/js/pages/sweetalert2.js') }}"></script>
     <script src="{{ asset('vendor/loadingoverlay.min.js') }}"></script>
     <script src="{{ asset('js/tinymce.js') }}"></script>
     <script src="https://cdn.datatables.net/2.3.6/js/dataTables.js"></script>
     <script src="https://cdn.datatables.net/2.3.6/js/dataTables.bootstrap4.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/fotorama/4.6.4/fotorama.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/dropzone.min.js"></script>
-    <script src="https://cdn.tiny.cloud/1/{{ config('services.tinymce.key') }}/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="{{ config('services.tinymce.key') ? 'https://cdn.tiny.cloud/1/' . config('services.tinymce.key') . '/tinymce/6/tinymce.min.js' : 'https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.3/tinymce.min.js' }}" referrerpolicy="origin"></script>
     <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     @stack('script')

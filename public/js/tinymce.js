@@ -8,11 +8,11 @@ const TinyMCEConfig = {
         plugins: [
             'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
             'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-            'insertdatetime', 'media', 'table', 'help', 'wordcount', 'paste',
-            'emoticons', 'codesample', 'hr', 'pagebreak', 'nonbreaking',
+            'insertdatetime', 'media', 'table', 'help', 'wordcount',
+            'emoticons', 'codesample', 'pagebreak', 'nonbreaking',
             'directionality', 'visualchars'
         ],
-        toolbar: 'undo redo blocks fontfamily fontsize bold italic underline strikethrough forecolor backcolor alignleft aligncenter alignright alignjustify bullist numlist outdent indent link image media table emoticons charmap hr code fullscreen preview searchreplace visualblocks insertdatetime anchor help',
+        toolbar: 'undo redo blocks fontfamily fontsize bold italic underline strikethrough forecolor backcolor alignleft aligncenter alignright alignjustify bullist numlist outdent indent link image media table emoticons charmap code fullscreen preview searchreplace visualblocks insertdatetime anchor help',
         toolbar_mode: 'wrap',
         font_size_formats: '8pt 10pt 12pt 14pt 16pt 18pt 24pt 36pt 48pt',
         font_family_formats: 'Arial=arial,helvetica,sans-serif; Courier New=courier new,courier,monospace; Georgia=georgia,palatino,serif; Tahoma=tahoma,arial,helvetica,sans-serif; Times New Roman=times new roman,times,serif; Verdana=verdana,geneva,sans-serif',
@@ -51,7 +51,13 @@ const TinyMCEConfig = {
             ...baseConfig,
             ...customConfig
         };
-        
+        // this file is called tinymce.js, which makes TinyMCE look for its plugins next to it: point it at the library itself
+        const lib = [...document.scripts].map(el => el.src).find(src => /\/tinymce\.min\.js/.test(src));
+        if (lib && !config.base_url) {
+            config.base_url = lib.replace(/\/tinymce\.min\.js.*$/, '');
+            config.suffix = '.min';
+        }
+
         tinymce.init(config);
     },
 
