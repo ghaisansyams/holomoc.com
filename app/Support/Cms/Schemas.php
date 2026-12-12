@@ -20,6 +20,8 @@ class Schemas
             'contact' => self::contact(),
             'about' => self::about(),
             'portfolio' => self::portfolio(),
+            'clients' => self::clients(),
+            'pages' => self::pages(),
             default => [],
         };
     }
@@ -51,9 +53,14 @@ class Schemas
             'categories' => ['label' => 'Explore categories', 'icon' => 'grid', 'fields' => $head],
             'finder' => ['label' => 'Solution finder', 'icon' => 'compass', 'fields' => $head],
             'services' => ['label' => 'What we do', 'icon' => 'layers', 'fields' => array_merge($head, [['k' => 'items', 't' => 'list', 'l' => 'Services', 'tk' => 'title', 'max' => 12, 'f' => [$icon, ['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'text', 't' => 'textarea', 'l' => 'Text']], 'd' => ['icon' => 'layers', 'title' => '', 'text' => '']]])],
+            'integration' => ['label' => 'How we bring technologies together', 'icon' => 'layers', 'fields' => array_merge($head, [
+                ['k' => 'top', 't' => 'list', 'l' => 'Top row', 'tk' => 'title', 'max' => 4, 'f' => [$icon, ['k' => 'title', 't' => 'text', 'l' => 'Title']], 'd' => ['icon' => 'layers', 'title' => '']],
+                ['k' => 'result', 't' => 'text', 'l' => 'Result (the equals line)'],
+                ['k' => 'bottom', 't' => 'list', 'l' => 'Bottom row', 'tk' => 'title', 'max' => 4, 'f' => [$icon, ['k' => 'title', 't' => 'text', 'l' => 'Title']], 'd' => ['icon' => 'layers', 'title' => '']],
+            ])],
             'projects' => ['label' => 'Featured projects / other works', 'icon' => 'film', 'fields' => array_merge($head, [['k' => 'products', 't' => 'products', 'l' => 'Products or projects', 'h' => 'Leave empty to show items from the "Other Works" section.']])],
             'clients' => ['label' => 'Clients', 'icon' => 'users', 'fields' => $head],
-            'process' => ['label' => 'How we work', 'icon' => 'compass', 'fields' => array_merge($head, [['k' => 'items', 't' => 'list', 'l' => 'Steps', 'tk' => 'title', 'max' => 8, 'f' => [['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'text', 't' => 'textarea', 'l' => 'Text']], 'd' => ['title' => '', 'text' => '']]])],
+            'process' => ['label' => 'How we work', 'icon' => 'compass', 'fields' => array_merge($head, [['k' => 'items', 't' => 'list', 'l' => 'Steps (scrolls sideways)', 'tk' => 'title', 'max' => 10, 'f' => [['k' => 'image', 't' => 'media', 'l' => 'Photo'], ['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'text', 't' => 'textarea', 'l' => 'Text']], 'd' => ['image' => '', 'title' => '', 'text' => '']]])],
             'articles' => ['label' => 'Articles', 'icon' => 'news', 'fields' => $head],
             'contact' => ['label' => 'Contact / inquiry', 'icon' => 'mail', 'fields' => array_merge($head, [['k' => 'button', 't' => 'text', 'l' => 'Button label']])],
         ];
@@ -109,6 +116,34 @@ class Schemas
                 ['k' => 'image', 't' => 'media', 'l' => 'Photo'], $txt('tag', 'Type of work'), $txt('title', 'Title'), $txt('client', 'Client'),
                 ['k' => 'text', 't' => 'textarea', 'l' => 'Description'], ['k' => 'illustration', 't' => 'toggle', 'l' => 'The picture is an illustration, not a photo of this project'],
             ], 'd' => ['image' => '', 'tag' => '', 'title' => '', 'client' => '', 'text' => '', 'illustration' => false]],
+        ];
+    }
+
+    public static function clients(): array
+    {
+        $txt = fn (string $k, string $l) => ['k' => $k, 't' => 'text', 'l' => $l];
+
+        return [
+            $txt('eyebrow', 'Eyebrow'),
+            $txt('title', 'Headline'),
+            ['k' => 'lede', 't' => 'textarea', 'l' => 'Intro text'],
+            ['k' => 'stats', 't' => 'list', 'l' => 'Key numbers', 'tk' => 'label', 'max' => 6, 'f' => [$txt('value', 'Value'), $txt('suffix', 'Suffix'), $txt('label', 'Label')], 'd' => ['value' => '', 'suffix' => '', 'label' => '']],
+            ['k' => 'items', 't' => 'list', 'l' => 'Client logos (also shown on the homepage)', 'tk' => 'name', 'max' => 80, 'f' => [['k' => 'image', 't' => 'media', 'l' => 'Logo', 'h' => 'PNG with a transparent background, square works best.'], $txt('name', 'Name')], 'd' => ['image' => '', 'name' => '']],
+            $txt('cta_title', 'Closing call out: title'),
+            ['k' => 'cta_text', 't' => 'textarea', 'l' => 'Closing call out: text'],
+        ];
+    }
+
+    public static function pages(): array
+    {
+        $txt = fn (string $k, string $l) => ['k' => $k, 't' => 'text', 'l' => $l];
+
+        return [
+            $txt('products_eyebrow', 'All products page: eyebrow'), $txt('products_title', 'All products page: headline'),
+            ['k' => 'products_lede', 't' => 'textarea', 'l' => 'All products page: intro text'],
+            $txt('products_cta_title', 'All products page: call out title'), ['k' => 'products_cta_text', 't' => 'textarea', 'l' => 'All products page: call out text'],
+            $txt('articles_eyebrow', 'Articles page: eyebrow'), $txt('articles_title', 'Articles page: headline'),
+            ['k' => 'articles_lede', 't' => 'textarea', 'l' => 'Articles page: intro text'],
         ];
     }
 

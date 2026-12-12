@@ -17,6 +17,8 @@ class CmsDefaults
             'contact' => self::contact(),
             'about' => self::about(),
             'portfolio' => self::portfolio(),
+            'clients' => self::clients(),
+            'pages' => self::pages(),
             default => [],
         };
     }
@@ -50,9 +52,13 @@ class CmsDefaults
                 ['type' => 'portfolio', 'visible' => true, 'title' => __('Portfolio'), 'text' => __('Selected works, from planetarium domes to airport wayfinding.')],
                 ['type' => 'finder', 'visible' => true, 'eyebrow' => __('What We Offer'), 'title' => __('Tell us the goal. We will shortlist the fit.'), 'text' => ''],
                 ['type' => 'services', 'visible' => true, 'eyebrow' => __('What we do'), 'title' => __('One integrator for the whole experience.'), 'text' => \Illuminate\Support\Str::limit(__($c['about']), 235), 'items' => $tx($c['services'], ['title', 'text'])],
+                ['type' => 'integration', 'visible' => true, 'eyebrow' => __('Our approach'), 'title' => __('How we bring technologies together.'), 'text' => '',
+                    'top' => [['icon' => 'chat', 'title' => __('AI')], ['icon' => 'cube', 'title' => __('Creative Technology')], ['icon' => 'film', 'title' => __('Multimedia')]],
+                    'result' => __('Integration'),
+                    'bottom' => [['icon' => 'layers', 'title' => __('Software')], ['icon' => 'cpu', 'title' => __('Hardware')], ['icon' => 'sliders', 'title' => __('Engineering')]]],
                 ['type' => 'projects', 'visible' => false, 'eyebrow' => __('Featured projects'), 'title' => __('Other works from the studio.'), 'text' => '', 'products' => []],
                 ['type' => 'clients', 'visible' => true, 'eyebrow' => __('Our clients'), 'title' => __('Trusted by brands and institutions.'), 'text' => ''],
-                ['type' => 'process', 'visible' => true, 'eyebrow' => __('How we work'), 'title' => __('From brief to opening night.'), 'text' => '', 'items' => $tx($c['process'], ['title', 'text'])],
+                ['type' => 'process', 'visible' => true, 'eyebrow' => __('How we work'), 'title' => __('From concept to implementation.'), 'text' => '', 'items' => $tx($c['process'], ['title', 'text'])],
                 ['type' => 'articles', 'visible' => false, 'eyebrow' => __('Articles'), 'title' => __('Notes from the studio.'), 'text' => ''],
                 ['type' => 'contact', 'visible' => true, 'eyebrow' => __('Get in touch'), 'title' => __('Have a venue or a brief in mind?'), 'text' => __('Tell us about the space, the audience and the date. We will come back with a concept and a rough budget.'), 'button' => __('Request a quote')],
             ],
@@ -136,6 +142,37 @@ class CmsDefaults
      * Portfolio: the "Our Best Works" list of the Holomoc brochure. The first three are shown on the homepage.
      * Only the planetarium photo is of the project itself; the other pictures are brochure illustrations and say so.
      */
+    /** Our Clients page: headline, numbers, the logo wall (also shown on the homepage) and the closing call out. */
+    public static function clients(): array
+    {
+        $c = config('holomoc');
+
+        return [
+            'eyebrow' => __('Our clients'),
+            'title' => __('Brands and institutions we build for.'),
+            'lede' => __('From national museums to banks and automotive brands, Holomoc has delivered immersive installations, displays and interactive experiences since :year.', ['year' => $c['founded']]),
+            'stats' => array_map(fn ($r) => ['value' => $r['value'], 'suffix' => __($r['suffix']), 'label' => __($r['label'])], $c['stats']),
+            'items' => array_map(fn ($l) => ['image' => '/revamp/clients/' . $l[0] . '.png', 'name' => $l[1]], $c['clients']),
+            'cta_title' => __('Join the list.'),
+            'cta_text' => __('Tell us what you want people to feel when they walk in. We will take it from there.'),
+        ];
+    }
+
+    /** Headlines of the All products and Articles pages, plus the call out under All products. */
+    public static function pages(): array
+    {
+        return [
+            'products_eyebrow' => __('Catalog'),
+            'products_title' => __('All products'),
+            'products_lede' => __('Every solution from every category, in one place. Filter by section or search by name.'),
+            'products_cta_title' => __('Need something that is not on the shelf?'),
+            'products_cta_text' => __('Every installation here started as a custom brief. Share yours and we will scope it.'),
+            'articles_eyebrow' => __('Articles'),
+            'articles_title' => __('Notes from the studio.'),
+            'articles_lede' => __('Stories, explainers and behind the scenes looks at immersive media, AI and interactive experiences.'),
+        ];
+    }
+
     public static function portfolio(): array
     {
         $work = fn (string $tag, string $title, string $client, string $text, string $image, bool $illustration = true) => [

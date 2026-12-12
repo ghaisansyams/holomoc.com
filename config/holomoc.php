@@ -34,11 +34,12 @@ return [
     ],
 
     'process' => [
-        ['title' => 'Discover', 'text' => 'Brief, venue visit and audience goals.'],
-        ['title' => 'Design', 'text' => 'Concept, storyboard and technical blueprint.'],
-        ['title' => 'Build', 'text' => 'Content, software and hardware production.'],
-        ['title' => 'Install', 'text' => 'Integration, calibration and testing on site.'],
-        ['title' => 'Operate', 'text' => 'Show control, training and support.'],
+        ['title' => 'Discover', 'text' => 'Brief, goals, users and data. We map what the experience or system must do.', 'image' => '/revamp/portfolio/exhibition.jpg'],
+        ['title' => 'Design', 'text' => 'Concept, storyboard, interface and technical blueprint.', 'image' => '/revamp/portfolio/stage-mapping.jpg'],
+        ['title' => 'Develop', 'text' => 'Content, software and AI models built and tested step by step.', 'image' => '/revamp/portfolio/driving-simulator.jpg'],
+        ['title' => 'Integrate', 'text' => 'Software, AI, hardware and existing systems joined into one working whole.', 'image' => '/revamp/portfolio/interactive-room.jpg'],
+        ['title' => 'Deploy', 'text' => 'Installation, calibration and testing on site, then go live.', 'image' => '/revamp/portfolio/planetarium-dome.jpg'],
+        ['title' => 'Support', 'text' => 'Monitoring, training, updates and ongoing help after launch.', 'image' => '/revamp/portfolio/wayfinding.jpg'],
     ],
 
     'clients' => [

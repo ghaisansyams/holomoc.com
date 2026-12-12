@@ -475,7 +475,7 @@ html.gt-wait body { opacity: 0; pointer-events: none; }
 .jn-pop .iconbtn { position: absolute; top: 12px; right: 12px; background: var(--surface); }
 @keyframes jnpop { from { opacity: 0; transform: scale(.94); } }
 @media (max-width: 1000px) { .jn-stop { width: 62cqw; } }
-@media (max-width: 600px) { .jn-stop { width: 86cqw; padding-inline: 20px; } .jn-line { margin-inline: -20px; } }
+@media (max-width: 600px) { .jn-stop { width: 86cqw; padding-inline: 20px; } .jn-line { margin-inline: -20px; } .jn-head { flex-wrap: wrap; gap: 14px; } .jn-head > :first-child { min-width: 0; flex: 1 1 100%; } .jn-bar { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .jn-stop, .jn-photo, .jn-photo img, .jn-line::after, .jn-pop[open] { transition: none; animation: none; } }
 /* vision and mission */
 .vm-heading { margin-top: 18px; max-width: 9em; font-size: clamp(2.4rem, 5.4vw, 4.8rem); line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
@@ -674,3 +674,23 @@ html.gt-wait body { opacity: 0; pointer-events: none; }
 .pf-end .btn { margin-top: 26px; }
 @media (max-width: 800px) { .pf-end { min-height: 320px; } }
 @media (max-width: 800px) { .pf-end { align-self: flex-start; justify-content: center; } }
+/* how we bring technologies together: two rows of technologies, an equals line, and what they add up to */
+.ig { display: grid; gap: clamp(14px, 2.2vw, 22px); margin-top: clamp(28px, 4vw, 48px); }
+.ig-row { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; gap: clamp(10px, 1.6vw, 18px); }
+.ig-node { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 16px; padding: clamp(18px, 2.4vw, 28px); border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line); transition: border-color .25s, transform .25s var(--ease); }
+.ig-node:hover { border-color: var(--ember); transform: translateY(-3px); }
+.ig-ic { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: var(--surface2); color: var(--accent-text); }
+.ig-node b { font: 600 clamp(1.05rem, 1.7vw, 1.35rem)/1.2 var(--font-display); }
+.ig-op { flex: none; align-self: center; position: relative; width: 22px; height: 22px; }
+.ig-op i::before, .ig-op i::after { content: ''; position: absolute; background: var(--faint); border-radius: 2px; }
+.ig-op i::before { left: 0; right: 0; top: 10px; height: 2px; }
+.ig-op i::after { top: 0; bottom: 0; left: 10px; width: 2px; }
+.ig-eq { display: flex; align-items: center; gap: 18px; padding-block: 4px; }
+.ig-eq::before, .ig-eq::after { content: ''; flex: 1; height: 1px; background: var(--line2); }
+.ig-eqs { flex: none; position: relative; width: 44px; height: 44px; border-radius: 50%; background: var(--ember); }
+.ig-eqs i { position: absolute; left: 12px; right: 12px; height: 3px; border-radius: 2px; background: #fff; }
+.ig-eqs i:first-child { top: 15px; }
+.ig-eqs i:last-child { top: 26px; }
+.ig-eq b { font: 600 clamp(1.8rem, 4vw, 3rem)/1 var(--font-display); letter-spacing: -.02em; }
+@media (max-width: 1180px) { .ig-node { flex-direction: column; justify-content: center; text-align: center; gap: 12px; } }
+@media (max-width: 760px) { .ig-row { flex-direction: column; } .ig-op { align-self: center; } .ig-node { flex-direction: row; text-align: left; justify-content: flex-start; } }

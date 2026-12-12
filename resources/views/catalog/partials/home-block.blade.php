@@ -1,5 +1,5 @@
 @php
-    use App\Support\Art; use App\Support\Icon; use Illuminate\Support\Str;
+    use App\Support\Art; use App\Support\Cms; use App\Support\Icon; use Illuminate\Support\Str;
     $head = function () use ($b) {
         return view('catalog.partials.sec-head', ['b' => $b])->render();
     };
@@ -135,9 +135,9 @@
         </dialog>
     </div>
 </div></section>
-@push('data')
+@pushOnce('data', 'journey-js')
 <script src="{{ asset('revamp/journey.js') }}?v={{ filemtime(public_path('revamp/journey.js')) }}" defer></script>
-@endpush
+@endPushOnce
 @endif
 @break
 
@@ -210,19 +210,74 @@
                 <h2 class="h-2">{{ $b['title'] }}</h2>
                 @if ($b['text'])<p class="muted">{{ $b['text'] }}</p>@endif
             </div>
+            <a class="btn btn-p" href="{{ route('clients') }}">{{ __('All clients') }} {{ Icon::svg('arrow-ur', 18) }}</a>
         </div>
     </div>
-    @php $logos = collect(config('holomoc.clients')); @endphp
-    <div class="marq" aria-label="{{ __('Client logos') }}"><div class="marq-track">@foreach ($logos->take(15) as [$f, $n])<div class="logo-tile"><img src="{{ asset("revamp/clients/$f.png") }}" alt="{{ $n }}" loading="lazy" width="92" height="92"></div>@endforeach</div></div>
-    <div class="marq rev" aria-hidden="true"><div class="marq-track">@foreach ($logos->skip(15) as [$f, $n])<div class="logo-tile"><img src="{{ asset("revamp/clients/$f.png") }}" alt="" loading="lazy" width="92" height="92"></div>@endforeach</div></div>
+    @php $logos = collect(Cms::doc('clients')['items']); @endphp
+    <div class="marq" aria-label="{{ __('Client logos') }}"><div class="marq-track">@foreach ($logos->take((int) ceil($logos->count() / 2)) as $cl)<div class="logo-tile"><img src="{{ Cms::img($cl['image']) }}" alt="{{ $cl['name'] }}" loading="lazy" width="92" height="92"></div>@endforeach</div></div>
+    <div class="marq rev" aria-hidden="true"><div class="marq-track">@foreach ($logos->skip((int) ceil($logos->count() / 2)) as $cl)<div class="logo-tile"><img src="{{ Cms::img($cl['image']) }}" alt="" loading="lazy" width="92" height="92"></div>@endforeach</div></div>
 </section>
 @break
 
-@case('process')
+@case('integration')
+@if (!empty($b['top']) || !empty($b['bottom']))
 <section class="sec" style="padding-top:0"><div class="wrap">
     {!! $head() !!}
-    <ol class="proc">@foreach ($b['items'] as $st)<li class="rv"><i></i><h4>{{ $st['title'] }}</h4><p>{{ $st['text'] }}</p></li>@endforeach</ol>
+    <div class="ig">
+        @foreach (['top', 'bottom'] as $row)
+            @if ($row === 'bottom' && !empty($b['result']))
+                <div class="ig-eq rv" aria-label="{{ $b['result'] }}"><span class="ig-eqs" aria-hidden="true"><i></i><i></i></span><b>{{ $b['result'] }}</b></div>
+            @endif
+            @if (!empty($b[$row]))
+            <ul class="ig-row">
+                @foreach ($b[$row] as $i => $n)
+                    @if ($i)<li class="ig-op" aria-hidden="true"><i></i></li>@endif
+                    <li class="ig-node rv d{{ $i % 4 }}"><span class="ig-ic">{{ Icon::svg($n['icon'] ?: 'layers', 28) }}</span><b>{{ $n['title'] }}</b></li>
+                @endforeach
+            </ul>
+            @endif
+        @endforeach
+    </div>
 </div></section>
+@endif
+@break
+
+@case('process')
+@if (!empty($b['items']))
+{{-- same scroll behaviour as Our Journey on About Us: the page scrolls down, the steps move sideways --}}
+<section class="jn" data-journey aria-label="{{ $b['title'] ?: __('How we work') }}">
+    <div class="jn-pin">
+        <div class="wrap jn-head" data-fade>
+            <div style="display:grid;gap:12px">
+                @if (!empty($b['eyebrow']))<span class="eyebrow">{{ $b['eyebrow'] }}</span>@endif
+                <h2 class="h-2">{{ $b['title'] }}</h2>
+            </div>
+            <div class="jn-bar" aria-hidden="true"><i data-journey-bar></i></div>
+        </div>
+        <div class="jn-view" data-journey-view data-fade tabindex="0">
+            <ol class="jn-track" data-journey-track>
+                @foreach ($b['items'] as $i => $st)
+                    <li class="jn-stop">
+                        <button type="button" class="jn-photo" data-journey-zoom data-caption="{{ sprintf('%02d', $i + 1) }}, {{ $st['title'] }}" aria-label="{{ __('Enlarge photo of :year', ['year' => $st['title']]) }}"><img src="{{ Cms::img($st['image'] ?? '', asset('revamp/hero/hero-showroom.jpg')) }}" alt="" width="900" height="600" loading="lazy"></button>
+                        <div class="jn-line" aria-hidden="true"><i></i></div>
+                        <b class="jn-year">{{ sprintf('%02d', $i + 1) }}</b>
+                        <h3>{{ $st['title'] }}</h3>
+                        <p>{{ $st['text'] }}</p>
+                    </li>
+                @endforeach
+            </ol>
+        </div>
+    </div>
+    <dialog class="jn-pop" data-journey-pop aria-label="{{ __('Photo') }}">
+        <img alt="">
+        <p></p>
+        <button type="button" class="iconbtn" aria-label="{{ __('Close') }}">{{ Icon::svg('x', 18) }}</button>
+    </dialog>
+</section>
+@pushOnce('data', 'journey-js')
+<script src="{{ asset('revamp/journey.js') }}?v={{ filemtime(public_path('revamp/journey.js')) }}" defer></script>
+@endPushOnce
+@endif
 @break
 
 @case('articles')
