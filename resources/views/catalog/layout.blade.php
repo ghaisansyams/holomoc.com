@@ -250,7 +250,7 @@
                         @endif
                     </div>
                 </div>
-                <div class="foot-b"><span>&copy; {{ date('Y') }} Holomoc. {{ __('All rights reserved.') }}</span><span>{{ $brand['footer']['note'] ?? '' }}</span></div>
+                <div class="foot-b">@include('catalog.partials.powered')<span>{{ $brand['footer']['note'] ?? '' }}</span></div>
             </div>
         </footer>
     </div>
