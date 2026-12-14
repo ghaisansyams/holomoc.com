@@ -445,3 +445,13 @@
 
   render();
 })();
+
+/* account menu: close on outside click and Escape */
+(function () {
+  var acc = document.querySelector('[data-account]');
+  if (!acc) return;
+  document.addEventListener('click', function (e) { if (!acc.contains(e.target)) acc.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && acc.open) { acc.open = false; acc.querySelector('summary').focus(); }
+  });
+})();

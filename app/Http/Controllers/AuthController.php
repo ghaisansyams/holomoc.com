@@ -235,7 +235,7 @@ class AuthController extends Controller
             session()->regenerateToken();
 
             return redirect()->route('login')
-                ->with('error', 'You have been signed out.');
+                ->with('success', 'You have been signed out.');
         } catch (\Illuminate\Validation\ValidationException $e) {
             return back()->withErrors($e->errors())->withInput();
         }

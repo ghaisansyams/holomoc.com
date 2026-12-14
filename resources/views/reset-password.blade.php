@@ -1,49 +1,30 @@
-@extends('layouts.auth')
-@section('title', 'Reset Password')
+@extends('layouts.portal')
+@section('title', 'Reset password')
+@section('heading', 'Reset password')
+@section('lead', 'Choose a new password for your account.')
 @section('content')
-<div class="fs-3 fw-bold mb-3">Reset Password.</div>
-<p class="fs-5 text-muted mb-5">Create a new password for your account.</p>
-
-@if (Session::get('success'))
-  <div class="alert alert-important alert-primary" role="alert">
-    {{ Session::get('success') }}
-  </div>
-@endif
-
-@if (Session::get('error'))
-  <div class="alert alert-danger">
-    {{ Session::get('error') }}
-  </div>
-@endif
-
 <form method="POST" action="{{ route('post-reset-password') }}">
-  @csrf
+    @csrf
     <input type="hidden" name="token" value="{{ $token }}">
     <input type="hidden" name="email" value="{{ $email }}">
-
-    <div class="form-group">
-        <div class="password-wrapper">
-        <input type="password" class="form-control fs-5 password-input" name="password" placeholder="Include uppercase, number, and symbol." value="{{ old('password') }}">
-        <button type="button" class="toggle-password">
-            <i class="bi bi-eye-slash"></i>
-        </button>
+    <div class="pt-field">
+        <div class="pt-row"><label for="password">New password</label></div>
+        <div class="pt-input has-eye">
+            <input id="password" type="password" name="password" placeholder="Create a password" autocomplete="new-password" required @error('password') aria-invalid="true" @enderror>
+            <button type="button" class="pt-eye" aria-controls="password">Show</button>
         </div>
-        @error('password')<div class="text-danger">{{ $message }}</div>@enderror
+        <p class="pt-hint">At least 8 characters with an uppercase letter, a number and a symbol.</p>
+        @error('password')<p class="pt-err" role="alert">{{ $message }}</p>@enderror
     </div>
-
-    <div class="form-group">
-        <div class="password-wrapper">
-        <input type="password" class="form-control fs-5 password-input" name="password_confirmation" placeholder="Please enter the same password again" value="{{ old('password_confirmation') }}">
-        <button type="button" class="toggle-password">
-            <i class="bi bi-eye-slash"></i>
-        </button>
+    <div class="pt-field">
+        <div class="pt-row"><label for="password_confirmation">Confirm password</label></div>
+        <div class="pt-input has-eye">
+            <input id="password_confirmation" type="password" name="password_confirmation" placeholder="Repeat the password" autocomplete="new-password" required @error('password_confirmation') aria-invalid="true" @enderror>
+            <button type="button" class="pt-eye" aria-controls="password_confirmation">Show</button>
         </div>
-        @error('password_confirmation')<div class="text-danger">{{ $message }}</div>@enderror
+        @error('password_confirmation')<p class="pt-err" role="alert">{{ $message }}</p>@enderror
     </div>
-    <button type="submit" class="btn btn-primary btn-block fs-5">Reset Password</button>
+    <button type="submit" class="pt-btn">Reset password</button>
 </form>
-
-<div class="text-center mt-5">
-  <div class="fs-5 text-muted">Already have an account? <a href="{{ route('login') }}" class="font-bold">Log in</a>.</div>
-</div>
+<p class="pt-switch">Back to <a href="{{ route('login') }}" class="pt-link">sign in</a></p>
 @endsection

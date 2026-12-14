@@ -148,7 +148,7 @@
         </button>
 
         <nav aria-label="{{ __('Main') }}">
-            <ul>@include('catalog.partials.navnodes', ['nodes' => $nav])</ul>
+            <ul>@include('catalog.partials.navnodes', ['nodes' => auth()->check() ? collect($nav)->reject(fn ($n) => ($n['href'] ?? '') === route('login'))->all() : $nav])</ul>
         </nav>
 
         <div class="side-foot">
@@ -194,6 +194,7 @@
                 </div>
                 @endif
                 <a class="btn btn-p btn-s" href="{{ route('inquiry') }}">{{ __('Request a quote') }}</a>
+                @include('catalog.partials.account')
             </div>
         </header>
 
