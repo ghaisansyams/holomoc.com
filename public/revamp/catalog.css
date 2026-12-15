@@ -672,11 +672,3 @@ a.chip[aria-pressed='true'] { background: var(--ember); border-color: var(--embe
   .acc-n, .acc-chv { display: none; }
   .acc-av { width: 34px; height: 34px; }
 }
-
-/* ---------- powered by ---------- */
-.foot-b { align-items: center; padding-top: 8px; }
-.foot-b .pwr { padding-left: 0; }
-.pwr { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 10px; font-size: 13px; color: var(--muted); }
-.pwr b { font-size: 17px; font-weight: 700; color: var(--text); }
-.pwr:hover { color: var(--text); }
-.pwr:hover b { color: var(--accent-text); }

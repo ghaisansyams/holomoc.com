@@ -43,7 +43,7 @@
 .pt-note { padding: 12px 14px; margin-bottom: 20px; border: 1px solid var(--line2); border-radius: var(--r-s); font-size: 14px; }
 .pt-note.is-ok { background: rgba(37, 99, 235, .14); border-color: var(--ember); }
 .pt-note.is-bad { background: rgba(239, 68, 68, .12); border-color: #ef6a6a; }
-.pt-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 14px; color: var(--muted); }
+.pt-foot { font-size: 14px; color: var(--muted); }
 .pt-foot a { display: inline-block; padding: 10px 0; }
 .pt-foot a:hover { color: var(--text); }
 .pt-art { position: sticky; top: 0; height: 100vh; padding: 14px 14px 14px 0; }

@@ -56,7 +56,7 @@
             @yield('content')
         </div>
 
-        <footer class="pt-foot"><a href="{{ route('index') }}">Back to website</a>@include('catalog.partials.powered')</footer>
+        <footer class="pt-foot"><a href="{{ route('index') }}">Back to website</a></footer>
     </main>
 
     <aside class="pt-art">
