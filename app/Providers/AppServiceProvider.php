@@ -27,7 +27,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(UrlGenerator $url): void
     {
-        // URL::forceScheme('https');
+        if ($this->app->isProduction()) {
+            URL::forceScheme('https');
+        }
         
         view()->composer('*', function ($view) {
             $sections = Cache::remember('nav_sections', 300, function () {

@@ -25,11 +25,57 @@
 
 @case('stats')
 @if (!empty($b['items']))
-<div style="border-block:1px solid var(--line)"><div class="wrap"><div class="stats" style="border:0">
+@if (!empty($b['title']) || !empty($b['eyebrow']) || !empty($b['text']))
+<section class="sec" style="padding-bottom:0"><div class="wrap">{!! $head() !!}</div></section>
+@endif
+<div style="border-block:1px solid var(--line);margin-bottom:clamp(40px,6vw,72px)"><div class="wrap"><div class="stats" style="border:0">
     @foreach ($b['items'] as $s)
         <div class="stat rv"><b data-count="{{ $s['value'] }}" data-suffix="{{ $s['suffix'] ?? '' }}">{{ $s['value'] }}{{ $s['suffix'] ?? '' }}</b><span>{{ $s['label'] }}</span></div>
     @endforeach
 </div></div></div>
+@endif
+@break
+
+@case('impact')
+@if (!empty($b['items']))
+<section class="sec" style="padding-top:0"><div class="wrap">
+    {!! $head() !!}
+    <div class="grid {{ count($b['items']) === 3 ? 'g3' : 'g4' }} pillars" style="margin-top:0">
+        @foreach ($b['items'] as $i => $it)
+            <button type="button" class="card lift holo-b pillar impact-c rv d{{ $i % 4 }}" data-impact-open="impact-{{ $i }}" aria-haspopup="dialog">
+                <span class="pi">{{ Icon::svg($it['icon'] ?: 'grid', 22) }}</span>
+                <h3>{{ $it['title'] }}</h3><p>{{ $it['text'] }}</p>
+                <span class="go">{{ __('View details') }} {{ Icon::svg('plus', 15) }}</span>
+            </button>
+        @endforeach
+    </div>
+    @foreach ($b['items'] as $i => $it)
+        @php $img = Cms::img($it['image'] ?? ''); @endphp
+        <dialog class="impact" id="impact-{{ $i }}" aria-labelledby="impact-{{ $i }}-t">
+            <button type="button" class="impact-x" data-impact-close aria-label="{{ __('Close') }}">{{ Icon::svg('x', 20) }}</button>
+            @if ($img)<img class="impact-img" src="{{ $img }}" alt="{{ $it['title'] }}" loading="lazy">@endif
+            <div class="impact-body">
+                <h3 id="impact-{{ $i }}-t">{{ $it['title'] }}</h3>
+                <p>{{ $it['detail'] ?: $it['text'] }}</p>
+            </div>
+        </dialog>
+    @endforeach
+</div></section>
+@pushOnce('data', 'impact-js')
+<script>
+(function () {
+    document.addEventListener('click', function (e) {
+        var open = e.target.closest('[data-impact-open]');
+        if (open) { var d = document.getElementById(open.dataset.impactOpen); if (d && d.showModal) { d.showModal(); document.documentElement.style.overflow = 'hidden'; } return; }
+        var d2 = e.target.closest('dialog.impact');
+        if (e.target.closest('[data-impact-close]') || (d2 && e.target === d2)) d2.close();
+    });
+    document.addEventListener('close', function (e) {
+        if (e.target.matches && e.target.matches('dialog.impact')) document.documentElement.style.overflow = '';
+    }, true);
+})();
+</script>
+@endPushOnce
 @endif
 @break
 
@@ -299,17 +345,75 @@
 @break
 
 @case('contact')
+@php
+    $cSlides = collect($b['slides'] ?? [])->map(fn ($x) => ['src' => Cms::img($x['image'] ?? ''), 'cap' => $x['caption'] ?? ''])->filter(fn ($x) => $x['src'])->values();
+    if ($cSlides->isEmpty() && !empty($b['image'])) $cSlides = collect([['src' => Cms::img($b['image']), 'cap' => $b['caption'] ?? '']]);
+    $cImg = $cSlides->first()['src'] ?? null;
+    $cVid = Cms::video($b['video_url'] ?? '');
+    $cVid = ($cVid && $cVid['kind'] === 'file') ? $cVid['src'] : null;
+    $wa = preg_replace('/[^0-9]/', '', $contact->phone_number ?? '');
+@endphp
 <section class="sec" style="padding-top:0"><div class="wrap">
-    <div class="band rv">
-        @if ($b['eyebrow'])<span class="eyebrow">{{ $b['eyebrow'] }}</span>@endif
-        <h2 class="h-2" style="margin-top:14px">{{ $b['title'] }}</h2>
-        @if ($b['text'])<p class="lede" style="margin-bottom:28px">{{ $b['text'] }}</p>@endif
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-            <a class="btn btn-p" href="{{ route('inquiry') }}">{{ __($b['button'] ?: 'Request a quote') }} {{ Icon::svg('arrow', 18) }}</a>
-            <a class="btn btn-g" href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $contact->phone_number ?? '') }}" rel="noopener">{{ __('Chat on WhatsApp') }}</a>
+    <div class="reach {{ ($cImg || $cVid) ? '' : 'is-solo' }}">
+        <div class="reach-t rv">
+            @if ($b['eyebrow'])<span class="eyebrow">{{ $b['eyebrow'] }}</span>@endif
+            <h2 class="h-2" style="margin-top:14px">{{ $b['title'] }}</h2>
+            @if ($b['text'])<p class="lede">{{ $b['text'] }}</p>@endif
+            <div class="reach-b">
+                <a class="btn btn-p" href="{{ route('inquiry') }}">{{ __($b['button'] ?: 'Request a quote') }}</a>
+                @if ($wa)<a class="btn btn-g" href="https://wa.me/{{ $wa }}" rel="noopener">{{ __('Chat on WhatsApp') }}</a>@endif
+            </div>
         </div>
+        @if ($cImg || $cVid)
+        <figure class="reach-m rv d1" @if (!$cVid && $cSlides->count() > 1) data-slides role="group" aria-roledescription="carousel" aria-label="{{ __('Holomoc projects') }}" @endif>
+            @if ($cVid)
+                <video src="{{ $cVid }}" @if ($cImg) poster="{{ $cImg }}" @endif autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            @else
+                @foreach ($cSlides as $si => $sl)
+                    <div class="rs {{ $si === 0 ? 'on' : '' }}" @if ($cSlides->count() > 1) role="group" aria-roledescription="slide" aria-label="{{ $si + 1 }} / {{ $cSlides->count() }}" @endif>
+                        <img src="{{ $sl['src'] }}" alt="{{ $sl['cap'] }}" @if ($si > 0) loading="lazy" @endif>
+                        @if ($sl['cap'])<figcaption>{{ $sl['cap'] }}</figcaption>@endif
+                    </div>
+                @endforeach
+                @if ($cSlides->count() > 1)
+                    <div class="rc">
+                        <button type="button" class="rc-p" data-slides-toggle aria-label="{{ __('Pause slideshow') }}" data-pause="{{ __('Pause slideshow') }}" data-play="{{ __('Play slideshow') }}">
+                            <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                            <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+                        @foreach ($cSlides as $si => $sl)<button type="button" class="rc-d {{ $si === 0 ? 'on' : '' }}" data-slide-go="{{ $si }}" aria-label="{{ $si + 1 }} / {{ $cSlides->count() }}"></button>@endforeach
+                    </div>
+                @endif
+            @endif
+        </figure>
+        @endif
     </div>
 </div></section>
+@pushOnce('data', 'reach-js')
+<script>
+(function () {
+    document.querySelectorAll('[data-slides]').forEach(function (box) {
+        var slides = box.querySelectorAll('.rs'), dots = box.querySelectorAll('[data-slide-go]'), tg = box.querySelector('[data-slides-toggle]');
+        var n = slides.length, i = 0, timer = null, userPaused = matchMedia('(prefers-reduced-motion: reduce)').matches, hover = false;
+        function show(k) {
+            i = (k + n) % n;
+            slides.forEach(function (s, x) { s.classList.toggle('on', x === i); });
+            dots.forEach(function (d, x) { d.classList.toggle('on', x === i); d.setAttribute('aria-current', x === i ? 'true' : 'false'); });
+        }
+        function run() { clearInterval(timer); if (!userPaused && !hover && !document.hidden) timer = setInterval(function () { show(i + 1); }, 4200); }
+        function label() { box.classList.toggle('is-paused', userPaused); tg.setAttribute('aria-label', userPaused ? tg.dataset.play : tg.dataset.pause); }
+        dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.dataset.slideGo); run(); }); });
+        tg.addEventListener('click', function () { userPaused = !userPaused; label(); run(); });
+        box.addEventListener('mouseenter', function () { hover = true; run(); });
+        box.addEventListener('mouseleave', function () { hover = false; run(); });
+        box.addEventListener('focusin', function () { hover = true; run(); });
+        box.addEventListener('focusout', function () { hover = false; run(); });
+        document.addEventListener('visibilitychange', run);
+        label(); show(0); run();
+    });
+})();
+</script>
+@endPushOnce
 @break
 
 @endswitch

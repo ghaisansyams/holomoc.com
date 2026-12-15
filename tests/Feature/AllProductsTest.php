@@ -44,7 +44,7 @@ class AllProductsTest extends TestCase
         $this->product('display', 'Kiosk');
 
         $this->get('/display')->assertOk()->assertDontSee('Browse the catalog');
-        $this->get('/')->assertOk()->assertDontSee('Browse the catalog')->assertSee('Portfolio')->assertSee(route('portfolio'), false);
+        $this->get('/')->assertOk()->assertDontSee('Browse the catalog')->assertSee('What we have delivered')->assertSee(route('portfolio'), false);
         $this->get('/portfolio')->assertOk()->assertSee('Planetarium Jakarta');
     }
 

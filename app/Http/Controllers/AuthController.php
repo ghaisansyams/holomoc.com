@@ -106,6 +106,16 @@ class AuthController extends Controller
 
     public function handleGoogleCallback()
     {
+        if (request()->filled('error')) {
+            return redirect()->route('login')
+                ->with('error', 'Google sign in was cancelled. You can try again, or use your email and password.');
+        }
+
+        if (!request()->filled('code')) {
+            return redirect()->route('login')
+                ->with('error', 'Google sign in did not finish. Please try again.');
+        }
+
         try {
             $googleUser = Socialite::driver('google')->stateless()->user();
 
@@ -156,8 +166,10 @@ class AuthController extends Controller
                 ->with('success', 'Logged in with Google successfully.');
 
         } catch (\Exception $e) {
+            report($e);
+
             return redirect()->route('login')
-                ->with('error', $e->getMessage());
+                ->with('error', 'We could not sign you in with Google. Please try again, or use your email and password.');
         }
     }
 
