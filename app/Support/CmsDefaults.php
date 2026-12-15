@@ -60,7 +60,7 @@ class CmsDefaults
                      'detail' => __('Launch events, showrooms and customer experience rooms for brands such as Mercedes Benz, KIA, IBM and Nestle, from projection mapping on cars and stages to AI agents that answer customers.')],
                 ]],
                 ['type' => 'services', 'visible' => false, 'eyebrow' => __('What we do'), 'title' => __('One integrator for the whole experience.'), 'text' => \Illuminate\Support\Str::limit(__($c['about']), 235), 'items' => $tx($c['services'], ['title', 'text'])],
-                ['type' => 'integration', 'visible' => true, 'eyebrow' => __('Our approach'), 'title' => __('How we bring technologies together.'), 'text' => '',
+                ['type' => 'integration', 'visible' => false, 'eyebrow' => __('Our approach'), 'title' => __('How we bring technologies together.'), 'text' => '',
                     'top' => [['icon' => 'chat', 'title' => __('AI')], ['icon' => 'cube', 'title' => __('Creative Technology')], ['icon' => 'film', 'title' => __('Multimedia')]],
                     'result' => __('Integration'),
                     'bottom' => [['icon' => 'layers', 'title' => __('Software')], ['icon' => 'cpu', 'title' => __('Hardware')], ['icon' => 'sliders', 'title' => __('Engineering')]]],
