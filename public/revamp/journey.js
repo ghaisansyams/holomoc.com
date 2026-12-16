@@ -106,7 +106,7 @@
 })();
 
 /* Our Journey: the section stays on screen while the page scrolls and the timeline moves sideways with it.
-   Nothing blocks the scroll; each year takes about half a screen of scrolling and the cards follow close behind.
+   Nothing blocks the scroll; each year takes a fixed stretch of scrolling and the cards follow close behind.
    With reduced motion or on a very short screen the years are swiped sideways instead. */
 (() => {
   const root = document.querySelector('[data-journey]');
@@ -118,8 +118,8 @@
   const stops = [...track.children];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const last = stops.length - 1;
-  const WEIGHT = 0.5;       // screens of scrolling per year: higher is heavier
-  const SOFT = 0.17;        // how fast the cards catch up with the scroll: lower is heavier
+  const STEP = 500;         // pixels of scrolling from one stop to the next: higher is heavier
+  const SOFT = 0.12;        // share of the gap closed each frame, about 0.3 s to catch up at 60 Hz: lower is heavier
   let top = 0, distance = 1, offsets = [], x = 0, progress = 0, current = -1, running = false, pinned = false;
 
   const target = () => {
@@ -187,7 +187,7 @@
       view.scrollLeft = 0;
       const max = Math.max(0, track.scrollWidth - view.clientWidth);
       offsets = stops.map((c) => Math.min(max, Math.max(0, c.offsetLeft - track.offsetLeft + c.offsetWidth / 2 - view.clientWidth / 2)));
-      distance = Math.round(last * innerHeight * WEIGHT);
+      distance = last * STEP;
       root.style.height = (pin.offsetHeight + distance) + 'px';
       progress = target();
     }
