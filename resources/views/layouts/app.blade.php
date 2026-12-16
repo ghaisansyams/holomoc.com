@@ -774,6 +774,14 @@
         }
 
 
+        /* iOS zooms into any field under 16px when it is tapped */
+        @media (max-width: 767px) {
+            input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+        }
     </style>
     @if (Route::is('admin.*'))
     <link rel="stylesheet" href="{{ asset('revamp/admin.css') }}?v={{ @filemtime(public_path('revamp/admin.css')) }}">

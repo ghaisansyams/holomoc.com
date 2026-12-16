@@ -442,9 +442,11 @@ html.gt-wait body { opacity: 0; pointer-events: none; }
 .jn.is-pinned .jn-view { overflow: hidden; scroll-snap-type: none; }
 .jn-track { display: flex; width: max-content; will-change: transform; padding-block: 18px 4px; }
 /* two and a half years on a desktop screen, with room between them */
-.jn-stop { width: 40cqw; padding-inline: clamp(24px, 3.4cqw, 52px); text-align: center; scroll-snap-align: center; scroll-snap-stop: always; opacity: var(--dim, .4); transition: opacity .6s var(--ease); }
+.jn-stop { width: 40cqw; padding-inline: clamp(24px, 3.4cqw, 52px); text-align: center; scroll-snap-align: center; scroll-snap-stop: always; }
+/* the text and photo dim, the line stays solid so it reads as one path */
+.jn-stop > :not(.jn-line) { opacity: var(--dim, .4); transition: opacity .35s var(--ease); }
 .jn-stop.is-now { --dim: 1; }
-.jn-stop.is-past { --dim: .2; }
+.jn-stop.is-past { --dim: .45; }
 .jn-stop:hover, .jn-stop:focus-within { --dim: 1; }
 .jn-photo { display: block; position: relative; width: 100%; aspect-ratio: 3 / 2; max-height: 36vh; padding: 0; border-radius: var(--r-l); overflow: hidden; background: var(--surface); border: 1px solid var(--line); cursor: zoom-in; transform: scale(.96); transition: transform .4s var(--ease), box-shadow .4s, border-color .3s; }
 .jn-stop.is-now .jn-photo { transform: scale(1); }
@@ -454,15 +456,12 @@ html.gt-wait body { opacity: 0; pointer-events: none; }
 .jn-line { position: relative; height: 20px; margin: 24px calc(-1 * clamp(24px, 3.4cqw, 52px)) 16px; }
 .jn-line::before, .jn-line::after { content: ''; position: absolute; left: 0; right: 0; top: 8px; height: 4px; }
 .jn-line::before { background: var(--line2); }
-.jn-line::after { background: var(--ember); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
-.jn-stop.is-past .jn-line::after { transform: scaleX(1); }
-.jn-stop.is-now .jn-line::after { transform: scaleX(.5); }
-.jn-line i { position: absolute; left: calc(50% - 10px); top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--ember); z-index: 1; transition: box-shadow .35s, transform .35s var(--ease); }
+.jn-line::after { background: var(--ember); transform: scaleX(var(--fill, 0)); transform-origin: left; }
+.jn-line i { position: absolute; left: calc(50% - 10px); top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--surface2); border: 2px solid var(--line2); z-index: 1; transition: background-color .25s, border-color .25s, box-shadow .35s, transform .35s var(--ease); }
+.jn-stop.is-reached .jn-line i { background: var(--ember); border-color: var(--ember); }
 .jn-stop.is-now .jn-line i { transform: scale(1.15); box-shadow: 0 0 0 7px color-mix(in srgb, var(--ember) 28%, transparent); }
 .jn-stop:first-child .jn-line::before, .jn-stop:first-child .jn-line::after { left: 50%; }
-.jn-stop:first-child.is-now .jn-line::after { transform: scaleX(0); }
 .jn-stop:last-child .jn-line::before, .jn-stop:last-child .jn-line::after { right: 50%; }
-.jn-stop:last-child.is-now .jn-line::after { transform: scaleX(1); }
 .jn-year { display: block; font: 600 clamp(1.6rem, 3vw, 2.2rem)/1.1 var(--font-display); color: var(--text); }
 .jn-stop h3 { margin: 8px 0 6px; font-size: 1.05rem; color: var(--accent-text); }
 .jn-stop p { font-size: 14px; line-height: 1.6; color: var(--muted); max-width: 38ch; margin-inline: auto; }
@@ -476,7 +475,7 @@ html.gt-wait body { opacity: 0; pointer-events: none; }
 @keyframes jnpop { from { opacity: 0; transform: scale(.94); } }
 @media (max-width: 1000px) { .jn-stop { width: 62cqw; } }
 @media (max-width: 600px) { .jn-stop { width: 86cqw; padding-inline: 20px; } .jn-line { margin-inline: -20px; } .jn-head { flex-wrap: wrap; gap: 14px; } .jn-head > :first-child { min-width: 0; flex: 1 1 100%; } .jn-bar { width: 100%; } }
-@media (prefers-reduced-motion: reduce) { .jn-stop, .jn-photo, .jn-photo img, .jn-line::after, .jn-pop[open] { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .jn-stop > *, .jn-photo, .jn-photo img, .jn-pop[open] { transition: none; animation: none; } }
 /* vision and mission */
 .vm-heading { margin-top: 18px; max-width: 9em; font-size: clamp(2.4rem, 5.4vw, 4.8rem); line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
 .vm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: clamp(32px, 5vw, 64px); }

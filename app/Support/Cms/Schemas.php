@@ -63,7 +63,7 @@ class Schemas
             'clients' => ['label' => 'Clients', 'icon' => 'users', 'fields' => $head],
             'process' => ['label' => 'How we work', 'icon' => 'compass', 'fields' => array_merge($head, [['k' => 'items', 't' => 'list', 'l' => 'Steps (scrolls sideways)', 'tk' => 'title', 'max' => 10, 'f' => [['k' => 'image', 't' => 'media', 'l' => 'Photo'], ['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'text', 't' => 'textarea', 'l' => 'Text']], 'd' => ['image' => '', 'title' => '', 'text' => '']]])],
             'articles' => ['label' => 'Articles', 'icon' => 'news', 'fields' => $head],
-            'contact' => ['label' => 'Contact / inquiry', 'icon' => 'mail', 'fields' => array_merge($head, [['k' => 'button', 't' => 'text', 'l' => 'Button label'], ['k' => 'slides', 't' => 'list', 'l' => 'Photos (they switch one after another)', 'tk' => 'caption', 'max' => 8, 'f' => [['k' => 'image', 't' => 'media', 'l' => 'Photo'], ['k' => 'caption', 't' => 'text', 'l' => 'Caption']], 'd' => ['image' => '', 'caption' => '']], ['k' => 'video_url', 't' => 'url', 'l' => 'Video file (optional)', 'h' => 'An mp4 or webm file. When set it plays muted on a loop in place of the photos.']])],
+            'contact' => ['label' => 'Contact / inquiry', 'icon' => 'mail', 'fields' => array_merge($head, [['k' => 'button', 't' => 'text', 'l' => 'Button label']])],
         ];
         return [
             ['k' => 'hero', 't' => 'group', 'l' => 'Hero', 'f' => [

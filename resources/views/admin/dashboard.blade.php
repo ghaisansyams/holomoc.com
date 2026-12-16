@@ -15,7 +15,7 @@
             ];
         @endphp
         @foreach ($cards as [$label, $n, $url, $sub])
-            <div class="col-6 col-lg-4 col-xl"><a href="{{ $url }}" class="card stat-card text-decoration-none"><div class="card-body"><div class="text-muted small">{{ $label }}</div><div class="v">{{ $n }}</div><div class="small text-muted">{{ $sub }}</div></div></a></div>
+            <div class="col-6 col-lg-4 col-xl mb-3"><a href="{{ $url }}" class="card stat-card text-decoration-none h-100 mb-0"><div class="card-body"><div class="text-muted small">{{ $label }}</div><div class="v">{{ $n }}</div><div class="small text-muted">{{ $sub }}</div></div></a></div>
         @endforeach
     </div>
     <div class="row">

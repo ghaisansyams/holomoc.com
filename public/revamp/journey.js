@@ -106,7 +106,7 @@
 })();
 
 /* Our Journey: the section stays on screen while the page scrolls and the timeline moves sideways with it.
-   Nothing blocks the scroll; it is just heavy: each year takes most of a screen of scrolling and the cards trail behind softly.
+   Nothing blocks the scroll; each year takes about half a screen of scrolling and the cards follow close behind.
    With reduced motion or on a very short screen the years are swiped sideways instead. */
 (() => {
   const root = document.querySelector('[data-journey]');
@@ -118,8 +118,8 @@
   const stops = [...track.children];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const last = stops.length - 1;
-  const WEIGHT = 0.85;      // screens of scrolling per year: higher is heavier
-  const SOFT = 0.075;       // how fast the cards catch up with the scroll: lower is heavier
+  const WEIGHT = 0.5;       // screens of scrolling per year: higher is heavier
+  const SOFT = 0.17;        // how fast the cards catch up with the scroll: lower is heavier
   let top = 0, distance = 1, offsets = [], x = 0, progress = 0, current = -1, running = false, pinned = false;
 
   const target = () => {
@@ -137,6 +137,17 @@
       s.classList.toggle('is-now', i === index);
     });
   };
+  /* one continuous line: it leaves 01 and reaches each dot in turn */
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const draw = (p) => {
+    const at = p * last;
+    stops.forEach((s, i) => {
+      // the first and last stops only own half a segment
+      const fill = i === 0 ? at * 2 : i === last ? (at - last + 0.5) * 2 : at - i + 0.5;
+      s.style.setProperty('--fill', clamp(fill).toFixed(4));
+      s.classList.toggle('is-reached', at >= i - 0.02);
+    });
+  };
   /* where the track sits for a given progress: gliding from one centred card to the next */
   const place = (p) => {
     const at = p * last, i = Math.min(last - 1, Math.floor(at));
@@ -149,6 +160,7 @@
     if (Math.abs(goal - progress) < 0.0004) progress = goal;
     mark(Math.round(progress * last));
     bar.style.transform = 'scaleX(' + progress + ')';
+    draw(progress);
     if (pinned) {
       x = place(progress);
       track.style.transform = 'translate3d(' + -x + 'px, 0, 0)';
