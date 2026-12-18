@@ -103,7 +103,7 @@ TXT;
             . "Clients: {$clients}.\n"
             . 'Studio address: ' . ($s->address ?? 'not listed') . "\n"
             . 'Email: ' . ($s->email ?? 'not listed') . ". WhatsApp: +" . preg_replace('/[^0-9]/', '', $s->phone_number ?? '') . "\n"
-            . 'To get a quote: press "Request a quote" on the website, or add products to the shortlist first.';
+            . 'To get a quote: press "Request a quote" on the website.';
     }
 
     /** Every section, its categories and product names, in a few lines. */

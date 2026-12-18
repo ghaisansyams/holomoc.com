@@ -4,7 +4,7 @@
     $ready = [
         ['q' => __('What does Holomoc do?'), 'a' => __('We build immersive media, projection mapping, interactive displays, games, simulators and AI solutions, from concept to installation.'), 'links' => [['name' => __('All products'), 'url' => route('all-products')]]],
         ['q' => __('Where is the studio?'), 'a' => $contact->address ?? __('Ask us on WhatsApp.'), 'links' => []],
-        ['q' => __('How do I get a quote?'), 'a' => __('Add products to your shortlist or send us your brief with the Request a quote form.'), 'links' => [['name' => __('Request a quote'), 'url' => route('inquiry')]]],
+        ['q' => __('How do I get a quote?'), 'a' => __('Send us your brief with the Request a quote form.'), 'links' => [['name' => __('Request a quote'), 'url' => route('inquiry')]]],
     ];
 @endphp
 <div class="hc" data-chat data-url="{{ route('chat') }}" data-error="{{ __('Something went wrong. Please try again.') }}">

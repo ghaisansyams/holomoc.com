@@ -16,7 +16,6 @@
         <div class="tags">@foreach (array_slice($p->tags['venue'] ?? [], 0, 2) as $v)<span class="tag">{{ __($venues[$v] ?? $v) }}</span>@endforeach</div>
         <div class="foot">
             <span class="more">{{ __('Explore') }} {{ \App\Support\Icon::svg('arrow', 16) }}</span>
-            <button class="addbtn" data-add="{{ $p->slug }}" data-name="{{ $p->name }}" data-art="{{ $art }}" data-url="{{ $url }}" aria-pressed="false" aria-label="{{ __('Add :name to shortlist', ['name' => $p->name]) }}" title="{{ __('Add to shortlist') }}">{{ \App\Support\Icon::svg('plus', 18) }}</button>
         </div>
     </div>
 </article>

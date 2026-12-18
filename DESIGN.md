@@ -107,7 +107,7 @@ Desktop
 - A persistent left sidebar, 288 px wide, collapsible to a 76 px icon rail. Product pages open with the rail collapsed so the page gets the width.
 - Sidebar order: logo, search (also Command K), Home, a "Catalog" group with the five sections as expandable rows (chevron, product counts on children), a "Company" group with Articles, Get In Touch, Login, then a short quote card and the theme switch.
 - Active section is a filled blue row. The active category inside it is blue text.
-- Top bar: breadcrumb, search, theme, shortlist, language switch, and one blue "Request a quote" button.
+- Top bar: breadcrumb, search, theme, language switch, and one blue "Request a quote" button.
 
 Product microsites
 - Ten sections in the order the client defined: Hero, Concept and Workflow, Feature and Capabilities, Tech and Spec, Application and Use Case, Custom and Config, Project Requirement, Pricing and Engagement, FAQ, Related Solution and CTA.
@@ -130,7 +130,7 @@ Home rhythm (sections deliberately differ from one another)
 
 Sections can be hidden or reordered from the admin.
 
-Mobile: the sidebar becomes a drawer, product grids drop to one column, the microsite strip scrolls sideways, tap targets are at least 44 px, and a sticky bar offers "Request quote" and the shortlist on product pages.
+Mobile: the sidebar becomes a drawer, product grids drop to one column, the microsite strip scrolls sideways, tap targets are at least 44 px, and a sticky bar offers "Request quote" on product pages.
 
 ---
 
@@ -139,11 +139,10 @@ Mobile: the sidebar becomes a drawer, product grids drop to one column, the micr
 - Primary button: blue fill, white text, soft blue glow, lifts 2 px on hover. One per view.
 - Secondary button: hairline outline, no fill.
 - Chip: pill, hairline, becomes blue when selected.
-- Product card: 16 by 10 photo, category label on the photo, title, one line tagline, up to two venue tags, a text link and a round plus button for the shortlist. Hover zooms the photo slightly and draws the gradient outline.
+- Product card: 16 by 10 photo, category label on the photo, title, one line tagline, up to two venue tags and a text link. Hover zooms the photo slightly and draws the gradient outline.
 - Section label ("eyebrow"): small mono caps in accent colour, no line or dash in front of it.
 - Rich text: client written descriptions are never shown as one long column. They are split into a lead paragraph, a key statement panel, sub headings, numbered item cards (bullets become cards) and an outcome panel. The words stay the client's.
 - What we do (home): a numbered index list on the left and one detail panel on the right. Hover, click or arrow keys change the panel. On phones it becomes an accordion.
-- Shortlist: a drawer that collects products and carries chosen options into the quote form.
 - Search: a centred dialog with keyboard control (arrows, Enter, Escape).
 - Forms: visible labels, errors under the field, a success state with a WhatsApp follow up.
 - Empty states say why they are empty and what to do next. Loading and error states are always designed.

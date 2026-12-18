@@ -11,7 +11,7 @@
     $favicon = Cms::img($brand['favicon'] ?? '', asset('h.png'));
     $metaDesc = trim($__env->yieldContent('description')) ?: ($brand['seo']['description'] ?? '');
     $ogImage = trim($__env->yieldContent('og_image')) ?: Cms::img($brand['seo']['og_image'] ?? '', asset('img/holomoc-og.png'));
-    $i18n = collect(['Removed from shortlist', 'Added to shortlist', 'Add to shortlist', 'In shortlist', 'Remove from shortlist', 'Standard configuration', 'Remove', 'Your shortlist is empty. Tap the + on any solution to collect it here, then request one quote for everything.', 'No solutions selected yet.', 'Tap + on a product to add it, or just describe your idea below.', 'and tap + to add some, or just describe your idea below.', 'Sending…', 'Send request', 'Could not send. Please try again.', 'Nothing found for', 'Try “kiosk”, “projection” or “AI”.', 'No exact match.', 'Tell us about your project', 'and we will shape one.', 'Solutions of interest'])->mapWithKeys(fn ($k) => [$k => __($k)])->all();
+    $i18n = collect(['Sending…', 'Send request', 'Could not send. Please try again.', 'Nothing found for', 'Try “kiosk”, “projection” or “AI”.', 'No exact match.', 'Tell us about your project', 'and we will shape one.'])->mapWithKeys(fn ($k) => [$k => __($k)])->all();
 @endphp
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" data-page="{{ $pageType }}">
@@ -119,7 +119,7 @@
     <link rel="stylesheet" href="{{ asset('revamp/blocks-ui.css') }}?v={{ filemtime(public_path('revamp/blocks-ui.css')) }}">
     @if ($accent || $fontD !== 'DM Sans' || $fontB !== 'DM Sans')
     <style>:root{ {{ $accent }} --font-display: '{{ $fontD }}', system-ui, sans-serif; --font-body: '{{ $fontB }}', system-ui, sans-serif; }
-    @if ($accent)[data-theme='dark']{--accent-text: var(--acc-dark)} [data-theme='light']{--accent-text: var(--acc-light)} .btn-p,.nv.is-active,.chip[aria-pressed='true'],.chip.is-on,.badge-n{color: {{ Cms::onAccent($brand['accent']) }}}@endif</style>
+    @if ($accent)[data-theme='dark']{--accent-text: var(--acc-dark)} [data-theme='light']{--accent-text: var(--acc-light)} .btn-p,.nv.is-active,.chip[aria-pressed='true'],.chip.is-on{color: {{ Cms::onAccent($brand['accent']) }}}@endif</style>
     @endif
     @stack('head')
 </head>
@@ -171,7 +171,6 @@
                 <button class="iconbtn" data-theme-toggle aria-label="{{ __('Toggle light and dark mode') }}">
                     <span class="only-dark">{{ Icon::svg('sun', 18) }}</span><span class="only-light">{{ Icon::svg('moon', 18) }}</span>
                 </button>
-                <button class="iconbtn" data-open-drawer aria-label="{{ __('Open shortlist') }}">{{ Icon::svg('bag', 18) }}<span class="badge-n" data-shortlist-count hidden>0</span></button>
                 @if (config('holomoc.auto_translate'))
                 <div class="langsel notranslate" translate="no" data-langsel>
                     <button type="button" class="langsel-b" data-langsel-btn aria-haspopup="listbox" aria-expanded="false" aria-label="{{ __('Language') }}" title="{{ __('Language') }}">
@@ -259,12 +258,6 @@
 {{-- mobile sticky CTA on product pages --}}
 @yield('mbar')
 
-{{-- shortlist drawer --}}
-<aside class="drawer" id="drawer" aria-label="{{ __('Shortlist') }}">
-    <header><h2>{{ __('Your shortlist') }}</h2><button class="iconbtn" data-close-drawer aria-label="{{ __('Close shortlist') }}">{{ Icon::svg('x', 18) }}</button></header>
-    <div class="list" id="drawerList"></div>
-    <footer><a class="btn btn-p" id="drawerGo" href="{{ route('inquiry') }}">{{ __('Request one quote') }} {{ Icon::svg('arrow', 18) }}</a><p class="muted" style="font-size:12px;text-align:center">{{ __('Saved on this device only. No account needed.') }}</p></footer>
-</aside>
 <div class="scrim" id="scrim"></div>
 
 {{-- search --}}

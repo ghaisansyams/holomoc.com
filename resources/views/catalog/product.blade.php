@@ -14,7 +14,6 @@
         $blocks[$i]['_id'] = $id;
         if (trim($b['nav_label'] ?? '') !== '') $toc[] = [$id, $b['nav_label']];
     }
-    $addAttrs = 'data-add="' . e($product->slug) . '" data-name="' . e($product->name) . '" data-art="' . e($thumb) . '" data-url="' . e($url) . '" data-with-cfg aria-pressed="false"';
     $accentStyle = Cms::accentVars($ms['accent'] ?? '');
     $hero = collect($blocks)->firstWhere('type', 'hero');
     $ctaLabel = $hero['cta_label'] ?? 'Request a quote';
@@ -46,7 +45,7 @@
                 $classes = 'blk bg-' . ($b['bg'] ?? 'default') . ' an-' . ($b['animation'] ?? 'rise') . ' ts-' . ($b['title_style'] ?? 'default') . ($own ? ' has-acc' : '') . ' t-' . $b['type'] . ($b['type'] === 'hero' ? ' p-hero' : '');
             @endphp
             <section class="{{ $classes }}" id="{{ $b['_id'] }}" style="{{ $own }}{{ $bgImg }}">
-                @includeIf('catalog.blocks.' . $b['type'], compact('b', 'idx', 'label', 'product', 'section', 'category', 'related', 'addAttrs', 'url'))
+                @includeIf('catalog.blocks.' . $b['type'], compact('b', 'idx', 'label', 'product', 'section', 'category', 'related', 'url'))
             </section>
             @if ($b['type'] === 'hero'){!! $bar !!}@endif
         @endforeach
@@ -56,5 +55,5 @@
 @endsection
 
 @section('mbar')
-<div class="mbar"><b>{{ $product->name }}</b><button class="addbtn" data-add="{{ $product->slug }}" data-name="{{ $product->name }}" data-art="{{ $thumb }}" data-url="{{ $url }}" aria-pressed="false" aria-label="{{ __('Add :name to shortlist', ['name' => $product->name]) }}">{{ Icon::svg('plus', 18) }}</button><a class="btn btn-p btn-s" href="{{ route('inquiry', ['product' => $product->slug]) }}">{{ __('Request quote') }}</a></div>
+<div class="mbar"><b>{{ $product->name }}</b><a class="btn btn-p btn-s" href="{{ route('inquiry', ['product' => $product->slug]) }}">{{ __('Request quote') }}</a></div>
 @endsection

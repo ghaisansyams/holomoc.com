@@ -36,7 +36,6 @@
   const scrim = $('#scrim');
   const closeAll = () => {
     body.classList.remove('nav-open');
-    $('#drawer')?.classList.remove('on');
     scrim?.classList.remove('on');
     $('#menuBtn')?.setAttribute('aria-expanded', 'false');
   };
@@ -92,78 +91,9 @@
   /* ---------- marquee: duplicate content for a seamless loop ---------- */
   $$('.marq-track').forEach((t) => { t.innerHTML += t.innerHTML; });
 
-  /* ---------- shortlist (quote basket) ---------- */
-  const KEY = 'holomoc.shortlist';
-  const getList = () => store.get(KEY, []);
-  const saveList = (l) => { store.set(KEY, l); render(); };
-  const drawer = $('#drawer');
-  function render() {
-    const l = getList();
-    $$('[data-shortlist-count]').forEach((b) => { b.textContent = l.length; b.hidden = !l.length; });
-    $$('[data-add]').forEach((b) => {
-      const on = l.some((x) => x.slug === b.dataset.add);
-      b.setAttribute('aria-pressed', on);
-      const lab = b.querySelector('.lbl2');
-      if (lab) lab.textContent = on ? T('In shortlist') : T('Add to shortlist');
-      b.classList.toggle('is-on', on && b.classList.contains('btn'));
-      b.title = on ? T('Remove from shortlist') : T('Add to shortlist');
-    });
-    const list = $('#drawerList');
-    if (list) {
-      list.innerHTML = l.length
-        ? l.map((x) => `<div class="qitem"><img src="${esc(x.art)}" alt=""><div><b>${esc(x.name)}</b><small>${esc(x.note || T('Standard configuration'))}</small></div><button data-rm="${esc(x.slug)}" aria-label="${esc(T('Remove'))} ${esc(x.name)}">${I.x}</button></div>`).join('')
-        : '<p class="muted" style="padding:24px 4px">' + esc(T('Your shortlist is empty. Tap the + on any solution to collect it here, then request one quote for everything.')) + '</p>';
-      $('#drawerGo')?.toggleAttribute('hidden', !l.length);
-    }
-    renderQuote();
-  }
-  document.addEventListener('click', (e) => {
-    const add = e.target.closest('[data-add]');
-    if (add) {
-      e.preventDefault(); e.stopPropagation();
-      const l = getList();
-      const i = l.findIndex((x) => x.slug === add.dataset.add);
-      if (i >= 0) { l.splice(i, 1); toast(T('Removed from shortlist')); }
-      else { l.push({ slug: add.dataset.add, name: add.dataset.name, art: add.dataset.art, url: add.dataset.url, note: cfgNote(add) }); toast(T('Added to shortlist')); }
-      saveList(l);
-      return;
-    }
-    const rm = e.target.closest('[data-rm]');
-    if (rm) { saveList(getList().filter((x) => x.slug !== rm.dataset.rm)); return; }
-    if (e.target.closest('[data-open-drawer]')) { drawer.classList.add('on'); scrim.classList.add('on'); drawer.querySelector('button')?.focus(); }
-    if (e.target.closest('[data-close-drawer]')) closeAll();
-  });
-  // product page: configurator note travels with the shortlist entry
-  const cfgNote = (btn) => {
-    const sel = $$('[data-cfg][aria-pressed="true"]').map((c) => c.dataset.cfg);
-    return btn.hasAttribute('data-with-cfg') && sel.length ? sel.join(', ') : '';
-  };
-  $$('[data-cfg]').forEach((c) => c.addEventListener('click', () => {
-    c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true');
-    const n = $$('[data-cfg][aria-pressed="true"]').length;
-    const out = $('#cfgCount'); if (out) out.textContent = n;
-    // keep an already-shortlisted entry in sync
-    const slug = $('[data-with-cfg]')?.dataset.add;
-    const l = getList(); const it = l.find((x) => x.slug === slug);
-    if (it) { it.note = cfgNote($('[data-with-cfg]')); store.set(KEY, l); render(); }
-  }));
-
   /* ---------- quote form (contact page) ---------- */
-  const quoteBox = $('#quoteItems');
-  function renderQuote() {
-    if (!quoteBox) return;
-    const l = getList();
-    quoteBox.innerHTML = l.length
-      ? l.map((x) => `<div class="qitem"><img src="${esc(x.art)}" alt=""><div><b>${esc(x.name)}</b><small>${esc(x.note || T('Standard configuration'))}</small></div><button type="button" data-rm="${esc(x.slug)}" aria-label="${esc(T('Remove'))} ${esc(x.name)}">${I.x}</button></div>`).join('')
-      : '<p class="muted" style="font-size:14px">' + esc(T('No solutions selected yet.')) + ' ' + esc(T('Tap + on a product to add it, or just describe your idea below.')) + '</p>';
-  }
   const form = $('#inquiryForm');
   if (form) {
-    const pre = form.dataset.product;
-    if (pre) {
-      const l = getList();
-      if (!l.some((x) => x.slug === pre)) { l.push({ slug: pre, name: form.dataset.productName, art: form.dataset.productArt, url: '', note: '' }); store.set(KEY, l); }
-    }
     /* services dropdown: each choice becomes a coloured chip inside the field, added to the right in the order picked */
     const ms = form.querySelector('[data-ms]');
     if (ms) {
@@ -195,16 +125,14 @@
       const btn = form.querySelector('[type=submit]');
       $$('.err', form).forEach((x) => (x.textContent = ''));
       const fd = new FormData(form);
-      const items = getList();
       let msg = (fd.get('message') || '').toString().trim();
       const services = fd.getAll('services[]');
       if (msg && services.length) msg += '\n\nAsking about:\n' + services.map((x) => '- ' + x).join('\n');
-      if (items.length) {
-        msg += '\n\nSolutions of interest:\n' + items.map((x, i) => `${i + 1}. ${x.name}${x.note ? ' (' + x.note + ')' : ''}`).join('\n');
-      }
+      const product = form.dataset.product;
+      if (msg && product) msg += '\n\nSolutions of interest:\n1. ' + form.dataset.productName;
       const payload = new FormData();
       payload.set('name', fd.get('name')); payload.set('email', fd.get('email')); payload.set('phone_number', fd.get('phone_number')); payload.set('message', msg);
-      if (items.length === 1 && items[0].slug) payload.set('product', items[0].slug);
+      if (product) payload.set('product', product);
       btn.disabled = true; btn.textContent = T('Sending…');
       try {
         const r = await fetch(form.action, { method: 'POST', headers: { 'X-CSRF-TOKEN': $('meta[name=csrf-token]').content, Accept: 'application/json' }, body: payload });
@@ -212,7 +140,6 @@
         if (r.status === 422) { Object.entries(j.errors || {}).forEach(([k, v]) => { const el = form.querySelector(`[data-err="${k}"]`); if (el) el.textContent = v[0]; }); throw new Error('validation'); }
         if (!j.success) throw new Error('fail');
         form.hidden = true; $('#okBox').classList.add('show'); $('#okWa').href = j.url;
-        store.set(KEY, []); render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch (err) {
         btn.disabled = false; btn.textContent = T('Send request');
@@ -442,8 +369,6 @@
     });
     document.addEventListener('click', (e) => { if (!menu.hidden && !box.contains(e.target)) toggle(false); });
   })();
-
-  render();
 })();
 
 /* account menu: close on outside click and Escape */

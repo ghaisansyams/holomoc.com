@@ -22,7 +22,6 @@
     @endif
     <div class="cta rv d2">
         <a class="btn btn-p" href="{{ route('inquiry', ['product' => $product->slug]) }}">{{ __($b['cta_label'] ?: 'Request a quote') }} {{ Icon::svg('arrow', 18) }}</a>
-        <button class="btn btn-g" {!! $addAttrs !!}>{{ Icon::svg('plus', 18) }}<span class="lbl2">{{ __('Add to shortlist') }}</span></button>
     </div>
 </div>
 <div class="keyvis rv d3">

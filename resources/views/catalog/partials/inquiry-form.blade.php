@@ -7,14 +7,12 @@
                 <a class="btn btn-p" id="okWa" href="#" target="_blank" rel="noopener">{{ __('Continue on WhatsApp') }}</a>
             </div>
             <form id="inquiryForm" action="{{ route('inquiry-submit') }}" method="POST" novalidate
-                  @if ($product) data-product="{{ $product->slug }}" data-product-name="{{ $product->name }}" data-product-art="{{ $product->coverUrl() }}" @endif
+                  @if ($product) data-product="{{ $product->slug }}" data-product-name="{{ $product->name }}" @endif
                   style="display:grid;gap:18px">
                 @csrf
-                <div>
-                    <h2 class="h-3" style="margin-bottom:4px">{{ __('Solutions of interest') }}</h2>
-                    <p class="muted" style="font-size:14px;margin-bottom:12px">{{ __('Collected from your shortlist. Remove anything you do not need.') }}</p>
-                    <div class="qitems" id="quoteItems"></div>
-                </div>
+                @if ($product)
+                    <div class="qitem"><img src="{{ $product->coverUrl() }}" alt=""><div><b>{{ $product->name }}</b></div></div>
+                @endif
                 <div class="f2c">
                     <div class="fld"><label for="f-name">{{ __('Full name') }}</label><input id="f-name" name="name" autocomplete="name" required><div class="err" data-err="name"></div></div>
                     <div class="fld"><label for="f-phone">{{ __('Phone / WhatsApp') }}</label><input id="f-phone" name="phone_number" type="tel" autocomplete="tel" required><div class="err" data-err="phone_number"></div></div>
